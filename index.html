@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="A South Asia geography speed challenge by Knox. Choose pin mode or typing mode and race to name all 14 countries.">
+  <title>South Asia Speed Challenge — BY KNOX</title>
+  <style>
+    :root {
+      --ink:#f4f7fb; --muted:#a5b2c7; --muted2:#73839e;
+      --page:#0a1220; --panel:#111d30; --panel2:#17243a; --line:#293a54;
+      --blue:#6bd5ee; --blue2:#249cbd; --gold:#ffcf70; --green:#73dfaa; --red:#ff8e91;
+      --shadow:0 20px 55px rgba(0,0,0,.24);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 12% 0%,rgba(42,116,155,.23),transparent 34%),radial-gradient(ellipse at 92% 8%,rgba(186,132,47,.12),transparent 28%),var(--page);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+    button,input{font:inherit}
+    button:focus-visible,input:focus-visible{outline:3px solid rgba(107,213,238,.5);outline-offset:3px}
+    .app{max-width:1370px;margin:0 auto;padding:28px 22px 26px}
+    .header{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:22px}
+    .brand-line{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+    .brand-mark{width:38px;height:38px;border:1px solid rgba(107,213,238,.55);border-radius:12px;display:grid;place-items:center;color:var(--blue);font-weight:950;letter-spacing:-.08em;background:linear-gradient(145deg,rgba(107,213,238,.14),rgba(255,207,112,.08));box-shadow:inset 0 0 18px rgba(107,213,238,.09)}
+    .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);font-weight:900}
+    h1{font-size:clamp(27px,4vw,44px);line-height:1.02;letter-spacing:-.05em;margin:0;font-weight:900}
+    .subtitle{color:var(--muted);font-size:14px;margin:9px 0 0}
+    .header-stamp{border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:rgba(17,29,48,.72);text-align:right;box-shadow:var(--shadow);min-width:142px}
+    .header-stamp span{display:block;color:var(--muted2);font-size:9px;letter-spacing:.2em;font-weight:900}
+    .header-stamp strong{display:block;color:var(--gold);font-size:20px;letter-spacing:.08em;margin-top:3px}
+    .meta-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 17px}
+    .meta-chip{border:1px solid var(--line);background:rgba(17,29,48,.75);border-radius:999px;padding:7px 11px;font-size:10px;font-weight:800;letter-spacing:.06em;color:#c0cce0}
+    .meta-chip b{color:var(--gold)}
+    .layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(320px,.78fr);gap:18px;align-items:stretch}
+    .map-card,.control-card,.leaderboard-card{background:linear-gradient(155deg,rgba(23,36,58,.97),rgba(15,26,43,.98));border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+    .map-card{padding:16px;min-width:0;display:flex;flex-direction:column}
+    .map-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 3px 13px}
+    .map-top strong{font-size:12px;letter-spacing:.04em}
+    .map-top span{font-size:10px;color:var(--muted2)}
+    .map-wrap{position:relative;overflow:hidden;border-radius:15px;border:1px solid #354861;background:#c7d7df}
+    #map{display:block;width:100%;height:auto;aspect-ratio:1000/810}
+    #map .country{stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+    #map .context{fill:#bdcbd1;stroke:#9aaeb8;stroke-width:1.15;pointer-events:none}
+    #map .target{fill:#fffdf6;stroke:#647b88;stroke-width:1.45;cursor:pointer;transition:fill .12s ease,stroke .12s ease}
+    #map .target:hover{fill:#dceef2;stroke:#23788e;stroke-width:2.2}
+    #map .target:focus-visible{outline:none;stroke:#087d9e;stroke-width:3.4}
+    #map.typing-mode .target{pointer-events:none;cursor:default}
+    #map .target.is-current{fill:#ffc95e;stroke:#976414;stroke-width:2.6}
+    #map .target.correct-flash{fill:#84d7ac!important;stroke:#247d52!important;stroke-width:2.8!important}
+    #map .target.wrong-flash{fill:#f0a09d!important;stroke:#a53d41!important;stroke-width:2.8!important}
+    #map .maldives-hit{fill:transparent;stroke:transparent;pointer-events:all;cursor:pointer}
+    #map .maldives-dot{fill:#fffdf6;stroke:#647b88;stroke-width:1.8;vector-effect:non-scaling-stroke;pointer-events:none}
+    #map .maldives.is-current .maldives-dot{fill:#ffc95e;stroke:#976414;stroke-width:2.7}
+    #map .maldives.correct-flash .maldives-dot{fill:#84d7ac;stroke:#247d52}
+    #map .maldives.wrong-flash .maldives-dot{fill:#f0a09d;stroke:#a53d41}
+    .map-gate{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:rgba(9,18,31,.22);backdrop-filter:blur(2px);transition:opacity .2s ease}
+    .map-gate[hidden]{display:none}
+    .gate-badge{max-width:290px;text-align:center;padding:19px 22px;border-radius:18px;background:rgba(10,21,36,.9);border:1px solid rgba(255,255,255,.22);box-shadow:0 12px 38px rgba(0,0,0,.23)}
+    .gate-badge .gate-icon{font-size:26px;margin-bottom:5px}
+    .gate-badge strong{display:block;font-size:15px;letter-spacing:.02em}
+    .gate-badge span{display:block;color:#bfcbda;font-size:11px;margin-top:5px;line-height:1.45}
+    .map-legend{display:flex;gap:15px;flex-wrap:wrap;margin:12px 4px 0;color:var(--muted);font-size:10px}
+    .legend-item{display:flex;align-items:center;gap:7px}.swatch{width:12px;height:12px;border-radius:4px;border:1px solid #647b88;background:#fffdf6}.swatch.context{background:#bdcbd1;border-color:#9aaeb8}.swatch.current{background:#ffc95e;border-color:#976414}
+    .control-card{padding:19px;display:flex;flex-direction:column;min-height:100%}
+    .panel-kicker{color:var(--blue);font-size:10px;letter-spacing:.19em;text-transform:uppercase;font-weight:950;margin-bottom:8px}
+    .panel-title{font-size:22px;letter-spacing:-.035em;font-weight:900;margin:0 0 6px}
+    .panel-copy{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 17px}
+    .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}
+    .mode-choice{cursor:pointer;text-align:left;border:1px solid #344963;background:rgba(9,19,33,.55);color:var(--ink);border-radius:14px;padding:13px 12px;min-height:94px;transition:border .15s,background .15s,transform .15s}
+    .mode-choice:hover{border-color:#648da8;transform:translateY(-1px)}
+    .mode-choice.selected{border-color:var(--blue);background:linear-gradient(145deg,rgba(41,139,166,.24),rgba(15,40,58,.72));box-shadow:inset 0 0 0 1px rgba(107,213,238,.18)}
+    .mode-choice .mode-icon{font-size:20px;display:block;margin-bottom:8px}
+    .mode-choice strong{display:block;font-size:12px}
+    .mode-choice small{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.35}
+    .field-label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#c0cde0;font-weight:900;margin:0 0 7px}
+    .name-input{width:100%;height:43px;padding:0 12px;border-radius:10px;border:1px solid #3a4d66;background:#0c1727;color:var(--ink);font-size:13px;margin-bottom:12px}
+    .name-input::placeholder{color:#74859b}
+    .start-btn,.again-btn{width:100%;border:0;border-radius:11px;min-height:46px;background:linear-gradient(105deg,#69d4eb,#3daac8);color:#081723;font-size:12px;font-weight:950;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 22px rgba(46,166,198,.18);transition:filter .15s,transform .1s}
+    .start-btn:hover,.again-btn:hover{filter:brightness(1.06)}.start-btn:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.5);box-shadow:none}.start-btn:active,.again-btn:active{transform:translateY(1px)}
+    .start-hint{font-size:10px;color:var(--muted2);margin:9px 0 0;line-height:1.4}
+    .game-panel[hidden],.start-panel[hidden]{display:none}
+    .game-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:13px}
+    .mode-tag{border:1px solid rgba(107,213,238,.3);color:var(--blue);background:rgba(107,213,238,.08);border-radius:999px;padding:6px 9px;font-size:9px;text-transform:uppercase;font-weight:950;letter-spacing:.12em}
+    .timer-box{border:1px solid rgba(255,207,112,.35);background:rgba(255,207,112,.08);border-radius:11px;padding:7px 11px;text-align:right;min-width:118px}
+    .timer-box span{display:block;color:#d7b56f;font-size:8px;letter-spacing:.18em;font-weight:900}
+    .timer-box strong{display:block;color:var(--gold);font-variant-numeric:tabular-nums;font-size:23px;letter-spacing:.02em;line-height:1.2}
+    .question-label{color:var(--blue);font-size:9px;text-transform:uppercase;letter-spacing:.16em;font-weight:950;margin:6px 0 7px}
+    .question{font-size:clamp(24px,3vw,31px);letter-spacing:-.04em;line-height:1.08;min-height:60px;margin:0 0 9px;font-weight:900}
+    .instruction{font-size:11px;line-height:1.5;color:var(--muted);min-height:34px;margin:0 0 13px}
+    .answer-form{display:flex;gap:7px;margin-bottom:11px}.answer-form[hidden]{display:none}
+    .answer-input{min-width:0;flex:1;height:42px;border-radius:9px;border:1px solid #3a4d66;background:#0c1727;color:var(--ink);padding:0 11px;font-size:12px}
+    .check-btn,.skip-btn,.reset-btn{border:0;border-radius:9px;min-height:40px;padding:0 12px;font-size:11px;font-weight:900;cursor:pointer}
+    .check-btn{background:#5cc5df;color:#071925}.skip-btn{background:#24364c;color:#c5d1e1}.reset-btn{background:transparent;color:#95aac2;border:1px solid #344963;width:100%;margin-top:8px}
+    .status{min-height:40px;display:flex;align-items:center;padding:8px 10px;border-radius:9px;background:#0d1929;color:#9fb0c5;font-size:11px;line-height:1.4;margin:0 0 15px}
+    .status.good{background:rgba(67,166,111,.13);color:#95e1b8}.status.bad{background:rgba(190,72,78,.14);color:#ffaaa7}
+    .progress-head{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;font-weight:800;margin:0 0 7px}.progress-track{height:7px;background:#24354b;border-radius:99px;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#5cc5df,#7ae2ad);border-radius:99px;transition:width .2s}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.stat{padding:10px;border-radius:10px;background:#0c192a;border:1px solid #23364e}.stat strong{display:block;font-size:20px;font-variant-numeric:tabular-nums}.stat span{display:block;color:var(--muted2);font-size:9px;margin-top:3px;text-transform:uppercase;letter-spacing:.1em;font-weight:900}
+    .game-actions{display:flex;gap:8px;margin-top:13px}.game-actions .skip-btn{flex:1}.game-actions .reset-btn{width:auto;flex:1;margin:0}
+    .finish-message{border:1px solid rgba(115,223,170,.32);background:rgba(68,157,108,.11);border-radius:13px;padding:13px;margin:12px 0}.finish-message strong{display:block;color:#9ae9bd;font-size:15px}.finish-message span{display:block;color:#c2d7d1;font-size:11px;margin-top:5px;line-height:1.45}
+    .leaderboard-section{margin-top:19px}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:0 3px 11px}.section-heading h2{font-size:18px;letter-spacing:-.03em;margin:0}.section-heading p{font-size:10px;color:var(--muted2);margin:0;text-align:right}
+    .leaderboards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.leaderboard-card{padding:15px 16px}.leaderboard-title{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}.leaderboard-title strong{font-size:13px}.leaderboard-title span{color:var(--gold);font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+    .score-list{padding:0;margin:9px 0 0;list-style:none}.score-list li{display:grid;grid-template-columns:25px minmax(0,1fr) auto;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(41,58,84,.65);font-size:11px}.score-list li:last-child{border-bottom:0}.rank{color:#7f91a9;font-weight:900}.player-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#dce6f3;font-weight:750}.score-time{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:950}.score-empty{color:var(--muted2);font-size:11px;padding:12px 0}.score-list li.score-empty{display:block;grid-template-columns:none}.leaderboard-note{font-size:10px;line-height:1.45;color:var(--muted2);margin:10px 3px 0}
+    .footer{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin:20px 4px 0;color:#64758d;font-size:10px}.footer a{color:#8da5bd}.by-knox{display:flex;align-items:center;gap:9px;color:var(--gold);font-weight:950;letter-spacing:.2em;font-size:11px}.by-knox:before,.by-knox:after{content:"✦";font-size:10px;color:#6bd5ee;letter-spacing:0}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}.control-card{min-height:0}.side-note{margin-top:12px}}
+    @media(max-width:600px){.app{padding:19px 11px}.header{align-items:flex-start}.header-stamp{padding:9px 11px;min-width:106px}.header-stamp strong{font-size:16px}.header-stamp span{font-size:8px}.subtitle{font-size:12px}.map-card{padding:9px;border-radius:16px}.control-card{padding:15px;border-radius:16px}.map-top span{display:none}.leaderboards{grid-template-columns:1fr}.section-heading{align-items:flex-start;flex-direction:column}.section-heading p{text-align:left}.question{min-height:0}.mode-choice{min-height:88px;padding:11px}.timer-box{min-width:108px}.timer-box strong{font-size:21px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div>
+      <div class="brand-line"><div class="brand-mark">BK</div><div class="eyebrow">Geography speed challenge</div></div>
+      <h1>South Asia Country Challenge</h1>
+      <p class="subtitle">Know the map. Beat the clock. Get all 14 countries.</p>
+    </div>
+    <div class="header-stamp"><span>INDEPENDENT PROJECT</span><strong>BY KNOX</strong></div>
+  </header>
+  <div class="meta-row"><div class="meta-chip"><b>14</b> COUNTRIES</div><div class="meta-chip"><b>02</b> GAME MODES</div><div class="meta-chip">SPEEDRUN EDITION</div></div>
+
+  <main class="layout">
+    <section class="map-card" aria-label="Country map">
+      <div class="map-top"><strong>THE MAP ZONE</strong><span>Nearby countries are map context only</span></div>
+      <div class="map-wrap">
+        <svg id="map" viewBox="0 0 1000 810" role="img" aria-label="Simplified map of South Asia and nearby countries">
+            <rect x="0" y="0" width="1000" height="810" fill="#eaf2f6"></rect>
+            <g id="country-shapes">
+              <path class="country context" data-code="KAZ" aria-label="Country area" role="button" tabindex="0" d="M 573.0,59.7 L 566.6,64.0 L 541.3,72.0 L 553.8,103.1 L 544.9,108.0 L 546.2,118.2 L 538.0,115.7 L 531.2,109.4 L 511.7,107.7 L 489.8,107.2 L 485.0,109.1 L 466.4,101.3 L 458.8,104.9 L 456.5,115.4 L 435.0,108.5 L 426.2,110.7 L 422.9,118.4 L 415.2,121.3 L 396.9,132.8 L 390.3,145.1 L 385.3,144.9 L 382.1,136.3 L 365.2,134.5 L 363.6,119.7 L 357.1,119.1 L 359.6,101.3 L 345.0,86.9 L 322.6,86.1 L 307.0,87.1 L 296.5,69.5 L 286.8,61.4 L 268.7,45.9 L 266.6,44.0 L 232.2,49.8 L 222.5,115.3 L 215.5,115.1 L 208.6,99.8 L 200.6,93.4 L 185.1,94.4 L 178.2,99.2 L 178.3,94.8 L 182.8,88.1 L 181.5,81.5 L 167.6,72.7 L 164.9,55.7 L 158.7,49.8 L 159.5,43.9 L 171.5,48.0 L 174.5,35.1 L 185.8,34.2 L 196.3,38.9 L 200.5,25.9 L 575.0,51.2 L 573.0,59.7 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country context" data-code="IDN" aria-label="Country area" role="button" tabindex="0" d="M 882.1,781.7 L 870.3,767.7 L 855.2,759.6 L 833.7,742.6 L 830.9,733.7 L 842.5,732.9 L 870.5,732.2 L 889.0,747.2 L 904.9,757.0 L 916.1,762.8 L 936.6,779.2 L 955.1,776.1 L 957.2,777.3 L 895.2,788.0 L 882.1,781.7 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country context" data-code="SOM" aria-label="Country area" role="button" tabindex="0" d="M 46.9,601.1 L 56.0,596.9 L 62.4,598.1 L 61.8,602.9 L 58.4,612.5 L 56.7,621.6 L 51.9,627.1 L 43.4,644.7 L 31.2,662.4 L 29.5,664.7 L 42.4,601.1 L 46.9,601.1 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country context" data-code="ARE" aria-label="Country area" role="button" tabindex="0" d="M 112.3,393.7 L 112.0,398.4 L 124.5,398.0 L 137.1,400.7 L 146.3,402.8 L 158.7,393.3 L 171.9,384.4 L 183.1,375.6 L 185.1,381.8 L 185.1,395.3 L 177.3,394.2 L 174.3,404.9 L 176.7,407.7 L 169.2,409.9 L 168.1,416.7 L 162.4,422.9 L 160.9,429.6 L 157.2,432.7 L 112.0,416.0 L 109.3,398.0 L 109.5,394.0 L 112.3,393.7 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country context" data-code="QAT" aria-label="Country area" role="button" tabindex="0" d="M 100.8,370.9 L 106.5,363.0 L 111.0,362.0 L 114.6,368.1 L 113.0,377.9 L 107.8,387.1 L 103.3,387.5 L 99.4,383.2 L 100.8,370.9 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country context" data-code="OMN" aria-label="Country area" role="button" tabindex="0" d="M 162.4,422.9 L 168.1,416.7 L 169.2,409.9 L 176.7,407.7 L 174.3,404.9 L 177.3,394.2 L 185.1,395.3 L 190.3,407.9 L 198.0,415.2 L 209.0,419.1 L 217.8,423.4 L 223.5,434.0 L 227.0,440.2 L 232.3,443.0 L 231.8,446.8 L 224.8,456.1 L 221.6,460.5 L 214.2,465.0 L 206.7,475.7 L 199.6,473.8 L 195.8,477.4 L 192.0,485.6 L 192.3,497.1 L 190.5,499.0 L 183.1,497.9 L 172.1,502.7 L 169.3,510.6 L 165.1,513.6 L 155.0,511.9 L 148.0,515.2 L 147.0,522.0 L 138.3,525.4 L 129.6,522.3 L 117.8,526.1 L 110.1,525.7 L 106.9,513.0 L 99.5,482.9 L 150.2,474.6 L 166.2,442.7 L 160.9,429.6 L 162.4,422.9 Z M 183.1,375.6 L 188.4,370.6 L 190.1,372.3 L 187.6,379.0 L 185.1,381.8 L 183.1,375.6 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country context" data-code="KHM" aria-label="Country area" role="button" tabindex="0" d="M 930.0,576.5 L 931.9,572.6 L 935.1,589.2 L 930.0,576.5 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country context" data-code="THA" aria-label="Country area" role="button" tabindex="0" d="M 930.0,576.5 L 935.1,589.2 L 936.4,595.8 L 921.4,591.3 L 907.1,594.2 L 907.2,580.4 L 892.5,583.1 L 894.4,602.1 L 889.5,628.7 L 886.5,644.9 L 889.8,657.3 L 901.1,655.9 L 910.9,670.6 L 916.6,685.1 L 928.2,693.4 L 939.2,693.5 L 949.9,700.9 L 945.5,709.2 L 934.3,713.5 L 931.3,704.7 L 915.6,699.5 L 913.0,703.2 L 904.9,697.7 L 900.5,689.5 L 889.6,681.1 L 879.8,674.2 L 878.6,685.0 L 873.7,675.8 L 873.9,664.6 L 876.3,647.1 L 881.7,628.0 L 888.3,610.4 L 879.1,595.9 L 878.1,587.9 L 874.6,578.7 L 861.3,567.0 L 856.0,559.1 L 861.2,555.0 L 864.8,539.3 L 856.3,529.2 L 844.0,518.5 L 833.9,504.9 L 840.2,500.8 L 844.7,481.4 L 855.8,478.8 L 863.9,470.0 L 872.3,464.6 L 880.0,468.5 L 882.7,478.5 L 893.6,477.3 L 892.9,495.7 L 896.0,510.7 L 911.1,497.6 L 916.5,499.6 L 917.9,499.3 L 931.9,572.6 L 930.0,576.5 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country context" data-code="LAO" aria-label="Country area" role="button" tabindex="0" d="M 916.5,499.6 L 911.1,497.6 L 896.0,510.7 L 892.9,495.7 L 893.6,477.3 L 882.7,478.5 L 880.0,468.5 L 872.3,464.6 L 874.6,457.8 L 886.0,444.5 L 888.1,448.2 L 896.6,447.1 L 890.7,428.4 L 898.3,424.5 L 904.8,430.9 L 917.9,499.3 L 916.5,499.6 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country context" data-code="VNM" aria-label="Country area" role="button" tabindex="0" d="M 898.3,424.5 L 902.9,421.0 L 904.8,430.9 L 898.3,424.5 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country context" data-code="MNG" aria-label="Country area" role="button" tabindex="0" d="M 829.7,85.6 L 816.4,85.3 L 799.5,90.8 L 771.9,91.1 L 757.6,93.7 L 748.5,84.2 L 740.3,68.6 L 732.1,67.6 L 715.1,58.4 L 697.6,57.9 L 682.0,56.5 L 676.6,49.1 L 677.3,43.8 L 826.6,22.0 L 839.3,88.7 L 829.7,85.6 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country context" data-code="KGZ" aria-label="Country area" role="button" tabindex="0" d="M 426.2,110.7 L 435.0,108.5 L 456.5,115.4 L 458.8,104.9 L 466.4,101.3 L 485.0,109.1 L 489.8,107.2 L 511.7,107.7 L 531.2,109.4 L 538.0,115.7 L 546.2,118.2 L 544.4,122.2 L 523.6,132.3 L 518.9,139.4 L 501.7,141.5 L 496.6,152.8 L 482.3,150.4 L 472.9,153.7 L 459.8,161.8 L 461.6,165.9 L 457.6,169.9 L 431.8,171.7 L 415.2,165.3 L 400.4,165.9 L 402.2,155.8 L 416.8,159.5 L 422.0,154.3 L 432.2,156.5 L 449.9,144.3 L 434.4,134.4 L 424.6,138.5 L 415.1,131.3 L 426.8,120.3 L 422.9,118.4 L 426.2,110.7 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country context" data-code="AZE" aria-label="Country area" role="button" tabindex="0" d="M 142.2,115.0 L 145.3,120.5 L 140.0,120.1 L 141.1,114.6 L 142.2,115.0 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country context" data-code="MYS" aria-label="Country area" role="button" tabindex="0" d="M 915.6,699.5 L 931.3,704.7 L 934.3,713.5 L 945.5,709.2 L 949.9,700.9 L 954.3,701.8 L 957.0,703.7 L 970.5,774.5 L 948.0,764.8 L 944.2,756.1 L 931.7,746.0 L 926.6,731.7 L 918.5,723.2 L 918.2,710.0 L 913.0,703.2 L 915.6,699.5 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country context" data-code="YEM" aria-label="Country area" role="button" tabindex="0" d="M 106.9,513.0 L 110.1,525.7 L 97.5,528.1 L 92.9,535.0 L 91.5,540.7 L 73.8,544.8 L 53.4,546.7 L 66.7,481.2 L 99.5,482.9 L 106.9,513.0 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country context" data-code="SAU" aria-label="Country area" role="button" tabindex="0" d="M 95.9,349.0 L 95.4,356.1 L 92.8,361.3 L 93.6,367.3 L 97.0,372.9 L 97.9,378.7 L 99.4,383.2 L 103.3,387.5 L 107.8,387.1 L 109.5,394.0 L 109.3,398.0 L 112.0,416.0 L 157.2,432.7 L 160.9,429.6 L 166.2,442.7 L 150.2,474.6 L 99.5,482.9 L 66.7,481.2 L 93.9,347.0 L 95.9,349.0 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country target" data-code="UZB" aria-label="Country area" role="button" tabindex="0" d="M 232.2,49.8 L 266.6,44.0 L 268.7,45.9 L 286.8,61.4 L 296.5,69.5 L 307.0,87.1 L 322.6,86.1 L 345.0,86.9 L 359.6,101.3 L 357.1,119.1 L 363.6,119.7 L 365.2,134.5 L 382.1,136.3 L 385.3,144.9 L 390.3,145.1 L 396.9,132.8 L 415.2,121.3 L 422.9,118.4 L 426.8,120.3 L 415.1,131.3 L 424.6,138.5 L 434.4,134.4 L 449.9,144.3 L 432.2,156.5 L 422.0,154.3 L 416.4,154.5 L 414.7,149.5 L 417.9,141.4 L 399.7,144.6 L 394.8,155.7 L 387.7,165.0 L 376.4,163.4 L 372.4,170.9 L 382.1,175.8 L 384.2,189.0 L 375.3,206.1 L 365.1,201.7 L 357.4,201.0 L 358.6,190.3 L 340.9,181.4 L 327.4,171.5 L 319.3,162.4 L 305.1,148.7 L 300.5,129.9 L 296.4,126.1 L 281.9,125.2 L 277.3,121.0 L 277.6,106.7 L 261.2,95.0 L 248.7,103.7 L 236.6,108.2 L 237.4,117.4 L 222.5,115.3 L 232.2,49.8 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country target" data-code="MMR" aria-label="Country area" role="button" tabindex="0" d="M 863.9,470.0 L 855.8,478.8 L 844.7,481.4 L 840.2,500.8 L 833.9,504.9 L 844.0,518.5 L 856.3,529.2 L 864.8,539.3 L 861.2,555.0 L 856.0,559.1 L 861.3,567.0 L 874.6,578.7 L 878.1,587.9 L 879.1,595.9 L 888.3,610.4 L 881.7,628.0 L 876.3,647.1 L 872.6,634.6 L 875.7,620.5 L 868.3,611.3 L 866.7,592.4 L 858.5,584.6 L 849.9,565.0 L 843.6,544.0 L 834.4,531.0 L 824.9,541.1 L 807.9,555.9 L 798.4,555.6 L 787.7,553.0 L 790.6,531.2 L 785.2,515.7 L 770.1,497.8 L 771.3,491.5 L 761.6,490.4 L 748.7,478.0 L 746.1,464.5 L 751.9,466.4 L 750.8,454.2 L 758.1,449.3 L 755.6,442.4 L 758.4,436.2 L 756.9,418.7 L 769.5,421.0 L 774.6,406.2 L 774.3,397.9 L 780.8,382.7 L 779.1,373.1 L 797.0,358.7 L 808.2,360.2 L 805.4,350.0 L 810.2,346.1 L 808.1,339.9 L 816.6,337.3 L 823.1,346.4 L 830.3,349.4 L 832.8,362.2 L 834.5,376.1 L 822.3,392.4 L 823.5,412.6 L 839.3,407.2 L 845.5,422.1 L 855.9,423.7 L 853.7,438.4 L 866.4,442.7 L 873.7,444.6 L 884.3,437.7 L 886.0,444.5 L 874.6,457.8 L 872.3,464.6 L 863.9,470.0 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country target" data-code="IND" aria-label="Country area" role="button" tabindex="0" d="M 810.2,346.1 L 805.4,350.0 L 808.2,360.2 L 797.0,358.7 L 779.1,373.1 L 780.8,382.7 L 774.3,397.9 L 774.6,406.2 L 769.5,421.0 L 756.9,418.7 L 758.4,436.2 L 755.6,442.4 L 758.1,449.3 L 750.8,454.2 L 739.5,428.4 L 735.2,428.9 L 733.9,440.0 L 724.4,432.2 L 728.2,422.1 L 735.0,420.3 L 740.5,405.2 L 731.3,403.4 L 717.1,405.1 L 702.2,404.3 L 699.7,392.6 L 692.4,392.5 L 679.6,386.2 L 675.2,398.2 L 687.0,406.2 L 678.0,413.3 L 675.0,419.8 L 685.0,423.5 L 683.2,433.9 L 689.7,446.2 L 693.4,459.9 L 691.7,466.3 L 680.9,467.0 L 661.6,472.1 L 663.5,484.8 L 655.7,495.4 L 633.3,508.4 L 616.2,529.5 L 604.5,540.8 L 588.6,552.7 L 588.8,560.6 L 580.7,565.1 L 566.0,571.7 L 558.3,572.9 L 553.6,586.1 L 557.6,608.4 L 558.8,622.8 L 552.0,639.4 L 552.5,669.1 L 543.6,670.1 L 535.9,683.6 L 541.3,689.3 L 525.4,694.5 L 519.6,706.6 L 512.5,711.7 L 495.8,695.2 L 487.9,670.6 L 481.4,652.9 L 475.5,644.6 L 466.6,627.7 L 462.8,606.0 L 460.1,595.2 L 445.4,571.2 L 439.5,537.8 L 435.3,515.8 L 436.0,495.2 L 433.4,479.2 L 409.7,488.5 L 398.6,485.9 L 378.9,464.2 L 386.8,458.5 L 382.6,451.6 L 365.1,436.1 L 376.1,425.4 L 410.3,427.3 L 407.9,412.6 L 399.7,403.6 L 398.6,390.4 L 389.0,382.3 L 406.6,365.3 L 424.1,367.4 L 440.4,350.1 L 450.3,333.1 L 465.0,316.3 L 465.0,304.1 L 477.6,294.4 L 466.0,285.7 L 461.3,274.0 L 456.5,258.8 L 463.7,251.5 L 485.2,256.1 L 501.1,253.6 L 514.8,239.0 L 530.3,259.1 L 529.1,273.2 L 534.9,281.9 L 534.6,290.6 L 524.1,288.5 L 528.5,307.3 L 543.1,317.9 L 563.9,329.3 L 554.7,337.3 L 549.3,353.4 L 564.0,359.4 L 578.5,367.3 L 598.6,376.0 L 619.5,377.1 L 628.8,385.2 L 640.7,386.1 L 659.3,388.7 L 672.0,387.4 L 673.2,380.6 L 670.3,370.0 L 670.9,362.6 L 679.7,358.2 L 682.2,371.5 L 682.8,374.8 L 697.2,380.0 L 706.5,376.4 L 719.4,376.3 L 731.7,374.4 L 731.6,363.9 L 724.9,359.2 L 736.7,355.7 L 748.9,341.5 L 764.6,328.6 L 777.6,331.1 L 787.2,322.5 L 795.6,332.0 L 791.6,339.8 L 808.1,339.9 L 810.2,346.1 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country target" data-code="BGD" aria-label="Country area" role="button" tabindex="0" d="M 751.9,466.4 L 746.1,464.5 L 748.7,478.0 L 743.1,469.7 L 741.3,461.1 L 737.4,453.3 L 729.7,444.2 L 715.2,445.0 L 717.4,451.9 L 713.4,461.8 L 706.3,459.0 L 704.3,462.3 L 699.7,460.9 L 693.4,459.9 L 689.7,446.2 L 683.2,433.9 L 685.0,423.5 L 675.0,419.8 L 678.0,413.3 L 687.0,406.2 L 675.2,398.2 L 679.6,386.2 L 692.4,392.5 L 699.7,392.6 L 702.2,404.3 L 717.1,405.1 L 731.3,403.4 L 740.5,405.2 L 735.0,420.3 L 728.2,422.1 L 724.4,432.2 L 733.9,440.0 L 735.2,428.9 L 739.5,428.4 L 750.8,454.2 L 751.9,466.4 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country target" data-code="BTN" aria-label="Country area" role="button" tabindex="0" d="M 731.6,363.9 L 731.7,374.4 L 719.4,376.3 L 706.5,376.4 L 697.2,380.0 L 682.8,374.8 L 682.2,371.5 L 691.0,358.0 L 698.7,352.9 L 709.8,355.8 L 717.8,355.4 L 724.9,359.2 L 731.6,363.9 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country target" data-code="NPL" aria-label="Country area" role="button" tabindex="0" d="M 670.3,370.0 L 673.2,380.6 L 672.0,387.4 L 659.3,388.7 L 640.7,386.1 L 628.8,385.2 L 619.5,377.1 L 598.6,376.0 L 578.5,367.3 L 564.0,359.4 L 549.3,353.4 L 554.7,337.3 L 563.9,329.3 L 569.9,325.0 L 582.0,329.8 L 597.5,340.3 L 605.9,342.3 L 611.4,350.2 L 623.2,352.9 L 635.9,359.6 L 653.2,362.3 L 670.9,362.6 L 670.3,370.0 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country target" data-code="PAK" aria-label="Country area" role="button" tabindex="0" d="M 501.1,253.6 L 485.2,256.1 L 463.7,251.5 L 456.5,258.8 L 461.3,274.0 L 466.0,285.7 L 477.6,294.4 L 465.0,304.1 L 465.0,316.3 L 450.3,333.1 L 440.4,350.1 L 424.1,367.4 L 406.6,365.3 L 389.0,382.3 L 398.6,390.4 L 399.7,403.6 L 407.9,412.6 L 410.3,427.3 L 376.1,425.4 L 365.1,436.1 L 353.9,431.0 L 350.2,418.5 L 339.2,404.7 L 310.6,405.5 L 285.6,403.3 L 263.7,403.3 L 271.7,384.4 L 294.6,378.0 L 294.1,370.1 L 287.2,366.6 L 288.4,351.6 L 274.9,342.6 L 270.1,331.7 L 263.8,321.9 L 287.6,333.4 L 302.7,332.4 L 311.4,335.5 L 314.8,332.0 L 325.0,334.5 L 344.8,329.0 L 346.5,314.6 L 355.4,305.6 L 366.3,306.4 L 368.2,301.7 L 379.5,300.2 L 384.8,302.1 L 390.8,297.7 L 390.6,287.3 L 397.3,277.4 L 406.7,273.5 L 401.7,261.8 L 415.3,263.0 L 419.5,257.0 L 419.2,250.4 L 426.6,243.4 L 425.3,234.8 L 422.3,227.3 L 430.8,220.1 L 445.9,216.9 L 462.0,215.3 L 469.2,212.3 L 477.3,210.4 L 487.5,218.7 L 491.6,232.0 L 514.8,239.0 L 501.1,253.6 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country target" data-code="AFG" aria-label="Country area" role="button" tabindex="0" d="M 365.1,201.7 L 375.3,206.1 L 379.4,208.5 L 389.8,203.5 L 394.3,207.2 L 399.2,199.4 L 407.5,200.3 L 409.8,197.8 L 411.6,190.8 L 417.8,185.0 L 425.1,189.3 L 423.3,194.6 L 427.5,195.6 L 425.6,210.2 L 430.9,216.1 L 435.9,212.6 L 442.1,211.1 L 451.0,203.6 L 460.6,205.1 L 474.9,205.4 L 477.3,210.4 L 469.2,212.3 L 462.0,215.3 L 445.9,216.9 L 430.8,220.1 L 422.3,227.3 L 425.3,234.8 L 426.6,243.4 L 419.2,250.4 L 419.5,257.0 L 415.3,263.0 L 401.7,261.8 L 406.7,273.5 L 397.3,277.4 L 390.6,287.3 L 390.8,297.7 L 384.8,302.1 L 379.5,300.2 L 368.2,301.7 L 366.3,306.4 L 355.4,305.6 L 346.5,314.6 L 344.8,329.0 L 325.0,334.5 L 314.8,332.0 L 311.4,335.5 L 302.7,332.4 L 287.6,333.4 L 263.8,321.9 L 278.9,308.1 L 279.0,297.1 L 268.3,292.9 L 268.4,282.0 L 265.4,267.8 L 272.6,259.2 L 266.7,256.0 L 272.1,244.0 L 280.4,223.3 L 294.0,231.5 L 304.9,230.3 L 308.6,222.8 L 320.0,221.3 L 328.4,216.8 L 332.4,203.2 L 344.4,200.9 L 347.1,194.9 L 353.2,200.1 L 357.4,201.0 L 365.1,201.7 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country target" data-code="TJK" aria-label="Country area" role="button" tabindex="0" d="M 384.2,189.0 L 382.1,175.8 L 372.4,170.9 L 376.4,163.4 L 387.7,165.0 L 394.8,155.7 L 399.7,144.6 L 417.9,141.4 L 414.7,149.5 L 416.4,154.5 L 422.0,154.3 L 416.8,159.5 L 402.2,155.8 L 400.4,165.9 L 415.2,165.3 L 431.8,171.7 L 457.6,169.9 L 460.7,186.2 L 465.3,184.5 L 473.6,188.6 L 473.0,195.4 L 474.9,205.4 L 460.6,205.1 L 451.0,203.6 L 442.1,211.1 L 435.9,212.6 L 430.9,216.1 L 425.6,210.2 L 427.5,195.6 L 423.3,194.6 L 425.1,189.3 L 417.8,185.0 L 411.6,190.8 L 409.8,197.8 L 407.5,200.3 L 399.2,199.4 L 394.3,207.2 L 389.8,203.5 L 379.4,208.5 L 375.3,206.1 L 384.2,189.0 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country target" data-code="TKM" aria-label="Country area" role="button" tabindex="0" d="M 185.1,94.4 L 200.6,93.4 L 208.6,99.8 L 215.5,115.1 L 222.5,115.3 L 237.4,117.4 L 236.6,108.2 L 248.7,103.7 L 261.2,95.0 L 277.6,106.7 L 277.3,121.0 L 281.9,125.2 L 296.4,126.1 L 300.5,129.9 L 305.1,148.7 L 319.3,162.4 L 327.4,171.5 L 340.9,181.4 L 358.6,190.3 L 357.4,201.0 L 353.2,200.1 L 347.1,194.9 L 344.4,200.9 L 332.4,203.2 L 328.4,216.8 L 320.0,221.3 L 308.6,222.8 L 304.9,230.3 L 294.0,231.5 L 280.4,223.3 L 280.9,208.7 L 270.6,206.8 L 256.8,189.5 L 246.0,186.1 L 232.1,175.2 L 222.6,172.2 L 216.1,174.4 L 207.1,172.5 L 195.7,180.8 L 183.1,182.0 L 182.7,169.4 L 187.8,151.7 L 178.3,144.0 L 183.9,132.8 L 175.2,130.2 L 180.8,116.1 L 192.5,122.5 L 205.1,118.9 L 197.3,106.8 L 195.3,96.1 L 183.9,98.7 L 180.3,111.3 L 178.2,99.2 L 185.1,94.4 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country target" data-code="IRN" aria-label="Country area" role="button" tabindex="0" d="M 132.1,169.4 L 139.8,179.8 L 158.8,186.5 L 181.1,185.8 L 183.1,182.0 L 195.7,180.8 L 207.1,172.5 L 216.1,174.4 L 222.6,172.2 L 232.1,175.2 L 246.0,186.1 L 256.8,189.5 L 270.6,206.8 L 280.9,208.7 L 280.4,223.3 L 272.1,244.0 L 266.7,256.0 L 272.6,259.2 L 265.4,267.8 L 268.4,282.0 L 268.3,292.9 L 279.0,297.1 L 278.9,308.1 L 263.8,321.9 L 270.1,331.7 L 274.9,342.6 L 288.4,351.6 L 287.2,366.6 L 294.1,370.1 L 294.6,378.0 L 271.7,384.4 L 263.7,403.3 L 235.5,394.7 L 219.4,388.6 L 202.5,384.0 L 199.1,362.4 L 192.3,358.3 L 180.3,359.5 L 163.8,365.2 L 146.3,356.4 L 133.6,340.9 L 120.1,333.4 L 113.3,315.7 L 107.0,291.2 L 105.2,291.5 L 130.2,168.4 L 132.1,169.4 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country target" data-code="LKA" aria-label="Country area" role="button" tabindex="0" d="M 585.7,736.7 L 578.4,742.0 L 563.0,746.5 L 554.1,732.5 L 550.5,707.1 L 557.8,678.3 L 570.1,687.8 L 578.6,699.9 L 587.8,718.0 L 585.7,736.7 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <path class="country target" data-code="CHN" aria-label="Country area" role="button" tabindex="0" d="M 544.9,108.0 L 553.8,103.1 L 541.3,72.0 L 566.6,64.0 L 573.0,59.7 L 575.0,51.2 L 677.3,43.8 L 676.6,49.1 L 682.0,56.5 L 697.6,57.9 L 715.1,58.4 L 732.1,67.6 L 740.3,68.6 L 748.5,84.2 L 757.6,93.7 L 771.9,91.1 L 799.5,90.8 L 816.4,85.3 L 829.7,85.6 L 839.3,88.7 L 902.9,421.0 L 898.3,424.5 L 890.7,428.4 L 896.6,447.1 L 888.1,448.2 L 886.0,444.5 L 884.3,437.7 L 873.7,444.6 L 866.4,442.7 L 853.7,438.4 L 855.9,423.7 L 845.5,422.1 L 839.3,407.2 L 823.5,412.6 L 822.3,392.4 L 834.5,376.1 L 832.8,362.2 L 830.3,349.4 L 823.1,346.4 L 816.6,337.3 L 808.1,339.9 L 791.6,339.8 L 795.6,332.0 L 787.2,322.5 L 777.6,331.1 L 764.6,328.6 L 748.9,341.5 L 736.7,355.7 L 724.9,359.2 L 717.8,355.4 L 709.8,355.8 L 698.7,352.9 L 691.0,358.0 L 682.2,371.5 L 679.7,358.2 L 670.9,362.6 L 653.2,362.3 L 635.9,359.6 L 623.2,352.9 L 611.4,350.2 L 605.9,342.3 L 597.5,340.3 L 582.0,329.8 L 569.9,325.0 L 563.9,329.3 L 543.1,317.9 L 528.5,307.3 L 524.1,288.5 L 534.6,290.6 L 534.9,281.9 L 529.1,273.2 L 530.3,259.1 L 514.8,239.0 L 491.6,232.0 L 487.5,218.7 L 477.3,210.4 L 474.9,205.4 L 473.0,195.4 L 473.6,188.6 L 465.3,184.5 L 460.7,186.2 L 457.6,169.9 L 461.6,165.9 L 459.8,161.8 L 472.9,153.7 L 482.3,150.4 L 496.6,152.8 L 501.7,141.5 L 518.9,139.4 L 523.6,132.3 L 544.4,122.2 L 546.2,118.2 L 544.9,108.0 Z" fill-rule="evenodd" clip-rule="evenodd"></path>
+              <g class="target maldives" data-code="MDV" role="button" tabindex="0" aria-label="Maldives map marker">
+  <circle class="maldives-hit" cx="439.0" cy="796.4" r="17" />
+  <circle class="maldives-dot" cx="439.0" cy="796.4" r="5.5" />
+</g>
+            </g>
+          </svg>
+        <div class="map-gate" id="map-gate">
+          <div class="gate-badge"><div class="gate-icon">⌖</div><strong>Choose your mode to unlock the map</strong><span>Pick Pin Mode or Typing Mode, enter your player name, then hit Start.</span></div>
+        </div>
+      </div>
+      <div class="map-legend"><span class="legend-item"><i class="swatch"></i> Countries in the challenge</span><span class="legend-item"><i class="swatch context"></i> Nearby countries</span><span class="legend-item" id="highlight-legend" hidden><i class="swatch current"></i> Country to name</span></div>
+    </section>
+
+    <aside class="control-card" aria-label="Game controls">
+      <section class="start-panel" id="start-panel">
+        <div class="panel-kicker">01 / Pick your challenge</div>
+        <h2 class="panel-title">Choose a mode</h2>
+        <p class="panel-copy">Pick how you want to play. Your speedrun starts when you press Start.</p>
+        <div class="mode-grid" role="group" aria-label="Choose game mode">
+          <button class="mode-choice" id="pin-choice" type="button" aria-pressed="false">
+            <span class="mode-icon">📍</span><strong>Pin Mode</strong><small>Find the country by clicking it on the map.</small>
+          </button>
+          <button class="mode-choice" id="typing-choice" type="button" aria-pressed="false">
+            <span class="mode-icon">⌨️</span><strong>Typing Mode</strong><small>Read the gold highlight and type its name.</small>
+          </button>
+        </div>
+        <label class="field-label" for="player-name">Player name</label>
+        <input class="name-input" id="player-name" maxlength="16" autocomplete="nickname" placeholder="Enter a name for the leaderboard">
+        <button class="start-btn" id="start-btn" type="button" disabled>Choose a mode first</button>
+        <p class="start-hint">All 14 countries appear once in a shuffled order. Lowest time wins; mistakes count as a tiebreaker.</p>
+      </section>
+
+      <section class="game-panel" id="game-panel" hidden>
+        <div class="game-head"><span class="mode-tag" id="mode-tag">PIN MODE</span><div class="timer-box"><span>SPEEDRUN TIMER</span><strong id="timer">00:00.00</strong></div></div>
+        <div class="question-label" id="question-label">Find this country</div>
+        <h2 class="question" id="question">India</h2>
+        <p class="instruction" id="instruction">Click the country on the map.</p>
+        <form class="answer-form" id="answer-form" hidden><input class="answer-input" id="answer" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type a country name" aria-label="Country name"><button class="check-btn" type="submit">Check</button></form>
+        <div class="status" id="status" role="status" aria-live="polite">The timer starts now!</div>
+        <div class="progress-head"><span>ROUND PROGRESS</span><span id="progress-label">0 / 14</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="stats"><div class="stat"><strong id="correct-count">0</strong><span>Correct</span></div><div class="stat"><strong id="miss-count">0</strong><span>Mistakes / skips</span></div></div>
+        <div class="game-actions"><button class="skip-btn" id="skip-btn" type="button">Skip country</button><button class="reset-btn" id="quit-btn" type="button">End run</button></div>
+        <div class="finish-message" id="finish-message" hidden><strong id="finish-title">Run complete!</strong><span id="finish-copy"></span></div>
+        <button class="again-btn" id="again-btn" type="button" hidden>Choose another mode</button>
+      </section>
+    </aside>
+  </main>
+
+  <section class="leaderboard-section" aria-label="Fastest times leaderboard">
+    <div class="section-heading"><div><div class="panel-kicker">02 / The records</div><h2>Hall of Fastest Times</h2></div><p id="leaderboard-source">Local records on this device</p></div>
+    <div class="leaderboards">
+      <article class="leaderboard-card"><div class="leaderboard-title"><strong>📍 Pin Mode</strong><span>Fastest runs</span></div><ol class="score-list" id="pin-leaderboard"><li class="score-empty">No times yet — set the first record!</li></ol></article>
+      <article class="leaderboard-card"><div class="leaderboard-title"><strong>⌨️ Typing Mode</strong><span>Fastest runs</span></div><ol class="score-list" id="typing-leaderboard"><li class="score-empty">No times yet — set the first record!</li></ol></article>
+    </div>
+    <p class="leaderboard-note" id="leaderboard-note">These records are saved in this browser. To make one shared leaderboard for all your friends, connect the free Supabase database using the setup guide in the ZIP.</p>
+  </section>
+
+  <footer class="footer"><span>South Asia · 14-country speedrun · Map outlines simplified from Natural Earth</span><div class="by-knox">BY KNOX</div></footer>
+</div>
+
+<script>
+  // OPTIONAL: Add your Supabase project URL and publishable key here to enable one shared leaderboard for everyone.
+  // Keep the table protected with the SQL policies in supabase_setup.sql. Never put a secret key here.
+  const SUPABASE_URL = '';
+  const SUPABASE_PUBLISHABLE_KEY = '';
+
+  const countries = [
+    {code:'TKM',name:'Turkmenistan'}, {code:'UZB',name:'Uzbekistan'}, {code:'TJK',name:'Tajikistan'},
+    {code:'AFG',name:'Afghanistan'}, {code:'IRN',name:'Iran'}, {code:'PAK',name:'Pakistan'},
+    {code:'CHN',name:'China'}, {code:'NPL',name:'Nepal'}, {code:'BTN',name:'Bhutan'},
+    {code:'IND',name:'India'}, {code:'BGD',name:'Bangladesh'}, {code:'MMR',name:'Myanmar'},
+    {code:'LKA',name:'Sri Lanka'}, {code:'MDV',name:'Maldives'}
+  ];
+  const $ = id => document.getElementById(id);
+  const map = $('map');
+  const answerForm = $('answer-form');
+  const answerInput = $('answer');
+  const modeButtons = {pin:$('pin-choice'),typing:$('typing-choice')};
+  const LOCAL_KEY = 'byKnoxSouthAsiaSpeedrunScoresV1';
+  let chosenMode = '';
+  let mode = '';
+  let playerName = '';
+  let order = [];
+  let index = 0;
+  let correct = 0;
+  let mistakes = 0;
+  let locked = false;
+  let started = false;
+  let finished = false;
+  let startedAt = 0;
+  let finalTime = 0;
+  let tickId = null;
+  let nextTimer = null;
+  let scoreSaved = false;
+
+  function shuffle(items){for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[items[i],items[j]]=[items[j],items[i]];}return items;}
+  function currentCountry(){return order[index];}
+  function countryShape(code){return map.querySelector(`[data-code="${code}"]`);}
+  function normalize(value){return value.trim().toLocaleLowerCase().replace(/\s+/g,' ');}
+  function formatTime(ms){const centiseconds=Math.floor(ms/10);const minutes=Math.floor(centiseconds/6000);const seconds=Math.floor((centiseconds%6000)/100);const cs=centiseconds%100;return `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}.${String(cs).padStart(2,'0')}`;}
+  function currentElapsed(){return started ? (finished ? finalTime : performance.now()-startedAt) : 0;}
+  function updateTimer(){ $('timer').textContent=formatTime(currentElapsed()); }
+  function setStatus(message,kind=''){const el=$('status');el.textContent=message;el.className='status'+(kind?' '+kind:'');}
+  function updateStats(){const done=Math.min(index,countries.length);$('progress-label').textContent=`${done} / ${countries.length}`;$('progress-fill').style.width=`${done/countries.length*100}%`;$('correct-count').textContent=correct;$('miss-count').textContent=mistakes;}
+  function clearMapStates(){map.querySelectorAll('.target').forEach(el=>el.classList.remove('is-current','correct-flash','wrong-flash'));}
+  function setModeSelection(next){chosenMode=next;Object.entries(modeButtons).forEach(([key,button])=>{const active=key===next;button.classList.toggle('selected',active);button.setAttribute('aria-pressed',String(active));});$('start-btn').disabled=!next;$('start-btn').textContent=next?'Start speedrun':'Choose a mode first';}
+  function renderGame(){
+    clearMapStates();map.classList.toggle('typing-mode',mode==='typing');$('highlight-legend').hidden=mode!=='typing';
+    $('mode-tag').textContent=mode==='pin'?'📍 PIN MODE':'⌨️ TYPING MODE';updateStats();updateTimer();
+    if(finished){
+      $('question-label').textContent='ROUND COMPLETE';$('question').textContent='You did it!';$('instruction').textContent=`You got through all ${countries.length} countries.`;answerForm.hidden=true;$('skip-btn').disabled=true;$('skip-btn').hidden=true;$('quit-btn').hidden=true;
+      $('finish-message').hidden=false;$('finish-title').textContent=`Final time: ${formatTime(finalTime)}`;$('finish-copy').textContent=`${correct} correct · ${mistakes} mistakes or skips · ${playerName}. Your time is being saved to the leaderboard below.`;$('again-btn').hidden=false;setStatus('Run complete. Check the leaderboard below!','good');return;
+    }
+    $('finish-message').hidden=true;$('again-btn').hidden=true;$('skip-btn').disabled=false;$('skip-btn').hidden=false;$('quit-btn').hidden=false;
+    const target=currentCountry();answerInput.disabled=false;answerInput.value='';
+    if(mode==='pin'){$('question-label').textContent=`FIND THIS COUNTRY · ${index+1} OF ${countries.length}`;$('question').textContent=target.name;$('instruction').textContent='Click the matching country on the map. The next country appears when you get it right.';answerForm.hidden=true;setStatus('Click the matching country on the map.');}
+    else{$('question-label').textContent=`TYPE THE COUNTRY · ${index+1} OF ${countries.length}`;$('question').textContent='Which country is highlighted?';$('instruction').textContent='Find the gold country, type its name, and press Check.';answerForm.hidden=false;const shape=countryShape(target.code);if(shape)shape.classList.add('is-current');setStatus('Type the name of the highlighted country.');setTimeout(()=>{if(started&&!finished&&mode==='typing')answerInput.focus();},40);}
+  }
+  function startRun(){
+    if(!chosenMode)return;
+    mode=chosenMode;playerName=($('player-name').value.trim()||'Player').replace(/[<>]/g,'').slice(0,16)||'Player';
+    order=shuffle([...countries]);index=0;correct=0;mistakes=0;locked=false;finished=false;started=true;scoreSaved=false;finalTime=0;startedAt=performance.now();
+    $('start-panel').hidden=true;$('game-panel').hidden=false;$('map-gate').hidden=true;$('map').classList.toggle('typing-mode',mode==='typing');
+    tickId=setInterval(updateTimer,30);renderGame();
+  }
+  function advance(){if(nextTimer)clearTimeout(nextTimer);index++;locked=false;if(index>=countries.length)completeRun();else renderGame();}
+  function answerCorrect(){if(locked||finished)return;locked=true;correct++;updateStats();const shape=countryShape(currentCountry().code);if(shape){shape.classList.remove('is-current','wrong-flash');shape.classList.add('correct-flash');}setStatus('Correct! Keep going.','good');if(index===countries.length-1){advance();}else{nextTimer=setTimeout(advance,340);}}
+  function answerWrong(message='Not quite — try again.'){if(locked||finished)return;mistakes++;updateStats();setStatus(message,'bad');}
+  function handlePin(code){if(mode!=='pin'||locked||finished)return;const target=currentCountry();if(code===target.code)answerCorrect();else{const hit=countryShape(code);if(hit){hit.classList.add('wrong-flash');setTimeout(()=>hit.classList.remove('wrong-flash'),420);}answerWrong(`Not ${code=== 'MDV'?'Maldives':'that country'} — try ${target.name}.`);}}
+  function getLocalScores(){try{return JSON.parse(localStorage.getItem(LOCAL_KEY)||'{"pin":[],"typing":[]}');}catch{return {pin:[],typing:[]};}}
+  function saveLocalScore(entry){const scores=getLocalScores();scores[mode]=[...(scores[mode]||[]),entry].sort((a,b)=>a.time_ms-b.time_ms||a.mistakes-b.mistakes).slice(0,10);localStorage.setItem(LOCAL_KEY,JSON.stringify(scores));}
+  function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+  function renderBoard(id,rows){const list=$(id);if(!rows||rows.length===0){list.innerHTML='<li class="score-empty">No times yet — set the first record!</li>';return;}list.innerHTML=rows.slice(0,5).map((row,i)=>`<li><span class="rank">${String(i+1).padStart(2,'0')}</span><span class="player-name" title="${escapeHtml(row.player)}">${escapeHtml(row.player)} <small style="color:#73839e;font-weight:500">· ${row.mistakes} miss</small></span><span class="score-time">${formatTime(Number(row.time_ms))}</span></li>`).join('');}
+  async function onlineRequest(path,options={}){const response=await fetch(`${SUPABASE_URL.replace(/\/$/,'')}/rest/v1/${path}`,{...options,headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json',...(options.headers||{})}});if(!response.ok)throw new Error(`Leaderboard server returned ${response.status}`);if(response.status===204)return null;return response.json();}
+  async function refreshBoards(){
+    const local=getLocalScores();
+    if(SUPABASE_URL&&SUPABASE_PUBLISHABLE_KEY){
+      try{
+        const [pinRows,typingRows]=await Promise.all(['pin','typing'].map(m=>onlineRequest(`scores?select=player,mode,time_ms,mistakes,created_at&mode=eq.${m}&order=time_ms.asc,mistakes.asc,created_at.asc&limit=5`)));
+        renderBoard('pin-leaderboard',pinRows);renderBoard('typing-leaderboard',typingRows);$('leaderboard-source').textContent='Shared online leaderboard';$('leaderboard-note').textContent='Shared records are loaded from your connected Supabase database. Fastest time ranks first; fewest mistakes breaks ties.';return;
+      }catch(error){console.warn(error);$('leaderboard-source').textContent='Local records · online sync unavailable';$('leaderboard-note').textContent='Could not reach the shared leaderboard, so these are records saved in this browser only. Check your Supabase URL, public key, table, and policies.';}
+    }else{$('leaderboard-source').textContent='Local records on this device';$('leaderboard-note').textContent='These records are saved in this browser only. To let all your friends share one leaderboard, add your Supabase project URL and publishable key in the two settings near the top of the script.';}
+    renderBoard('pin-leaderboard',local.pin||[]);renderBoard('typing-leaderboard',local.typing||[]);
+  }
+  async function saveScore(){
+    if(scoreSaved)return;scoreSaved=true;
+    const entry={player:playerName,mode,time_ms:Math.max(1,Math.round(finalTime)),mistakes,created_at:new Date().toISOString()};
+    try{saveLocalScore(entry);}catch(error){console.warn('Could not save local score',error);}
+    if(SUPABASE_URL&&SUPABASE_PUBLISHABLE_KEY){
+      try{await onlineRequest('scores',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({player:entry.player,mode:entry.mode,time_ms:entry.time_ms,mistakes:entry.mistakes})});setStatus('Run saved to the shared leaderboard!','good');}
+      catch(error){console.warn(error);setStatus('Saved on this device, but online sync failed.','bad');}
+    }else{setStatus('Saved on this device. Connect Supabase for the shared friends leaderboard.','good');}
+    await refreshBoards();
+  }
+  function completeRun(){finished=true;finalTime=performance.now()-startedAt;if(tickId){clearInterval(tickId);tickId=null;}renderGame();saveScore();}
+  function quitRun(){if(!started||finished)return;if(tickId){clearInterval(tickId);tickId=null;}if(nextTimer)clearTimeout(nextTimer);finished=true;finalTime=performance.now()-startedAt;$('question-label').textContent='RUN ENDED';$('question').textContent='Run ended';$('instruction').textContent='This run was not added to the leaderboard because you did not finish all 14 countries.';$('finish-message').hidden=false;$('finish-title').textContent=`Time: ${formatTime(finalTime)}`;$('finish-copy').textContent=`${index} of ${countries.length} countries completed. Start a new full run to get a leaderboard time.`;$('again-btn').hidden=false;$('skip-btn').disabled=true;$('skip-btn').hidden=true;$('quit-btn').hidden=true;answerForm.hidden=true;updateTimer();}
+  function backToStart(){if(tickId){clearInterval(tickId);tickId=null;}if(nextTimer)clearTimeout(nextTimer);started=false;finished=false;mode='';locked=false;$('game-panel').hidden=true;$('start-panel').hidden=false;$('map-gate').hidden=false;clearMapStates();setModeSelection(chosenMode);}
+
+  Object.entries(modeButtons).forEach(([key,button])=>button.addEventListener('click',()=>setModeSelection(key)));
+  $('start-btn').addEventListener('click',startRun);$('again-btn').addEventListener('click',backToStart);$('quit-btn').addEventListener('click',quitRun);
+  $('skip-btn').addEventListener('click',()=>{if(locked||finished)return;mistakes++;updateStats();setStatus(`Skipped — the answer was ${currentCountry().name}.`,'bad');locked=true;nextTimer=setTimeout(advance,450);});
+  answerForm.addEventListener('submit',event=>{event.preventDefault();if(mode!=='typing'||locked||finished)return;const typed=normalize(answerInput.value);if(!typed){setStatus('Type a country name first.','bad');answerInput.focus();return;}const target=currentCountry();const accepted=[target.name.toLocaleLowerCase()];if(target.code==='MMR')accepted.push('burma');if(target.code==='LKA')accepted.push('ceylon');if(accepted.includes(typed))answerCorrect();else{answerWrong('Not quite — check the gold country and try again.');answerInput.select();}});
+  map.querySelectorAll('.target').forEach(shape=>{const code=shape.getAttribute('data-code');shape.addEventListener('click',()=>handlePin(code));shape.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();handlePin(code);}});});
+  $('player-name').addEventListener('keydown',event=>{if(event.key==='Enter'&&chosenMode)startRun();});
+  refreshBoards();
+</script>
+</body>
+</html>
