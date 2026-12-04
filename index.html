@@ -85,6 +85,44 @@
 
     .tycoon-tech-branch{border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:11px;background:rgba(255,255,255,.025);margin-bottom:9px}.tycoon-tech-branch-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}.tycoon-tech-branch-head strong{font-size:10px}.tycoon-tech-chain{display:grid;grid-template-columns:1fr;gap:6px}.tycoon-tech-node{border:1px solid rgba(86,216,242,.18);border-radius:11px;padding:9px;background:linear-gradient(105deg,rgba(86,216,242,.06),rgba(185,156,255,.055));display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center}.tycoon-tech-node.is-owned{border-color:rgba(112,225,167,.45);background:rgba(65,163,115,.1)}.tycoon-tech-node .tech-icon{font-size:19px}.tycoon-tech-node strong{font-size:9px;display:block}.tycoon-tech-node small{display:block;color:var(--muted);font-size:8px;line-height:1.4;margin-top:3px}.tycoon-tech-link{text-align:center;color:#82cfe2;font-size:10px;font-weight:1000;line-height:1}
 
+
+    /* Tycoon map quiz: reuses the exact 16-target worksheet map from Classic mode. */
+    .tycoon-map-shell{margin:12px 0 10px;border:1px solid rgba(86,216,242,.24);border-radius:14px;padding:10px;background:rgba(7,15,33,.24)}
+    .tycoon-map-caption{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#d9e8fa;font-size:9px;font-weight:900;margin:0 2px 8px}
+    .tycoon-map-caption span:last-child{color:var(--muted);font-weight:700}
+    .tycoon-map-slot{overflow:hidden;border:1px solid #a7c4cf;border-radius:11px;background:#eaf4f7;line-height:0}
+    .tycoon-map-copy{display:block;width:100%;height:auto;aspect-ratio:1000/810;max-height:520px}
+    .tycoon-map-copy .context{display:none!important;pointer-events:none!important}
+    .tycoon-map-copy .country{stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+    .tycoon-map-copy .target{stroke:#526b7b;stroke-width:1.6;cursor:pointer;transition:filter .12s,stroke .12s;vector-effect:non-scaling-stroke}
+    .tycoon-map-copy .target:hover{filter:brightness(.94);stroke:#233d57;stroke-width:2.8}
+    .tycoon-map-copy .target:focus-visible{outline:none;stroke:#0d6b8d;stroke-width:4}
+    .tycoon-map-copy .target.correct-flash{fill:#62d99e!important;stroke:#19724d!important;stroke-width:3.2!important}
+    .tycoon-map-copy .target.wrong-flash{fill:#ff8f9e!important;stroke:#a52b49!important;stroke-width:3!important}
+    .tycoon-map-copy .target.map-disabled{pointer-events:none;cursor:default}.tycoon-map-copy.map-locked .target{pointer-events:none;cursor:default}
+    .tycoon-map-copy .maldives-hit{fill:transparent;stroke:transparent;pointer-events:all;cursor:pointer}
+    .tycoon-map-copy .maldives-dot{fill:#c7b6ff;stroke:#62518e;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
+    .tycoon-map-copy .maldives.correct-flash .maldives-dot{fill:#62d99e;stroke:#19724d;stroke-width:3}
+    .tycoon-map-copy .maldives.wrong-flash .maldives-dot{fill:#ff8f9e;stroke:#a52b49;stroke-width:3}
+    .tycoon-map-copy .water-target{fill:#83dff0!important;fill-opacity:.62;stroke:#298ca7!important;stroke-dasharray:5 3}
+    .tycoon-map-copy .water-target.correct-flash{fill:#62d99e!important;fill-opacity:.94}
+    .tycoon-map-copy .water-target.wrong-flash{fill:#ff8f9e!important;fill-opacity:.94}
+    .tycoon-map-copy [data-code="TKM"]{fill:#ffd98a}.tycoon-map-copy [data-code="UZB"]{fill:#a5e9d0}.tycoon-map-copy [data-code="TJK"]{fill:#cdb8ff}.tycoon-map-copy [data-code="AFG"]{fill:#ffb3c9}.tycoon-map-copy [data-code="IRN"]{fill:#f7c58c}.tycoon-map-copy [data-code="PAK"]{fill:#a8d9ff}.tycoon-map-copy [data-code="CHN"]{fill:#b9c9ff}.tycoon-map-copy [data-code="NPL"]{fill:#f7b5aa}.tycoon-map-copy [data-code="BTN"]{fill:#d7b7f4}.tycoon-map-copy [data-code="IND"]{fill:#ffd2a6}.tycoon-map-copy [data-code="BGD"]{fill:#b4eaa1}.tycoon-map-copy [data-code="MMR"]{fill:#a2e3e5}.tycoon-map-copy [data-code="LKA"]{fill:#ffc4e1}.tycoon-map-copy [data-code="MDV"]{fill:#c7b6ff}
+    .tycoon-btn.can-afford{background:linear-gradient(110deg,#63e3a2,#a2f0c4)!important;color:#103a28!important;border-color:rgba(133,255,194,.8)!important;box-shadow:0 5px 17px rgba(75,220,145,.15)!important;opacity:1!important}
+    .tycoon-btn.cannot-afford{background:rgba(255,255,255,.055)!important;color:#909bb8!important;border-color:rgba(255,255,255,.09)!important;box-shadow:none!important;opacity:.68!important;cursor:not-allowed!important}
+    .tycoon-btn.claim-ready{background:linear-gradient(110deg,#63e3a2,#a2f0c4)!important;color:#103a28!important;border-color:rgba(133,255,194,.8)!important;opacity:1!important}
+    .tycoon-currency-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+    @media(max-width:1000px){.tycoon-currency-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:650px){.tycoon-currency-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tycoon-map-caption{align-items:flex-start;flex-direction:column}.tycoon-map-copy{max-height:none}}
+
+
+    /* Final Alpha usability fixes */
+    .tycoon-map-copy.map-locked .target{pointer-events:none;cursor:default}
+    .tycoon-map-error{padding:24px;text-align:center;color:#ffd3a8;font-size:12px;line-height:1.5;background:rgba(125,54,48,.18);border:1px solid rgba(255,140,110,.35);border-radius:12px}
+    .tycoon-btn:focus-visible,.suggestion-submit:focus-visible{outline:3px solid rgba(86,216,242,.75);outline-offset:3px}
+    .tycoon-btn.can-afford{filter:saturate(1.12)}
+    .tycoon-btn.cannot-afford{filter:saturate(.55)}
+
   </style>
 </head>
 <body>
@@ -256,8 +294,8 @@
         <textarea class="suggestion-textarea" id="suggestion-text" maxlength="240" required placeholder="I think BY KNOX should add..."></textarea>
         <div class="suggestion-charrow"><span>5–240 characters</span><span id="suggestion-char-count">0 / 240</span></div>
         <button class="suggestion-submit" id="suggestion-submit" type="submit">SUBMIT SUGGESTION</button>
-        <p class="suggestion-feedback" id="suggestion-feedback" role="status" aria-live="polite">Suggestions are checked before they can appear publicly.</p>
-        <div class="suggestion-moderation-note">Submissions are private while pending review. Suggestions containing blocked text are rejected, and only approved suggestions appear on the public board.</div>
+        <p class="suggestion-feedback" id="suggestion-feedback" role="status" aria-live="polite">Suggestions are checked for 67 and whole-word profanity, then held for your review. Ordinary words that merely contain similar letters are allowed.</p>
+        <div class="suggestion-moderation-note">Submissions stay private while pending review. The filter checks suggestions and nicknames for 67 and common profanity as complete words. You approve ideas before they appear publicly.</div>
       </form>
       <section class="suggestion-board-card">
         <h3>🗳️ Community board</h3>
@@ -275,16 +313,19 @@
 
   <section class="view" id="tycoon-view" hidden>
     <header class="tycoon-hero">
-      <div><div class="section-kicker">06 / Build your empire</div><h2>🏗️ GEOGRAPHY TYCOON</h2><p>Answer geography questions, build separate businesses, collect pets, hire employees, gather materials, research technologies and grow one enormous city. There is no final victory screen.</p></div>
-      <div class="alpha-stamp"><strong>ALPHA 0.1</strong><span>EARLY ACCESS</span></div>
+      <div><div class="section-kicker">06 / Build your empire</div><h2>🏗️ GEOGRAPHY TYCOON</h2><p>Find countries and seas on the map to earn cash, build separate businesses, collect 32 pets, hire 20 specialist roles, gather 22 materials, complete daily contracts and research your way through a growing city. There is no final victory screen.</p></div>
+      <div class="alpha-stamp"><strong>ALPHA 0.3</strong><span>EARLY ACCESS</span></div>
     </header>
-    <div class="alpha-warning"><strong>⚠️ THIS GAME WILL CHANGE.</strong>This is an early Alpha. Prices, balance, currencies, pets, buildings, research, contracts and features are experimental and may change. Your Tycoon save is stored on this device for your nickname, but Alpha progress may be reset or changed as the game is developed. There is no offline income, no rebirth system and no final end to progression.</div>
+    <div class="alpha-warning"><strong>⚠️ THIS GAME WILL CHANGE.</strong>This is an early Alpha. Prices, balance, currencies, pets, buildings, research, contracts and features are experimental and may change. Your Tycoon save is stored on this device for your nickname. Prices and features may change as the Alpha is developed; always keep a backup of your browser data if you want a copy of local progress. There is no offline income, no rebirth system and no final end to progression.</div>
 
     <div class="tycoon-currency-grid">
       <article class="tycoon-currency"><small><span class="currency-icon">💵</span>Cash</small><strong id="ty-cash">$250</strong></article>
       <article class="tycoon-currency"><small><span class="currency-icon">💎</span>Gems</small><strong id="ty-gems">0</strong></article>
       <article class="tycoon-currency"><small><span class="currency-icon">🔬</span>Research points</small><strong id="ty-rp">0</strong></article>
       <article class="tycoon-currency"><small><span class="currency-icon">🧪</span>Science samples</small><strong id="ty-samples">🔒 Locked</strong></article>
+      <article class="tycoon-currency" id="ty-blueprints-card" hidden><small><span class="currency-icon">📐</span>Blueprints</small><strong id="ty-blueprints">0</strong></article>
+      <article class="tycoon-currency" id="ty-eco-card" hidden><small><span class="currency-icon">🌿</span>Eco credits</small><strong id="ty-eco">0</strong></article>
+      <article class="tycoon-currency" id="ty-energy-card" hidden><small><span class="currency-icon">🔋</span>Energy cores</small><strong id="ty-energy">0</strong></article>
       <article class="tycoon-currency"><small><span class="currency-icon">📈</span>Active income</small><strong id="ty-income">$0/s</strong></article>
     </div>
 
@@ -300,7 +341,11 @@
           <div class="tycoon-question" id="ty-question-card">
             <div class="tycoon-question-kicker" id="ty-question-kicker">ALPHA QUESTION</div>
             <h4 id="ty-question-title">Start your Tycoon session to get your first question.</h4>
-            <div class="tycoon-answers" id="ty-answer-options"><div class="tycoon-empty">Four choices will appear here.</div></div>
+            <div class="tycoon-map-shell">
+              <div class="tycoon-map-caption"><span>🗺️ CLICK THE CORRECT LOCATION</span><span>14 countries · 2 water features</span></div>
+              <div class="tycoon-map-slot" id="ty-map-slot" aria-label="Interactive South Asia map"><div class="tycoon-empty">The map is loading…</div></div>
+            </div>
+            <div class="tycoon-answers" id="ty-answer-options" hidden></div>
             <div class="tycoon-feedback" id="ty-feedback" role="status" aria-live="polite"></div>
             <button class="tycoon-primary" id="ty-next-question" type="button" hidden>NEXT QUESTION →</button>
           </div>
@@ -323,7 +368,7 @@
         </section>
 
         <section class="tycoon-panel">
-          <div class="tycoon-panel-head"><div><div class="section-kicker">Keep discovering</div><h3>📦 Inventory Collection</h3><p class="tycoon-sub">Correct answers can find materials and collectibles. The collection will grow as Alpha expands.</p></div><span class="tycoon-tag" id="ty-inventory-count">0 items</span></div>
+          <div class="tycoon-panel-head"><div><div class="section-kicker">Keep discovering</div><h3>📦 Inventory Collection</h3><p class="tycoon-sub">Correct answers can find materials and collectibles. Collect from a 12-item material catalogue; extra drops can come from pets, staff and research.</p></div><span class="tycoon-tag" id="ty-inventory-count">0 items</span></div>
           <div class="tycoon-collection" id="ty-inventory"></div>
         </section>
       </div>
@@ -340,7 +385,7 @@
         </section>
 
         <section class="tycoon-panel">
-          <div class="tycoon-panel-head"><div><div class="section-kicker">Make the city yours</div><h3>🎨 Decorations</h3><p class="tycoon-sub">Collect city decorations and place them in your plaza. More business interiors, pet habitats and employee cosmetics are planned.</p></div><span class="tycoon-tag" id="ty-decor-count">0 placed</span></div>
+          <div class="tycoon-panel-head"><div><div class="section-kicker">Make the city yours</div><h3>🎨 Decorations</h3><p class="tycoon-sub">Collect city decorations and place them in your plaza. Collect 24 city decorations. More business interiors, pet habitats, employee outfits and district themes are planned.</p></div><span class="tycoon-tag" id="ty-decor-count">0 placed</span></div>
           <div class="tycoon-city-plaza" id="ty-city-plaza"><span>🏪</span><span>🌳</span><span>🚏</span></div>
           <div class="tycoon-decoration-list" id="ty-decorations" style="margin-top:10px"></div>
         </section>
@@ -363,7 +408,7 @@
       <div class="tycoon-board-tools"><label class="field-label" for="ty-board-metric" style="margin:0">STATISTIC</label><select class="tycoon-select" id="ty-board-metric"></select><span class="tycoon-tag" id="ty-board-status">Run tycoon_alpha_setup.sql to activate</span></div>
       <ol class="tycoon-board-list" id="ty-global-board"><li class="tycoon-empty">Your personal Tycoon save works now. Set up the separate Tycoon leaderboard table to see global rankings.</li></ol>
     </section>
-    <p class="tycoon-alpha-footer">ALPHA 0.1 · Saved locally on this device for your BY KNOX nickname. No account or email. No offline income. No rebirths or forced resets. Global Tycoon boards are public and nickname-based, so players can impersonate names or submit inaccurate scores. Do not use real full names or private information.</p>
+    <p class="tycoon-alpha-footer">ALPHA 0.3 · Saved locally on this device for your BY KNOX nickname. No account or email. No offline income. No rebirths or forced resets. Global Tycoon boards are public and nickname-based, so players can impersonate names or submit inaccurate scores. Do not use real full names or private information.</p>
   </section>
 
   <footer class="footer"><span>14 countries · 2 water features · Geography Tycoon Alpha</span><strong class="by-knox">✦ BY KNOX ✦</strong></footer>
@@ -550,7 +595,17 @@
     for(const [key,id] of [['pin_easy','best-pin-easy'],['pin_hard','best-pin-hard'],['typing','best-typing'],['spelling','best-spelling']])$(id).textContent=stats.best&&stats.best[key]?formatTime(stats.best[key]):'—';$('best-unlimited').textContent=stats.longestUnlimitedMs?formatTime(stats.longestUnlimitedMs):'—';
     $('mastery-grid').innerHTML=targets.map(t=>`<div class="mastery-item ${stats.mastered&&stats.mastered[t.code]?'done':''}">${stats.mastered&&stats.mastered[t.code]?'✓':'○'} ${escapeHtml(t.name)}</div>`).join('');}
   function storeRunStats(userStopped=false){const recordRun=!isPractice&&(!userStopped||unlimited);if(recordRun)gameStats.runs=(gameStats.runs||0)+1;gameStats.longestStreak=Math.max(gameStats.longestStreak||0,runLongestStreak,currentStreak);if(unlimited)gameStats.longestUnlimitedStreak=Math.max(gameStats.longestUnlimitedStreak||0,runLongestStreak,currentStreak);if(recordRun){if(unlimited)gameStats.longestUnlimitedMs=Math.max(gameStats.longestUnlimitedMs||0,finalTime);else{let bestKey=null;if(category==='classic')bestKey=mode==='pin'?`pin_${difficulty}`:'typing';else if(mode==='spelling')bestKey='spelling';if(bestKey){const previous=gameStats.best[bestKey];if(previous===null||previous===undefined||finalTime<previous)gameStats.best[bestKey]=finalTime;}}}saveStats();}
-  async function onlineRequest(path,options={}){const response=await fetch(`${SUPABASE_URL.replace(/\/$/,'')}/rest/v1/${path}`,{...options,headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json',...(options.headers||{})}});if(!response.ok){const text=await response.text().catch(()=> '');throw new Error(`Database returned ${response.status}: ${text.slice(0,180)}`);}if(response.status===204)return null;return response.json();}
+  async function onlineRequest(path,options={}){
+    const response=await fetch(`${SUPABASE_URL.replace(/\/$/,'')}/rest/v1/${path}`,{
+      ...options,
+      headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json',...(options.headers||{})}
+    });
+    if(!response.ok){const text=await response.text().catch(()=> '');throw new Error(`Database returned ${response.status}: ${text.slice(0,180)}`);}
+    if(response.status===204)return null;
+    const body=await response.text();
+    if(!body||!body.trim())return null;
+    try{return JSON.parse(body);}catch{throw new Error('Database returned an unreadable response. Please refresh and try again.');}
+  }
   function getBadgeDeviceId(){let id=localStorage.getItem(BADGE_DEVICE_KEY);if(!id){id=window.crypto&&crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16);});localStorage.setItem(BADGE_DEVICE_KEY,id);}return id;}
   async function registerBadgeDevice(){if(!SUPABASE_URL||!SUPABASE_PUBLISHABLE_KEY)return false;const deviceId=getBadgeDeviceId();if(localStorage.getItem(BADGE_REGISTERED_PREFIX+deviceId)==='1')return true;if(badgeRegistrationPromise)return badgeRegistrationPromise;badgeRegistrationPromise=(async()=>{try{await onlineRequest(BADGE_PLAYERS_TABLE,{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({device_id:deviceId})});localStorage.setItem(BADGE_REGISTERED_PREFIX+deviceId,'1');return true;}catch(error){if(/23505|duplicate key|already exists/i.test(error.message)){localStorage.setItem(BADGE_REGISTERED_PREFIX+deviceId,'1');return true;}throw error;}finally{badgeRegistrationPromise=null;}})();return badgeRegistrationPromise;}
   async function syncBadgeUnlock(badgeId){if(!SUPABASE_URL||!SUPABASE_PUBLISHABLE_KEY)return;await registerBadgeDevice();const deviceId=getBadgeDeviceId();await onlineRequest(`${BADGE_UNLOCKS_TABLE}?on_conflict=device_id,badge_id`,{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({device_id:deviceId,badge_id:badgeId})});}
@@ -571,13 +626,19 @@
   async function refreshBadgeRarity(){if(!SUPABASE_URL||!SUPABASE_PUBLISHABLE_KEY){$('badge-global-status').textContent='Global rarity is unavailable. Personal badge progress still saves locally.';return;}$('badge-global-status').textContent='Loading global badge rarity…';try{const rows=await onlineRequest(`rpc/${BADGE_RARITY_RPC}`,{method:'POST',body:JSON.stringify({})});badgeRarity=new Map((rows||[]).map(row=>[row.badge_id,row]));badgeRarityLoaded=true;const playerCount=rows&&rows.length?Number(rows[0].total_players)||0:0;$('badge-global-status').textContent=playerCount?`Global rarity is based on ${playerCount} anonymous browser profiles that have played. It sorts from most common to rarest.`:'Global rarity will appear after players complete a game. Personal badges still work now.';renderBadgesPage();}catch(error){console.warn('Global badge rarity is not available yet.',error);badgeRarityLoaded=false;$('badge-global-status').textContent='Global rarity is not connected yet. Run badge_setup.sql in Supabase. Your personal badges still save on this device.';renderBadgesPage();}}
 
   const ROADMAP_ITEMS = [
-    {icon:'🏗️',title:'Geography Tycoon',status:'released',label:'ALPHA 0.1 RELEASED',description:'The first playable Alpha is live: answer for cash, grow independent businesses, collect pets, hire employees, gather materials, complete contracts, decorate your city and research technologies. This game WILL change.'},
+    {icon:'🏗️',title:'Geography Tycoon',status:'released',label:'ALPHA 0.3 RELEASED',description:'The playable Alpha now includes a map-based earning loop, 31 separate businesses, 32 pets, 20 employee roles, 22 materials, 38 decorations, 10 research labs, expanded tech, daily contracts and achievements. This game WILL change.'},
     {icon:'🐾',title:'More Pets, Employees & Collections',status:'progress',label:'EXPANDING',description:'Alpha includes starter pets, employee roles and inventory materials. More species, skills, habitats, items and collection sets will be added over time.'},
-    {icon:'🔬',title:'Tycoon Technology Tree',status:'progress',label:'ALPHA RESEARCH',description:'Starter labs, research branches, cash-cost technologies and a hidden discovery are playable. More branches, combinations and secret research will be added.'},
+    {icon:'🔬',title:'Tycoon Technology Tree',status:'progress',label:'ALPHA RESEARCH',description:'Ten research labs, expanded branches, cash and RP costs, technology prerequisites and hidden combinations are playable. More nodes and secret discoveries will be added.'},
     {icon:'🎖️',title:'Badges & Achievements',status:'released',label:'Released',description:'Earn personal achievements, collect badges and see global unlock percentages.'},
     {icon:'💡',title:'Community Suggestion Board',status:'released',label:'Released with this update',description:'Send ideas for review and vote on approved community suggestions.'}
   ];
-  const SUGGESTION_BLOCKED_WORDS = ['fuck','fucking','fucker','motherfucker','shit','shitty','bullshit','bitch','bastard','asshole','arsehole','dick','dickhead','cunt','slut','whore','piss','damn'];
+  const SUGGESTION_BLOCKED_WORDS = [
+    'motherfucker','motherfuckers','fucking','fucked','fucker','fuckers','fuck',
+    'bullshit','shitty','shit','shits','asshole','assholes','arsehole','arseholes',
+    'bitch','bitches','bastard','bastards','dickhead','dickheads','dick','dicks',
+    'cunt','cunts','slut','sluts','whore','whores','wanker','wankers','twat','twats',
+    'prick','pricks','piss','pissed','damn','dammit','crap','jackass','jackasses'
+  ];
   let approvedSuggestions = [];
 
   function renderRoadmap(){
@@ -586,15 +647,19 @@
   }
   function suggestionTextBlocked(value){
     const raw=String(value||'').normalize('NFKC').toLowerCase();
-    const compact=raw.replace(/[^a-z0-9]/g,'');
-    if(compact.includes('67'))return 'The suggestion contains blocked text. Please remove it and try again.';
+    // Block 67 written together or separated only by spaces/punctuation.
+    // Do not combine unrelated numbers from different words/sentences.
+    if(/6[\s\p{P}]*7/u.test(raw))return 'Please remove 67 from the suggestion and try again.';
+    // Block whole profanity words, even if punctuation is inserted between letters.
+    // Boundaries keep harmless words such as classic, assistant, and passage allowed.
     for(const word of SUGGESTION_BLOCKED_WORDS){
-      const flexible=word.split('').map(ch=>ch.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('[^a-z0-9]*');
+      const flexible=[...word].join('[^a-z0-9]*');
       const pattern=new RegExp(`(^|[^a-z0-9])${flexible}($|[^a-z0-9])`,'i');
-      if(pattern.test(raw))return 'The suggestion contains blocked text. Please remove it and try again.';
+      if(pattern.test(raw))return 'Please remove the blocked word from the suggestion and try again.';
     }
     return '';
   }
+
   function setSuggestionFeedback(message,kind=''){
     const box=$('suggestion-feedback');box.textContent=message;box.classList.toggle('good',kind==='good');box.classList.toggle('bad',kind==='bad');
   }
@@ -629,13 +694,14 @@
     event.preventDefault();const text=$('suggestion-text').value.trim();const nickname=$('suggestion-name').value.trim();
     if(text.length<5||text.length>240){setSuggestionFeedback('Please write a suggestion between 5 and 240 characters.','bad');return;}
     if(nickname.length>16){setSuggestionFeedback('Nicknames must be 16 characters or fewer.','bad');return;}
-    if(suggestionTextBlocked(text)||suggestionTextBlocked(nickname)){setSuggestionFeedback('This suggestion cannot be submitted because it contains blocked text. Please edit it and try again.','bad');return;}
+    const blockedReason=suggestionTextBlocked(text);if(blockedReason){setSuggestionFeedback(blockedReason,'bad');return;}
+    if(nickname&&suggestionTextBlocked(nickname)){setSuggestionFeedback('Please choose a different nickname.','bad');return;}
     if(!SUPABASE_URL||!SUPABASE_PUBLISHABLE_KEY){setSuggestionFeedback('The suggestion board is not connected yet. Please try again later.','bad');return;}
     const button=$('suggestion-submit');button.disabled=true;button.textContent='SENDING…';setSuggestionFeedback('Sending your idea for review…');
     try{
-      await onlineRequest(SUGGESTIONS_TABLE,{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({nickname:nickname||null,suggestion:text})});
+      await onlineRequest(SUGGESTIONS_TABLE,{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({nickname:nickname||null,suggestion:text})});
       $('suggestion-text').value='';$('suggestion-char-count').textContent='0 / 240';setSuggestionFeedback('Thanks! Your idea was sent for review. It will appear on the public board only after it is approved.','good');
-    }catch(error){console.warn('Suggestion submission was rejected:',error);setSuggestionFeedback('Your suggestion could not be submitted. It may contain blocked text or the community database may need setup.','bad');}
+    }catch(error){console.warn('Suggestion submission was rejected:',error);setSuggestionFeedback(error.message.includes('23514')?'The suggestion was rejected by the word filter. Please remove the blocked text and try again.':`Could not submit (${error.message.slice(0,110)}). Check the community SQL setup and try again.`,'bad');}
     finally{button.disabled=false;button.textContent='SUBMIT SUGGESTION';}
   }
   async function voteSuggestion(id,button){
@@ -666,7 +732,7 @@
   function backToStart(){if(tickId)clearInterval(tickId);if(nextTimer)clearTimeout(nextTimer);if(cooldownId)clearInterval(cooldownId);tickId=nextTimer=cooldownId=null;isRunning=false;isFinished=false;isLocked=false;mode='pin';$('game-panel').classList.remove('spelling-theme');$('game-panel').hidden=true;$('start-panel').hidden=false;$('map-overlay').hidden=false;$('cooldown-overlay').hidden=true;$('skip-btn').hidden=false;$('end-btn').hidden=false;$('fullscreen-btn').hidden=false;$('exit-fs-btn').hidden=true;clearActiveMap();updateStatsView();}
 
   // ========================
-  // BY KNOX GEOGRAPHY TYCOON ALPHA 0.1
+  // BY KNOX GEOGRAPHY TYCOON ALPHA 0.3
   // All personal Tycoon progress is local to this browser/device and nickname.
   // Global stat boards are an optional public Supabase add-on.
   // ========================
@@ -677,11 +743,35 @@
   const TYCOON_BUSINESSES=[
     {id:'kiosk',name:'Starter Shop',icon:'🏪',desc:'Your first little business.',buy:0,base:1.2,upgrade:85,owned:true},
     {id:'market',name:'Market Stand',icon:'🛍️',desc:'A busy stall with steady customers.',buy:350,base:4.5,upgrade:260},
-    {id:'workshop',name:'Workshop',icon:'🧰',desc:'Builds useful products for the city.',buy:1250,base:14,upgrade:800},
+    {id:'restaurant',name:'Corner Restaurant',icon:'🍜',desc:'A popular place for hungry visitors.',buy:850,base:9,upgrade:560},
+    {id:'workshop',name:'Workshop',icon:'🧰',desc:'Build useful products for the city.',buy:1250,base:14,upgrade:800},
+    {id:'supermarket',name:'Supermarket',icon:'🛒',desc:'A larger store with more customers.',buy:2500,base:28,upgrade:1600},
     {id:'factory',name:'Small Factory',icon:'🏭',desc:'A bigger operation with stronger output.',buy:4200,base:45,upgrade:2600},
+    {id:'power_plant',name:'Power Plant',icon:'⚡',desc:'Keeps the growing city powered.',buy:8500,base:82,upgrade:5000},
     {id:'hotel',name:'City Hotel',icon:'🏨',desc:'Welcomes visitors and adds city value.',buy:13000,base:135,upgrade:8000},
-    {id:'airport',name:'Regional Airport',icon:'🛫',desc:'Connects your growing city to the world.',buy:42000,base:420,upgrade:25000},
-    {id:'research_park',name:'Research Park',icon:'🔬',desc:'A high-tech district for advanced work.',buy:120000,base:1250,upgrade:70000}
+    {id:'mall',name:'Shopping Mall',icon:'🏬',desc:'A major retail destination.',buy:24000,base:240,upgrade:15000},
+    {id:'zoo',name:'City Zoo',icon:'🦒',desc:'A family attraction with a growing collection.',buy:36000,base:340,upgrade:23000},
+    {id:'stadium',name:'Sports Stadium',icon:'🏟️',desc:'Hosts huge events and crowds.',buy:52000,base:520,upgrade:35000},
+    {id:'university',name:'University',icon:'🎓',desc:'Trains the next generation of specialists.',buy:76000,base:760,upgrade:50000},
+    {id:'shipping_port',name:'Shipping Port',icon:'🚢',desc:'Moves supplies through the city.',buy:98000,base:980,upgrade:62000},
+    {id:'airport',name:'Regional Airport',icon:'🛫',desc:'Connects your growing city to the world.',buy:120000,base:1200,upgrade:78000},
+    {id:'research_park',name:'Research Park',icon:'🔬',desc:'A high-tech district for advanced work.',buy:155000,base:1500,upgrade:95000},
+    {id:'theme_park',name:'Theme Park',icon:'🎢',desc:'A huge attraction with rides and events.',buy:265000,base:2600,upgrade:165000},
+    {id:'space_center',name:'Space Center',icon:'🚀',desc:'The city’s most ambitious scientific project.',buy:500000,base:5000,upgrade:300000},
+    {id:'bakery',name:'Neighborhood Bakery',icon:'🥐',desc:'A popular bakery serving the growing city.',buy:1850,base:19,upgrade:1250},
+    {id:'clinic',name:'Community Clinic',icon:'🏥',desc:'A busy healthcare center for residents.',buy:18500,base:175,upgrade:11200},
+    {id:'library',name:'Central Library',icon:'📚',desc:'A knowledge hub that attracts students and researchers.',buy:28500,base:275,upgrade:17800},
+    {id:'cinema',name:'Grand Cinema',icon:'🎬',desc:'A movie destination with steady visitors.',buy:44000,base:430,upgrade:28500},
+    {id:'botanical_garden',name:'Botanical Garden',icon:'🌺',desc:'A beautiful attraction that raises city value.',buy:58500,base:560,upgrade:37000},
+    {id:'recycling_center',name:'Recycling Center',icon:'♻️',desc:'Processes useful materials for the city.',buy:68000,base:640,upgrade:42500},
+    {id:'logistics_hub',name:'Logistics Hub',icon:'📦',desc:'Coordinates deliveries and city supplies.',buy:88000,base:850,upgrade:56000},
+    {id:'office_tower',name:'Office Tower',icon:'🏢',desc:'A multi-floor center for growing companies.',buy:145000,base:1420,upgrade:92000},
+    {id:'data_center',name:'Data Center',icon:'🖥️',desc:'Powers the city’s digital services.',buy:188000,base:1850,upgrade:118000},
+    {id:'museum',name:'Natural History Museum',icon:'🏛️',desc:'A major collection and research attraction.',buy:225000,base:2200,upgrade:142000},
+    {id:'water_works',name:'Water Works',icon:'🚰',desc:'Keeps the expanding city supplied.',buy:285000,base:2800,upgrade:182000},
+    {id:'convention_center',name:'Convention Center',icon:'🎟️',desc:'Hosts large conferences and exhibitions.',buy:360000,base:3550,upgrade:225000},
+    {id:'solar_farm',name:'Solar Farm',icon:'☀️',desc:'Generates clean energy for the city.',buy:475000,base:4700,upgrade:295000},
+    {id:'robotics_campus',name:'Robotics Campus',icon:'🦾',desc:'Develops advanced machines and automation.',buy:720000,base:7100,upgrade:440000}
   ];
   const TYCOON_PETS=[
     {id:'dog',name:'Golden Retriever',icon:'🐕',price:220,bonus:'Adds +8% cash from correct answers.',kind:'answer',power:.08},
@@ -691,7 +781,31 @@
     {id:'elephant',name:'Lucky Elephant',icon:'🐘',price:1150,bonus:'Adds +6% active business income.',kind:'income',power:.06},
     {id:'tiger',name:'Tiger Cub',icon:'🐯',price:1650,bonus:'Adds +12% cash from correct answers.',kind:'answer',power:.12},
     {id:'panda',name:'Panda',icon:'🐼',price:2600,bonus:'Adds +4% to all city value.',kind:'city',power:.04},
-    {id:'dragon',name:'Little Dragon',icon:'🐉',price:8500,bonus:'Adds +15% active business income.',kind:'income',power:.15}
+    {id:'dragon',name:'Little Dragon',icon:'🐉',price:8500,bonus:'Adds +15% active business income.',kind:'income',power:.15},
+    {id:'cat',name:'Lucky Cat',icon:'🐈',price:950,bonus:'Adds +5% cash from correct answers.',kind:'answer',power:.05},
+    {id:'penguin',name:'Penguin Scholar',icon:'🐧',price:2800,bonus:'Adds +3 Research Points per correct answer.',kind:'rp',power:3},
+    {id:'koala',name:'Sleepy Koala',icon:'🐨',price:3600,bonus:'Gives every pet extra training XP.',kind:'xp',power:8},
+    {id:'eagle',name:'Golden Eagle',icon:'🦅',price:4300,bonus:'Has a chance to find an extra material.',kind:'materials',power:.16},
+    {id:'dolphin',name:'Ocean Dolphin',icon:'🐬',price:6500,bonus:'Has a chance to find bonus Gems.',kind:'gems',power:.06},
+    {id:'capybara',name:'Capybara Friend',icon:'🦫',price:5200,bonus:'Reduces money lost on wrong answers.',kind:'protection',power:.08},
+    {id:'red_panda',name:'Red Panda',icon:'🦝',price:7500,bonus:'Gives an extra shop discount.',kind:'discount',power:.04},
+    {id:'raccoon',name:'Raccoon Collector',icon:'🦝',price:8500,bonus:'Adds +5% to city value.',kind:'city',power:.05},
+    {id:'unicorn',name:'Crystal Unicorn',icon:'🦄',price:15000,bonus:'Adds +22% cash from correct answers.',kind:'answer',power:.22},
+    {id:'phoenix',name:'Phoenix',icon:'🔥',price:22000,bonus:'Adds +20% active business income.',kind:'income',power:.20},
+    {id:'polar_bear',name:'Polar Bear',icon:'🐻‍❄️',price:12000,bonus:'Reduces money lost on wrong answers.',kind:'protection',power:.10},
+    {id:'axolotl',name:'Research Axolotl',icon:'🦎',price:4000,bonus:'Adds +5 Research Points per correct answer.',kind:'rp',power:5},
+    {id:'bee',name:'Honey Bee',icon:'🐝',price:1850,bonus:'Adds +6% cash from correct answers.',kind:'answer',power:.06},
+    {id:'deer',name:'Forest Deer',icon:'🦌',price:3200,bonus:'Adds +6% city value.',kind:'city',power:.06},
+    {id:'wolf',name:'Moon Wolf',icon:'🐺',price:7600,bonus:'Reduces money lost on wrong answers by 12%.',kind:'protection',power:.12},
+    {id:'parrot',name:'Colorful Parrot',icon:'🦜',price:5100,bonus:'Adds +4 Research Points per correct answer.',kind:'rp',power:4},
+    {id:'otter',name:'River Otter',icon:'🦦',price:5900,bonus:'Adds +9% active business income.',kind:'income',power:.09},
+    {id:'squirrel',name:'Collector Squirrel',icon:'🐿️',price:4500,bonus:'Improves the chance of finding extra materials.',kind:'materials',power:.12},
+    {id:'llama',name:'Mountain Llama',icon:'🦙',price:6900,bonus:'Adds +7% shop discounts.',kind:'discount',power:.07},
+    {id:'peacock',name:'Royal Peacock',icon:'🦚',price:9800,bonus:'Adds +8% city value.',kind:'city',power:.08},
+    {id:'cheetah',name:'Swift Cheetah',icon:'🐆',price:18500,bonus:'Adds +18% cash from correct answers.',kind:'answer',power:.18},
+    {id:'seal',name:'Arctic Seal',icon:'🦭',price:10500,bonus:'Gives all pets extra training XP.',kind:'xp',power:12},
+    {id:'red_fox',name:'Silver Fox',icon:'🦊',price:13200,bonus:'Adds +6% active business income.',kind:'income',power:.06},
+    {id:'whale',name:'Blue Whale',icon:'🐳',price:28500,bonus:'Adds +10% active business income.',kind:'income',power:.10}
   ];
   const TYCOON_EMPLOYEES=[
     {id:'cashier',name:'Cashier',icon:'🧑‍💼',desc:'+ $7 per correct answer.',base:120},
@@ -699,56 +813,157 @@
     {id:'researcher',name:'Researcher',icon:'🧑‍🔬',desc:'+3 Research Points per correct answer.',base:750},
     {id:'engineer',name:'Engineer',icon:'🦺',desc:'+3% city value.',base:1150},
     {id:'caretaker',name:'Pet Caretaker',icon:'🧑‍🌾',desc:'+5 pet XP per correct answer.',base:850},
-    {id:'designer',name:'City Designer',icon:'🎨',desc:'+8% decoration discount.',base:950}
+    {id:'designer',name:'City Designer',icon:'🎨',desc:'+8% decoration discount.',base:950},
+    {id:'accountant',name:'Accountant',icon:'🧮',desc:'+5% answer earnings.',base:1450},
+    {id:'logistics',name:'Logistics Manager',icon:'🚚',desc:'Better odds of finding extra materials.',base:1800},
+    {id:'security',name:'Security Officer',icon:'🛡️',desc:'Reduces money lost on wrong answers.',base:1650},
+    {id:'analyst',name:'Data Analyst',icon:'📈',desc:'+4 Research Points per correct answer.',base:2100},
+    {id:'marketer',name:'Marketing Specialist',icon:'📣',desc:'+4% active business income.',base:2400},
+    {id:'pet_trainer',name:'Pet Trainer',icon:'🦴',desc:'+10 pet XP per correct answer.',base:1950},
+    {id:'recruiter',name:'Recruiter',icon:'🧑‍💼',desc:'Reduces future employee hiring costs.',base:2300},
+    {id:'technician',name:'Technician',icon:'🧑‍🔧',desc:'+3% active business income.',base:2850},
+    {id:'architect',name:'Architect',icon:'📐',desc:'+4% city value.',base:3200},
+    {id:'professor',name:'Professor',icon:'👨‍🏫',desc:'+3 Research Points per correct answer.',base:3600},
+    {id:'inventory_manager',name:'Inventory Manager',icon:'📦',desc:'Improves the chance of finding extra materials.',base:4100},
+    {id:'veterinarian',name:'Veterinarian',icon:'🩺',desc:'+8 pet XP per correct answer.',base:3900},
+    {id:'operations_director',name:'Operations Director',icon:'📋',desc:'+5% active business income.',base:6200},
+    {id:'sales_representative',name:'Sales Representative',icon:'🤝',desc:'+4% cash from correct answers.',base:3100}
   ];
   const TYCOON_ITEMS=[
     {id:'wood',name:'Timber',icon:'🪵'},{id:'steel',name:'Steel',icon:'🔩'},{id:'glass',name:'Glass',icon:'🪟'},
-    {id:'fabric',name:'Fabric',icon:'🧵'},{id:'microchip',name:'Microchips',icon:'💾'},{id:'crystal',name:'Crystals',icon:'🔮'}
+    {id:'fabric',name:'Fabric',icon:'🧵'},{id:'microchip',name:'Microchips',icon:'💾'},{id:'crystal',name:'Crystals',icon:'🔮'},
+    {id:'stone',name:'Stone',icon:'🪨'},{id:'copper',name:'Copper',icon:'🟠'},{id:'bricks',name:'Bricks',icon:'🧱'},
+    {id:'rubber',name:'Rubber',icon:'⚫'},{id:'paper',name:'Paper',icon:'📄'},{id:'batteries',name:'Batteries',icon:'🔋'},
+    {id:'aluminum',name:'Aluminum',icon:'🥫'},{id:'concrete',name:'Concrete',icon:'🧱'},{id:'leather',name:'Leather',icon:'🟤'},
+    {id:'ceramics',name:'Ceramics',icon:'🏺'},{id:'copper_wire',name:'Copper Wire',icon:'🧵'},{id:'solar_cells',name:'Solar Cells',icon:'🔆'},
+    {id:'lithium',name:'Lithium',icon:'⚪'},{id:'marble',name:'Marble',icon:'⬜'},{id:'titanium',name:'Titanium',icon:'🪙'},{id:'fiber_optics',name:'Fiber Optics',icon:'💠'}
   ];
   const TYCOON_DECOR=[
     {id:'tree',name:'City Tree',icon:'🌳',price:90},{id:'lamp',name:'Street Lamp',icon:'💡',price:140},
     {id:'bench',name:'Park Bench',icon:'🪑',price:180},{id:'flower',name:'Flower Arch',icon:'🌸',price:260},
     {id:'fountain',name:'Fountain',icon:'⛲',price:650},{id:'statue',name:'City Statue',icon:'🗽',price:950},
-    {id:'neon',name:'Neon BY KNOX Sign',icon:'✨',price:1500},{id:'clock',name:'Grand Clock',icon:'🕰️',price:2300}
+    {id:'neon',name:'Neon BY KNOX Sign',icon:'✨',price:1500},{id:'clock',name:'Grand Clock',icon:'🕰️',price:2300},
+    {id:'pond',name:'Duck Pond',icon:'🦆',price:420},{id:'topiary',name:'Animal Topiary',icon:'🌿',price:540},
+    {id:'playground',name:'Playground',icon:'🛝',price:780},{id:'carousel',name:'Mini Carousel',icon:'🎠',price:1200},
+    {id:'food_cart',name:'Food Cart',icon:'🌮',price:360},{id:'bus_stop',name:'Modern Bus Stop',icon:'🚏',price:490},
+    {id:'bike_rack',name:'Bike Rack',icon:'🚲',price:320},{id:'street_art',name:'Street Art Wall',icon:'🎨',price:880},
+    {id:'garden',name:'Community Garden',icon:'🪴',price:1100},{id:'monument',name:'City Monument',icon:'🏛️',price:1850},
+    {id:'observation',name:'Observation Wheel',icon:'🎡',price:3200},{id:'aquarium',name:'Aquarium Feature',icon:'🐠',price:4100},
+    {id:'robot',name:'Robot Sculpture',icon:'🤖',price:5200},{id:'rocket',name:'Rocket Display',icon:'🚀',price:7500},
+    {id:'ice_rink',name:'Ice Rink',icon:'⛸️',price:6100},{id:'music_stage',name:'Outdoor Music Stage',icon:'🎤',price:8300},
+    {id:'sakura_tree',name:'Sakura Tree',icon:'🌸',price:1250},{id:'skybridge',name:'Glass Skybridge',icon:'🌉',price:6800},
+    {id:'waterfall',name:'Plaza Waterfall',icon:'💦',price:7400},{id:'planetarium',name:'Mini Planetarium',icon:'🪐',price:11200},
+    {id:'pet_playground',name:'Pet Playground',icon:'🛝',price:3850},{id:'garden_pavilion',name:'Garden Pavilion',icon:'🏡',price:4600},
+    {id:'neon_fountain',name:'Neon Fountain',icon:'⛲',price:9200},{id:'observation_deck',name:'Sky Observation Deck',icon:'🔭',price:14500},
+    {id:'solar_canopy',name:'Solar Canopy',icon:'☀️',price:7800},{id:'giant_globe',name:'Giant Geography Globe',icon:'🌐',price:11800},
+    {id:'art_mural',name:'BY KNOX Art Mural',icon:'🖼️',price:2350},{id:'festival_gate',name:'Festival Entrance',icon:'🎪',price:5400},
+    {id:'robot_statue',name:'Robot Statue',icon:'🤖',price:8900},{id:'crystal_garden',name:'Crystal Garden',icon:'💎',price:15800}
   ];
   const TYCOON_LABS=[
     {id:'commerce',name:'Commerce Lab',icon:'💼',desc:'Business and money research.',cost:0,rp:0},
     {id:'pet',name:'Pet Biology Lab',icon:'🐾',desc:'Pet abilities, care and habitats.',cost:1800,rp:100},
     {id:'city',name:'Urban Design Lab',icon:'🏙️',desc:'City planning and construction.',cost:3600,rp:250},
     {id:'industrial',name:'Industrial Lab',icon:'⚙️',desc:'Factories and automation.',cost:8500,rp:600},
-    {id:'experimental',name:'Experimental Lab',icon:'🧪',desc:'Unusual and secret discoveries.',cost:22000,rp:1400,secret:true}
+    {id:'materials',name:'Materials Lab',icon:'🧱',desc:'Resource discovery, storage and advanced materials.',cost:12500,rp:850},
+    {id:'transport',name:'Transport Lab',icon:'🚦',desc:'Transit, logistics and city connections.',cost:18500,rp:1250},
+    {id:'experimental',name:'Experimental Lab',icon:'🧪',desc:'Unusual and secret discoveries.',cost:26000,rp:1600,secret:true},
+    {id:'finance',name:'Finance & Markets Lab',icon:'📊',desc:'Pricing, investment and commercial research.',cost:34000,rp:2200},
+    {id:'environment',name:'Environmental Science Lab',icon:'🌱',desc:'Ecology, habitats, materials and sustainable city systems.',cost:42000,rp:2800},
+    {id:'energy',name:'Advanced Energy Lab',icon:'⚡',desc:'Energy storage, clean power and advanced grids.',cost:56000,rp:3600}
   ];
   const TYCOON_TECH=[
     {id:'smart_checkout',lab:'commerce',name:'Smart Checkout',icon:'🧾',desc:'+15% cash for correct answers.',cost:450,rp:40,effect:'answer'},
     {id:'better_marketing',lab:'commerce',name:'Better Marketing',icon:'📣',desc:'+12% active business income.',cost:1400,rp:120,requires:['smart_checkout'],effect:'income'},
     {id:'employee_training',lab:'commerce',name:'Employee Training',icon:'🎓',desc:'Employees give stronger bonuses.',cost:2200,rp:180,requires:['better_marketing'],effect:'employees'},
+    {id:'retail_network',lab:'commerce',name:'Retail Network',icon:'🏬',desc:'Adds a permanent 4% shop discount.',cost:3600,rp:300,requires:['employee_training'],effect:'discount'},
+    {id:'data_analytics',lab:'commerce',name:'Data Analytics',icon:'📊',desc:'+10% answer earnings and +2 RP per answer.',cost:6200,rp:480,requires:['retail_network'],effect:'answer'},
     {id:'pet_care',lab:'pet',name:'Advanced Pet Care',icon:'🦴',desc:'+20% pet bonuses.',cost:1100,rp:100,effect:'pets'},
     {id:'habitat_design',lab:'pet',name:'Habitat Design',icon:'🏡',desc:'Unlocks extra habitat customization.',cost:2600,rp:240,requires:['pet_care'],effect:'decor'},
+    {id:'pet_bonding',lab:'pet',name:'Pet Bonding',icon:'💞',desc:'+25% pet training XP.',cost:4800,rp:420,requires:['habitat_design'],effect:'pets'},
+    {id:'wildlife_research',lab:'pet',name:'Wildlife Research',icon:'🧬',desc:'Adds a small bonus chance for rare materials.',cost:8200,rp:700,requires:['pet_bonding'],effect:'materials'},
     {id:'urban_planning',lab:'city',name:'Urban Planning',icon:'📐',desc:'+15% city value.',cost:1900,rp:180,effect:'city'},
     {id:'green_districts',lab:'city',name:'Green Districts',icon:'🌲',desc:'Unlocks advanced park decorations.',cost:3300,rp:320,requires:['urban_planning'],effect:'decor'},
+    {id:'skyline_design',lab:'city',name:'Skyline Design',icon:'🌆',desc:'+15% city value and unlocks larger buildings.',cost:7600,rp:650,requires:['green_districts'],effect:'city'},
+    {id:'smart_lighting',lab:'city',name:'Smart City Lighting',icon:'💡',desc:'+8% active business income.',cost:11500,rp:900,requires:['skyline_design'],effect:'income'},
     {id:'automated_production',lab:'industrial',name:'Automated Production',icon:'🤖',desc:'+25% active business income.',cost:6500,rp:500,effect:'income'},
     {id:'precision_tools',lab:'industrial',name:'Precision Tools',icon:'🛠️',desc:'+15% correct-answer cash.',cost:9200,rp:750,requires:['automated_production'],effect:'answer'},
-    {id:'project_atlas',lab:'experimental',name:'PROJECT ATLAS',icon:'🌌',desc:'A secret discovery. Nobody knows exactly what it does yet.',cost:18000,rp:1200,secret:true,effect:'secret'}
+    {id:'robotic_assembly',lab:'industrial',name:'Robotic Assembly',icon:'🦾',desc:'+20% active business income.',cost:14500,rp:1100,requires:['precision_tools'],effect:'income'},
+    {id:'recycling_system',lab:'materials',name:'Recycling System',icon:'♻️',desc:'Improves material collection and adds bonus items.',cost:9800,rp:700,effect:'materials'},
+    {id:'rare_materials',lab:'materials',name:'Rare Materials',icon:'💠',desc:'Increases the chance of finding Crystals.',cost:14500,rp:1000,requires:['recycling_system'],effect:'materials'},
+    {id:'warehouse_network',lab:'materials',name:'Warehouse Network',icon:'🏬',desc:'Inventory collection bonus and +5 RP per answer.',cost:22000,rp:1600,requires:['rare_materials'],effect:'research'},
+    {id:'city_transit',lab:'transport',name:'City Transit',icon:'🚍',desc:'+10% active business income.',cost:14500,rp:1000,effect:'income'},
+    {id:'logistics_ai',lab:'transport',name:'Logistics AI',icon:'🧠',desc:'Adds extra materials from correct answers.',cost:21500,rp:1500,requires:['city_transit'],effect:'materials'},
+    {id:'global_connections',lab:'transport',name:'Global Connections',icon:'🌐',desc:'+15% active business income.',cost:34000,rp:2400,requires:['logistics_ai'],effect:'income'},
+    {id:'project_atlas',lab:'experimental',name:'PROJECT ATLAS',icon:'🌌',desc:'A secret discovery. Nobody knows exactly what it does yet.',cost:26000,rp:1600,secret:true,effect:'secret'},
+    {id:'quantum_city',lab:'experimental',name:'Quantum City Systems',icon:'🪐',desc:'A hidden technology that boosts several parts of your empire.',cost:50000,rp:3200,secret:true,requires:['project_atlas'],effect:'secret'},
+    {id:'financial_planning',lab:'finance',name:'Financial Planning',icon:'📊',desc:'+6% active business income.',cost:26000,rp:1800,effect:'income'},
+    {id:'bulk_procurement',lab:'finance',name:'Bulk Procurement',icon:'📦',desc:'Adds a permanent 3% shop discount.',cost:31500,rp:2200,requires:['financial_planning'],effect:'discount'},
+    {id:'investment_portfolio',lab:'finance',name:'Investment Portfolio',icon:'💹',desc:'+12% active business income.',cost:47000,rp:3200,requires:['bulk_procurement'],effect:'income'},
+    {id:'global_commerce',lab:'finance',name:'Global Commerce',icon:'🌐',desc:'+8% cash from correct answers.',cost:62000,rp:4200,requires:['investment_portfolio'],effect:'answer'},
+    {id:'urban_forest',lab:'environment',name:'Urban Forest Network',icon:'🌳',desc:'+8% city value.',cost:32000,rp:2200,effect:'city'},
+    {id:'water_recycling',lab:'environment',name:'Water Recycling',icon:'💧',desc:'Improves bonus material discovery.',cost:38500,rp:2600,requires:['urban_forest'],effect:'materials'},
+    {id:'habitat_preservation',lab:'environment',name:'Habitat Preservation',icon:'🦋',desc:'+20% pet training XP.',cost:52000,rp:3600,requires:['water_recycling'],effect:'pets'},
+    {id:'eco_architecture',lab:'environment',name:'Eco Architecture',icon:'🏡',desc:'+12% city value.',cost:74000,rp:5000,requires:['habitat_preservation'],effect:'city'},
+    {id:'solar_grid',lab:'energy',name:'Solar Grid',icon:'☀️',desc:'+8% active business income.',cost:44000,rp:3000,effect:'income'},
+    {id:'battery_network',lab:'energy',name:'Battery Network',icon:'🔋',desc:'+12% active business income.',cost:65000,rp:4500,requires:['solar_grid'],effect:'income'},
+    {id:'energy_optimization',lab:'energy',name:'Energy Optimization',icon:'⚡',desc:'+5 Research Points per correct answer.',cost:82000,rp:5600,requires:['battery_network'],effect:'research'},
+    {id:'fusion_research',lab:'energy',name:'Fusion Research',icon:'🌟',desc:'A secret late-game discovery. +20% active business income.',cost:155000,rp:11000,secret:true,requires:['energy_optimization'],effect:'secret'},
+    {id:'blueprint_exchange',lab:'finance',name:'Blueprint Exchange',icon:'📐',desc:'Unlocks Blueprints. Earn them from business purchases and correct answers.',cost:68000,rp:4600,requires:['global_commerce'],effect:'currency'},
+    {id:'eco_currency',lab:'environment',name:'Green Economy',icon:'🌿',desc:'Unlocks Eco Credits. Earn them from correct answers and decorations.',cost:76000,rp:5200,requires:['eco_architecture'],effect:'currency'},
+    {id:'energy_storage',lab:'energy',name:'Advanced Energy Storage',icon:'🔋',desc:'Unlocks Energy Cores. Earn them from correct answers.',cost:92000,rp:6400,requires:['energy_optimization'],effect:'currency'},
+    {id:'modular_architecture',lab:'city',name:'Modular Architecture',icon:'🏗️',desc:'A major city-building discovery requiring 3 Blueprints.',cost:86000,rp:5800,requires:['skyline_design'],blueprintCost:3,effect:'city'},
+    {id:'superconductor_grid',lab:'energy',name:'Superconductor Grid',icon:'⚡',desc:'An advanced energy technology requiring 3 Energy Cores.',cost:145000,rp:9800,requires:['energy_storage'],energyCost:3,effect:'income'},
+    {id:'living_city',lab:'environment',name:'Living City Systems',icon:'🌳',desc:'A sustainable city technology requiring 3 Eco Credits.',cost:118000,rp:8200,requires:['eco_currency'],ecoCost:3,effect:'city'}
   ];
   const TYCOON_CONTRACTS=[
     {id:'quiz_8',name:'Knowledge Pays',desc:'Answer 8 questions correctly today.',key:'correct',goal:8,reward:300,gems:2,rp:20},
     {id:'earn_700',name:'Busy Business',desc:'Earn $700 from answers and active business income today.',key:'earned',goal:700,reward:450,gems:0,rp:30},
     {id:'collect_5',name:'Supply Run',desc:'Collect 5 inventory materials today.',key:'items',goal:5,reward:260,gems:3,rp:15},
-    {id:'hire_1',name:'Help Wanted',desc:'Hire one employee today.',key:'hires',goal:1,reward:350,gems:2,rp:25}
+    {id:'hire_1',name:'Help Wanted',desc:'Hire one employee today.',key:'hires',goal:1,reward:350,gems:2,rp:25},
+    {id:'buy_business',name:'City Expansion',desc:'Purchase one new business today.',key:'businesses',goal:1,reward:650,gems:2,rp:35},
+    {id:'adopt_pet',name:'New Companion',desc:'Adopt one new pet today.',key:'pets',goal:1,reward:500,gems:3,rp:25},
+    {id:'decorate_city',name:'Make It Yours',desc:'Buy two city decorations today.',key:'decorations',goal:2,reward:420,gems:2,rp:25},
+    {id:'research_tech',name:'Bright Ideas',desc:'Unlock one technology or research lab today.',key:'research',goal:1,reward:700,gems:3,rp:50},
+    {id:'upgrade_3',name:'Tune Up the City',desc:'Upgrade three businesses today.',key:'upgrades',goal:3,reward:850,gems:2,rp:55},
+    {id:'collect_12',name:'Warehouse Rush',desc:'Collect 12 inventory materials today.',key:'items',goal:12,reward:720,gems:3,rp:45},
+    {id:'earn_2500',name:'Big Business Day',desc:'Earn $2,500 today.',key:'earned',goal:2500,reward:1150,gems:4,rp:75},
+    {id:'hire_3',name:'Build the Team',desc:'Hire three employees today.',key:'hires',goal:3,reward:980,gems:3,rp:65}
   ];
   const TYCOON_ACHIEVEMENTS=[
     {id:'first_answer',icon:'🧭',name:'First Trade',desc:'Answer your first Tycoon question.',test:s=>s.correctAnswers>=1},
     {id:'first_expansion',icon:'🏪',name:'First Expansion',desc:'Purchase a second business.',test:s=>ownedBusinessCount(s)>=2},
+    {id:'city_five',icon:'🏙️',name:'Growing Skyline',desc:'Own five different businesses.',test:s=>ownedBusinessCount(s)>=5},
+    {id:'city_ten',icon:'🌆',name:'City Developer',desc:'Own ten different businesses.',test:s=>ownedBusinessCount(s)>=10},
     {id:'pet_owner',icon:'🐾',name:'Pet Parent',desc:'Collect your first pet.',test:s=>s.pets.length>=1},
-    {id:'pet_collector',icon:'🦊',name:'Pet Collector',desc:'Collect 5 different pets.',test:s=>s.pets.length>=5},
+    {id:'pet_collector',icon:'🦊',name:'Pet Collector',desc:'Collect five different pets.',test:s=>s.pets.length>=5},
+    {id:'pet_master',icon:'🐉',name:'Pet Menagerie',desc:'Collect ten different pets.',test:s=>s.pets.length>=10},
     {id:'first_hire',icon:'👷',name:'Team Player',desc:'Hire your first employee.',test:s=>employeeTotal(s)>=1},
-    {id:'staff_room',icon:'🧑‍💼',name:'Big Employer',desc:'Hire 10 employees.',test:s=>employeeTotal(s)>=10},
-    {id:'upgrade_5',icon:'⬆️',name:'Leveling Up',desc:'Upgrade a business to level 5.',test:s=>Object.values(s.businesses).some(b=>b.owned&&b.level>=5)},
+    {id:'staff_room',icon:'🧑‍💼',name:'Big Employer',desc:'Hire ten employees.',test:s=>employeeTotal(s)>=10},
+    {id:'corporation',icon:'🏢',name:'Corporate Empire',desc:'Hire twenty-five employees.',test:s=>employeeTotal(s)>=25},
+    {id:'upgrade_5',icon:'⬆️',name:'Leveling Up',desc:'Upgrade a business to level five.',test:s=>Object.values(s.businesses).some(b=>b.owned&&b.level>=5)},
     {id:'first_tech',icon:'🔬',name:'Bright Idea',desc:'Unlock your first technology.',test:s=>s.technologies.length>=1},
+    {id:'tech_ten',icon:'🧠',name:'Researcher',desc:'Unlock ten technologies.',test:s=>s.technologies.length>=10},
     {id:'collector_25',icon:'📦',name:'Resource Collector',desc:'Collect 25 inventory items.',test:s=>inventoryTotal(s)>=25},
-    {id:'contract_3',icon:'📋',name:'Contract Closer',desc:'Complete 3 daily contracts.',test:s=>s.contractsCompleted>=3},
+    {id:'collector_250',icon:'💎',name:'Master Collector',desc:'Collect 250 inventory items.',test:s=>inventoryTotal(s)>=250},
+    {id:'contract_3',icon:'📋',name:'Contract Closer',desc:'Complete three daily contracts.',test:s=>s.contractsCompleted>=3},
+    {id:'contract_25',icon:'📜',name:'Contract Expert',desc:'Complete twenty-five daily contracts.',test:s=>s.contractsCompleted>=25},
     {id:'lifetime_5k',icon:'💵',name:'Five Thousand Club',desc:'Earn $5,000 over time.',test:s=>s.lifetimeEarned>=5000},
-    {id:'city_10k',icon:'🏙️',name:'Rising City',desc:'Reach $10,000 city value.',test:s=>cityValue(s)>=10000}
+    {id:'lifetime_100k',icon:'💰',name:'Six-Figure City',desc:'Earn $100,000 over time.',test:s=>s.lifetimeEarned>=100000},
+    {id:'city_10k',icon:'🏙️',name:'Rising City',desc:'Reach $10,000 city value.',test:s=>cityValue(s)>=10000},
+    {id:'decor_10',icon:'🎨',name:'Interior Designer',desc:'Collect ten decorations.',test:s=>s.decorations.length>=10},
+    {id:'streak_25',icon:'🔥',name:'Streak Builder',desc:'Reach a 25-answer streak.',test:s=>s.longestStreak>=25},
+    {id:'answers_100',icon:'🌍',name:'Geography Grinder',desc:'Answer 100 Tycoon questions correctly.',test:s=>s.correctAnswers>=100},
+    {id:'business_20',icon:'🏙️',name:'Citywide Owner',desc:'Own 20 different businesses.',test:s=>ownedBusinessCount(s)>=20},
+    {id:'pets_20',icon:'🦁',name:'Wildlife Sanctuary',desc:'Collect 20 different pets.',test:s=>s.pets.length>=20},
+    {id:'employees_50',icon:'👥',name:'Major Employer',desc:'Hire 50 employees across all roles.',test:s=>employeeTotal(s)>=50},
+    {id:'decor_25',icon:'🎡',name:'City Stylist',desc:'Collect 25 decorations.',test:s=>s.decorations.length>=25},
+    {id:'inventory_1000',icon:'🧰',name:'Warehouse Legend',desc:'Collect 1,000 inventory items.',test:s=>inventoryTotal(s)>=1000},
+    {id:'research_10000',icon:'🔬',name:'Research Pioneer',desc:'Accumulate 10,000 Research Points.',test:s=>s.research>=10000},
+    {id:'gems_100',icon:'💎',name:'Gem Hoarder',desc:'Hold 100 Gems at once.',test:s=>s.gems>=100},
+    {id:'city_100k',icon:'🌇',name:'Metropolis',desc:'Reach $100,000 city value.',test:s=>cityValue(s)>=100000},
+    {id:'all_labs',icon:'🧪',name:'Laboratory Network',desc:'Unlock all research laboratories.',test:s=>TYCOON_LABS.every(l=>s.labs[l.id])},
+    {id:'contracts_100',icon:'📜',name:'Contract Veteran',desc:'Complete 100 daily contracts.',test:s=>s.contractsCompleted>=100},
+    {id:'streak_50',icon:'🌋',name:'Unbroken Chain',desc:'Reach a 50-answer streak.',test:s=>s.longestStreak>=50}
   ];
   const TYCOON_METRICS=[
     {id:'net_worth',label:'Richest Players · Net worth',calc:s=>netWorth(s),format:v=>money(v)},
@@ -764,53 +979,129 @@
     {id:'correct_answers',label:'Geography Experts · Correct answers',calc:s=>s.correctAnswers,format:v=>String(v)},
     {id:'longest_streak',label:'Streak Masters · Longest streak',calc:s=>s.longestStreak,format:v=>String(v)}
   ];
-  let tycoonState=null,tycoonActive=false,tycoonCurrent=null,tycoonAnswered=false,tycoonDeck=[],tycoonTickHandle=null,tycoonSyncTimer=null,tycoonLastSaved=0,tycoonLastSyncAt=0,tycoonToastTimer=null;
+  let tycoonState=null,tycoonActive=false,tycoonCurrent=null,tycoonAnswered=false,tycoonDeck=[],tycoonTickHandle=null,tycoonSyncTimer=null,tycoonLastSaved=0,tycoonLastSyncAt=0,tycoonToastTimer=null,tycoonMap=null,tycoonWrongOnQuestion=0,tycoonMapBusy=false,tycoonSkipTimer=null;
   const tycoonShuffle=arr=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   const money=n=>'$'+Math.floor(Number(n)||0).toLocaleString('en-US');
   function tycoonPlayerName(){return String(($('player-name')&&$('player-name').value)||playerName||'Guest').trim().replace(/[<>]/g,'').slice(0,16)||'Guest';}
   function tycoonStorageKey(){return TYCOON_STORAGE_PREFIX+normalize(tycoonPlayerName()).replace(/[^a-z0-9_-]/g,'_').slice(0,30);}
   function tycoonToday(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
-  function tycoonDefaultState(){return {cash:250,gems:0,research:0,samples:0,correctAnswers:0,wrongAnswers:0,currentStreak:0,longestStreak:0,lifetimeEarned:0,contractsCompleted:0,businesses:{kiosk:{owned:true,level:1}},pets:[],employees:{},inventory:{},decorations:[],placedDecorations:[],labs:{commerce:true},technologies:[],daily:{date:tycoonToday(),correct:0,earned:0,items:0,hires:0,claimed:[]},achievements:[],cityName:'Knox City'};}
-  function tycoonLoad(){const base=tycoonDefaultState();try{const raw=JSON.parse(localStorage.getItem(tycoonStorageKey())||'null');if(!raw)return base;const s={...base,...raw};s.businesses={...base.businesses,...(raw.businesses||{})};s.employees={...(raw.employees||{})};s.inventory={...(raw.inventory||{})};s.labs={...base.labs,...(raw.labs||{})};s.pets=Array.isArray(raw.pets)?raw.pets:[];s.decorations=Array.isArray(raw.decorations)?raw.decorations:[];s.placedDecorations=Array.isArray(raw.placedDecorations)?raw.placedDecorations:[];s.technologies=Array.isArray(raw.technologies)?raw.technologies:[];s.achievements=Array.isArray(raw.achievements)?raw.achievements:[];s.daily=raw.daily&&raw.daily.date===tycoonToday()?raw.daily:base.daily;return s;}catch(e){console.warn('Tycoon save could not be read',e);return base;}}
+  function tycoonDefaultState(){return {cash:250,gems:0,research:0,samples:0,blueprints:0,ecoCredits:0,energyCores:0,correctAnswers:0,wrongAnswers:0,skippedQuestions:0,currentStreak:0,longestStreak:0,lifetimeEarned:0,contractsCompleted:0,businesses:{kiosk:{owned:true,level:1}},pets:[],employees:{},inventory:{},decorations:[],placedDecorations:[],labs:{commerce:true},technologies:[],daily:{date:tycoonToday(),correct:0,earned:0,items:0,hires:0,businesses:0,pets:0,decorations:0,research:0,claimed:[]},achievements:[],cityName:'Knox City'};}
+  function tycoonLoad(){const base=tycoonDefaultState();try{const raw=JSON.parse(localStorage.getItem(tycoonStorageKey())||'null');if(!raw)return base;const s={...base,...raw};s.blueprints=Number(s.blueprints)||0;s.ecoCredits=Number(s.ecoCredits)||0;s.energyCores=Number(s.energyCores)||0;s.businesses={...base.businesses,...(raw.businesses||{})};s.employees={...(raw.employees||{})};s.inventory={...(raw.inventory||{})};s.labs={...base.labs,...(raw.labs||{})};s.pets=Array.isArray(raw.pets)?raw.pets:[];s.decorations=Array.isArray(raw.decorations)?raw.decorations:[];s.placedDecorations=Array.isArray(raw.placedDecorations)?raw.placedDecorations:[];s.technologies=Array.isArray(raw.technologies)?raw.technologies:[];s.achievements=Array.isArray(raw.achievements)?raw.achievements:[];s.daily=raw.daily&&raw.daily.date===tycoonToday()?{...base.daily,...raw.daily}:base.daily;s.skippedQuestions=Number(s.skippedQuestions)||0;return s;}catch(e){console.warn('Tycoon save could not be read',e);return base;}}
   function tycoonSave(){try{localStorage.setItem(tycoonStorageKey(),JSON.stringify(tycoonState));tycoonLastSaved=Date.now();}catch(e){tycoonToast('Could not save. Browser storage may be full.');}}
   function ownedBusinessCount(s=tycoonState){return TYCOON_BUSINESSES.filter(b=>s.businesses[b.id]&&s.businesses[b.id].owned).length;}
   function employeeTotal(s=tycoonState){return Object.values(s.employees||{}).reduce((a,n)=>a+(Number(n)||0),0);}
   function inventoryTotal(s=tycoonState){return Object.values(s.inventory||{}).reduce((a,n)=>a+(Number(n)||0),0);}
-  function cityValue(s=tycoonState){const building=TYCOON_BUSINESSES.reduce((sum,b)=>{const x=s.businesses[b.id];return sum+(x&&x.owned?b.buy+Math.max(0,x.level-1)*b.upgrade*.65:0);},0);const deco=s.decorations.reduce((sum,id)=>sum+((TYCOON_DECOR.find(d=>d.id===id)||{}).price||0),0);const pet=s.pets.reduce((sum,p)=>sum+((TYCOON_PETS.find(d=>d.id===p.id)||{}).price||0),0);return Math.round((building+deco+pet)*(1+(s.technologies.includes('urban_planning')?.15:0))*(1+(s.pets.filter(p=>p.id==='panda').length*.04))*(1+(s.employees.engineer||0)*.03));}
+  function cityValue(s=tycoonState){
+    const building=TYCOON_BUSINESSES.reduce((sum,b)=>{const x=s.businesses[b.id];return sum+(x&&x.owned?b.buy+Math.max(0,x.level-1)*b.upgrade*.65:0);},0);
+    const decor=s.decorations.reduce((sum,id)=>sum+((TYCOON_DECOR.find(d=>d.id===id)||{}).price||0),0);
+    const petValue=s.pets.reduce((sum,p)=>sum+((TYCOON_PETS.find(d=>d.id===p.id)||{}).price||0),0);
+    const base=building+decor+petValue;
+    const planning=s.technologies.includes('urban_planning')?.15:0;
+    const panda=s.pets.filter(p=>p.id==='panda').length*.04;
+    const staff=(s.employees.engineer||0)*.03+(s.employees.architect||0)*.04;
+    const green=(s.technologies.includes('urban_forest')?.08:0)+(s.technologies.includes('eco_architecture')?.12:0)+(s.technologies.includes('modular_architecture')?.10:0)+(s.technologies.includes('living_city')?.08:0);
+    return Math.round(base*(1+planning)*(1+panda)*(1+staff)*(1+green));
+  }
   function netWorth(s=tycoonState){return Math.max(0,Math.round(s.cash+cityValue(s)+s.gems*100+s.research*3+s.lifetimeEarned*.05));}
-  function tycoonIncome(s=tycoonState){let base=TYCOON_BUSINESSES.reduce((sum,b)=>{const x=s.businesses[b.id];return sum+(x&&x.owned?b.base*x.level:0);},0);const managers=(s.employees.manager||0)*.05;const elephant=s.pets.filter(p=>p.id==='elephant').length*.06;const dragon=s.pets.filter(p=>p.id==='dragon').length*.15;const tech=(s.technologies.includes('better_marketing')?.12:0)+(s.technologies.includes('automated_production')?.25:0)+(s.technologies.includes('global_supply_network')?.10:0)+(s.technologies.includes('project_atlas')?.08:0);return base*(1+managers+elephant+dragon+tech);}
-  function tycoonAnswerReward(s=tycoonState){const cashier=(s.employees.cashier||0)*7;const petBase=s.pets.reduce((sum,p)=>{const d=TYCOON_PETS.find(x=>x.id===p.id);return sum+(d&&d.kind==='answer'?d.power:0);},0);const pet=petBase*(s.technologies.includes('pet_care')?1.2:1);const tech=(s.technologies.includes('smart_checkout')?.15:0)+(s.technologies.includes('precision_tools')?.15:0);const employeeTech=s.technologies.includes('employee_training')?1.1:1;return Math.round((35+cashier)*(1+pet+tech)*employeeTech);}
-  function tycoonDiscount(s=tycoonState){const pet=s.pets.filter(p=>p.id==='fox').length*.05;return Math.min(.35,pet+(s.technologies.includes('better_marketing')?.03:0)+(s.employees.designer||0)*.02);}
-  function tycoonWrongPenalty(s=tycoonState){const turtle=s.pets.filter(p=>p.id==='turtle').length*.1*(s.technologies.includes('pet_care')?1.2:1);return Math.max(1,Math.round(20*(1-Math.min(.65,turtle))));}
-  function tycoonResearchReward(s=tycoonState){return 5+(s.employees.researcher||0)*3+Math.round(s.pets.filter(p=>p.id==='owl').length*2*(s.technologies.includes('pet_care')?1.2:1));}
-  function tycoonPetXpReward(s=tycoonState){return 12+(s.employees.caretaker||0)*5;}
+  function tycoonIncome(s=tycoonState){const base=TYCOON_BUSINESSES.reduce((sum,b)=>{const x=s.businesses[b.id];return sum+(x&&x.owned?b.base*x.level:0);},0);const manager=(s.employees.manager||0)*.05+(s.employees.marketer||0)*.04+(s.employees.technician||0)*.03+(s.employees.operations_director||0)*.05;const petIncome=s.pets.reduce((sum,p)=>{const d=TYCOON_PETS.find(x=>x.id===p.id);return sum+(d&&d.kind==='income'?d.power:0);},0);const tech=(s.technologies.includes('better_marketing')?.12:0)+(s.technologies.includes('automated_production')?.25:0)+(s.technologies.includes('global_supply_network')?.10:0)+(s.technologies.includes('project_atlas')?.08:0)+(s.technologies.includes('smart_lighting')?.08:0)+(s.technologies.includes('robotic_assembly')?.20:0)+(s.technologies.includes('city_transit')?.10:0)+(s.technologies.includes('global_connections')?.15:0)+(s.technologies.includes('quantum_city')?.20:0)+(s.technologies.includes('financial_planning')?.06:0)+(s.technologies.includes('investment_portfolio')?.12:0)+(s.technologies.includes('solar_grid')?.08:0)+(s.technologies.includes('battery_network')?.12:0)+(s.technologies.includes('fusion_research')?.20:0)+(s.technologies.includes('superconductor_grid')?.16:0);return base*(1+manager+petIncome+tech);}
+  function tycoonAnswerReward(s=tycoonState){const cashier=(s.employees.cashier||0)*7;const petAnswer=s.pets.reduce((sum,p)=>{const d=TYCOON_PETS.find(x=>x.id===p.id);return sum+(d&&d.kind==='answer'?d.power:0);},0);const employeeBonus=(s.employees.accountant||0)*.05+(s.employees.sales_representative||0)*.04;const tech=(s.technologies.includes('smart_checkout')?.15:0)+(s.technologies.includes('precision_tools')?.15:0)+(s.technologies.includes('data_analytics')?.10:0)+(s.technologies.includes('global_commerce')?.08:0);const employeeTech=s.technologies.includes('employee_training')?1.1:1;return Math.round((35+cashier)*(1+petAnswer+employeeBonus+tech)*employeeTech);}
+  function tycoonDiscount(s=tycoonState){const pet=s.pets.reduce((sum,p)=>{const d=TYCOON_PETS.find(x=>x.id===p.id);return sum+(d&&d.kind==='discount'?d.power:0);},0);return Math.min(.45,pet+(s.technologies.includes('better_marketing')?.03:0)+(s.technologies.includes('retail_network')?.04:0)+(s.employees.designer||0)*.02+(s.technologies.includes('bulk_procurement')?.03:0));}
+  function tycoonWrongPenalty(s=tycoonState){const turtle=s.pets.reduce((sum,p)=>{const d=TYCOON_PETS.find(x=>x.id===p.id);return sum+(d&&d.kind==='protection'?d.power:0);},0);const staff=(s.employees.security||0)*.035;const tech=s.technologies.includes('pet_care')?.05:0;return Math.max(1,Math.round(20*(1-Math.min(.8,turtle+staff+tech))));}
+  function tycoonResearchReward(s=tycoonState){const pet=s.pets.reduce((sum,p)=>{const d=TYCOON_PETS.find(x=>x.id===p.id);return sum+(d&&d.kind==='rp'?d.power:0);},0);const tech=(s.technologies.includes('data_analytics')?2:0)+(s.technologies.includes('warehouse_network')?5:0);return 5+(s.employees.researcher||0)*3+(s.employees.analyst||0)*4+(s.employees.professor||0)*3+pet+tech+(s.technologies.includes('energy_optimization')?5:0); }
+  function tycoonPetXpReward(s=tycoonState){const pet=s.pets.reduce((sum,p)=>{const d=TYCOON_PETS.find(x=>x.id===p.id);return sum+(d&&d.kind==='xp'?d.power:0);},0);const tech=s.technologies.includes('pet_bonding')?1.25:1;return Math.round((12+(s.employees.caretaker||0)*5+(s.employees.pet_trainer||0)*10+(s.employees.veterinarian||0)*8+pet)*tech*(s.technologies.includes('habitat_preservation')?1.2:1));}
   function tycoonRefreshPlayer(){const nextKey=tycoonStorageKey();const saved=localStorage.getItem(nextKey);tycoonState=tycoonLoad();tycoonRender();}
   function tycoonToast(message){const el=$('ty-toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(tycoonToastTimer);tycoonToastTimer=setTimeout(()=>el.classList.remove('show'),2600);}
   function tycoonDailyProgress(c){return Number(tycoonState.daily[c.key])||0;}
-  function tycoonContractClaim(id){const c=TYCOON_CONTRACTS.find(x=>x.id===id);if(!c||tycoonState.daily.claimed.includes(id))return; if(tycoonDailyProgress(c)<c.goal){tycoonToast('Finish the contract first!');return;}tycoonState.daily.claimed.push(id);tycoonState.contractsCompleted++;tycoonState.cash+=c.reward;tycoonState.gems+=c.gems;tycoonState.research+=c.rp;tycoonState.lifetimeEarned+=c.reward;tycoonAchievementCheck();tycoonSave();tycoonRender();tycoonToast(`Contract claimed! +${money(c.reward)} · +${c.gems} gems · +${c.rp} RP`);tycoonQueueBoardSync();}
+  function tycoonContractClaim(id){const c=TYCOON_CONTRACTS.find(x=>x.id===id);if(!c||tycoonState.daily.claimed.includes(id))return;if(tycoonDailyProgress(c)<c.goal){tycoonToast('Finish the contract first!');return;}tycoonState.daily.claimed.push(id);tycoonState.contractsCompleted++;tycoonState.cash+=c.reward;tycoonState.gems+=c.gems;tycoonState.research+=c.rp;tycoonState.lifetimeEarned+=c.reward;tycoonAchievementCheck();tycoonSave();tycoonRender();tycoonToast(`Contract claimed! +${money(c.reward)} · +${c.gems} gems · +${c.rp} RP`);tycoonQueueBoardSync();}
   function tycoonBusinessCost(def,b){return Math.round((b.owned?def.upgrade*Math.pow(1.62,Math.max(0,b.level-1)):def.buy)*(1-tycoonDiscount()));}
-  function tycoonBuyBusiness(id){const def=TYCOON_BUSINESSES.find(x=>x.id===id);if(!def)return;const data=tycoonState.businesses[id]||{owned:false,level:0};if(!data.owned){const cost=tycoonBusinessCost(def,data);if(tycoonState.cash<cost){tycoonToast('Not enough cash yet.');return;}tycoonState.cash-=cost;tycoonState.businesses[id]={owned:true,level:1};tycoonState.research+=18;tycoonToast(`${def.name} purchased! +18 Research Points`);}else{const cost=tycoonBusinessCost(def,data);if(tycoonState.cash<cost){tycoonToast('Not enough cash to upgrade.');return;}tycoonState.cash-=cost;data.level++;tycoonState.businesses[id]=data;tycoonState.research+=8;tycoonToast(`${def.name} upgraded to level ${data.level}!`);}tycoonAchievementCheck();tycoonSave();tycoonRender();tycoonQueueBoardSync();}
-  function tycoonHire(id){const def=TYCOON_EMPLOYEES.find(x=>x.id===id);if(!def)return;const count=tycoonState.employees[id]||0;const cost=Math.round(def.base*Math.pow(1.55,count)*(1-tycoonDiscount()));if(tycoonState.cash<cost){tycoonToast('Not enough cash to hire.');return;}tycoonState.cash-=cost;tycoonState.employees[id]=count+1;tycoonState.research+=5;tycoonState.daily.hires++;tycoonAchievementCheck();tycoonSave();tycoonRender();tycoonQueueBoardSync();tycoonToast(`${def.name} hired!`);}
-  function tycoonBuyPet(id){const def=TYCOON_PETS.find(x=>x.id===id);if(!def||tycoonState.pets.some(p=>p.id===id)){tycoonToast('You already own this Alpha pet.');return;}const cost=Math.round(def.price*(1-tycoonDiscount()));if(tycoonState.cash<cost){tycoonToast('Not enough cash to adopt this pet.');return;}tycoonState.cash-=cost;tycoonState.pets.push({id,level:1,xp:0});tycoonState.research+=10;tycoonAchievementCheck();tycoonSave();tycoonRender();tycoonQueueBoardSync();tycoonToast(`${def.name} joined your city! All owned pets are active.`);}
+  function tycoonBuyBusiness(id){const def=TYCOON_BUSINESSES.find(x=>x.id===id);if(!def)return;const data=tycoonState.businesses[id]||{owned:false,level:0};const cost=tycoonBusinessCost(def,data);if(tycoonState.cash<cost){tycoonToast('Not enough cash yet.');return;}if(!data.owned){tycoonState.cash-=cost;tycoonState.businesses[id]={owned:true,level:1};tycoonState.daily.businesses=(tycoonState.daily.businesses||0)+1;tycoonState.research+=18;tycoonToast(`${def.name} purchased! +18 Research Points`);}else{tycoonState.cash-=cost;data.level++;tycoonState.businesses[id]=data;tycoonState.daily.upgrades=(tycoonState.daily.upgrades||0)+1;tycoonState.research+=8;tycoonToast(`${def.name} upgraded to level ${data.level}!`);}tycoonAchievementCheck();tycoonSave();tycoonRender();tycoonQueueBoardSync();}
+  function tycoonHire(id){const def=TYCOON_EMPLOYEES.find(x=>x.id===id);if(!def)return;const count=tycoonState.employees[id]||0;const recruiter=Math.min(.25,(tycoonState.employees.recruiter||0)*.025);const cost=Math.round(def.base*Math.pow(1.55,count)*(1-tycoonDiscount())*(1-recruiter));if(tycoonState.cash<cost){tycoonToast('Not enough cash to hire.');return;}tycoonState.cash-=cost;tycoonState.employees[id]=count+1;tycoonState.research+=5;tycoonState.daily.hires++;tycoonAchievementCheck();tycoonSave();tycoonRender();tycoonQueueBoardSync();tycoonToast(`${def.name} hired!`);}
+  function tycoonBuyPet(id){const def=TYCOON_PETS.find(x=>x.id===id);if(!def||tycoonState.pets.some(p=>p.id===id)){tycoonToast('You already own this Alpha pet.');return;}const cost=Math.round(def.price*(1-tycoonDiscount()));if(tycoonState.cash<cost){tycoonToast('Not enough cash to adopt this pet.');return;}tycoonState.cash-=cost;tycoonState.pets.push({id,level:1,xp:0});tycoonState.research+=10;tycoonState.daily.pets=(tycoonState.daily.pets||0)+1;tycoonAchievementCheck();tycoonSave();tycoonRender();tycoonQueueBoardSync();tycoonToast(`${def.name} joined your city! All owned pets are active.`);}
   function tycoonFeedPet(id){const pet=tycoonState.pets.find(p=>p.id===id);if(!pet||pet.level>=100)return;const cost=Math.round(90*pet.level*(1-tycoonDiscount()));if(tycoonState.cash<cost){tycoonToast('Not enough cash for pet training.');return;}tycoonState.cash-=cost;pet.xp+=55;while(pet.xp>=pet.level*100&&pet.level<100){pet.xp-=pet.level*100;pet.level++;tycoonState.research+=12;}tycoonSave();tycoonRender();tycoonQueueBoardSync();tycoonToast(`${TYCOON_PETS.find(p=>p.id===id).name} trained!`);}
-  function tycoonBuyDecor(id){const d=TYCOON_DECOR.find(x=>x.id===id);if(!d||tycoonState.decorations.includes(id))return;const cost=Math.round(d.price*(1-tycoonDiscount()));if(tycoonState.cash<cost){tycoonToast('Not enough cash for this decoration.');return;}tycoonState.cash-=cost;tycoonState.decorations.push(id);tycoonState.research+=3;tycoonAchievementCheck();tycoonSave();tycoonRender();tycoonQueueBoardSync();tycoonToast(`${d.name} added to your decoration collection.`);}
+  function tycoonBuyDecor(id){const d=TYCOON_DECOR.find(x=>x.id===id);if(!d||tycoonState.decorations.includes(id))return;const cost=Math.round(d.price*(1-tycoonDiscount()));if(tycoonState.cash<cost){tycoonToast('Not enough cash for this decoration.');return;}tycoonState.cash-=cost;tycoonState.decorations.push(id);tycoonState.research+=3;if(tycoonState.technologies.includes('eco_currency'))tycoonState.ecoCredits=(tycoonState.ecoCredits||0)+1;tycoonState.daily.decorations=(tycoonState.daily.decorations||0)+1;tycoonAchievementCheck();tycoonSave();tycoonRender();tycoonQueueBoardSync();tycoonToast(`${d.name} added to your decoration collection.`);}
   function tycoonPlaceDecor(id){if(!tycoonState.decorations.includes(id))return;const i=tycoonState.placedDecorations.indexOf(id);if(i>=0)tycoonState.placedDecorations.splice(i,1);else tycoonState.placedDecorations.push(id);tycoonAchievementCheck();tycoonSave();tycoonRender();tycoonQueueBoardSync();}
-  function tycoonUnlockLab(id){const lab=TYCOON_LABS.find(x=>x.id===id);if(!lab||tycoonState.labs[id])return;if(lab.secret&&!(ownedBusinessCount()>=3&&tycoonState.pets.length>=3&&tycoonState.contractsCompleted>=3))return;if(tycoonState.cash<lab.cost||tycoonState.research<lab.rp){tycoonToast('You need more cash and research progress.');return;}tycoonState.cash-=lab.cost;tycoonState.labs[id]=true;tycoonState.research+=30;tycoonSave();tycoonRender();tycoonToast(`${lab.name} unlocked!`);tycoonQueueBoardSync();}
-  function tycoonUnlockTech(id){const tech=TYCOON_TECH.find(x=>x.id===id);if(!tech||tycoonState.technologies.includes(id)||!tycoonState.labs[tech.lab])return;if(tech.secret&&!(ownedBusinessCount()>=4&&tycoonState.pets.length>=4&&tycoonState.contractsCompleted>=5))return;if((tech.requires||[]).some(r=>!tycoonState.technologies.includes(r))||tycoonState.cash<tech.cost||tycoonState.research<tech.rp){tycoonToast('More cash, research progress or a prerequisite is needed.');return;}tycoonState.cash-=tech.cost;tycoonState.technologies.push(id);tycoonState.research+=20;if(id==='project_atlas'){tycoonState.samples=(tycoonState.samples||0)+1;tycoonToast('Project Atlas discovered! +1 Science Sample.');}tycoonAchievementCheck();tycoonSave();tycoonRender();tycoonToast(`${tech.name} researched!`);tycoonQueueBoardSync();if(tycoonState.technologies.includes('smart_checkout')&&tycoonState.technologies.includes('better_marketing')&&!tycoonState.technologies.includes('global_supply_network')){tycoonState.technologies.push('global_supply_network');tycoonToast('SECRET COMBINATION DISCOVERED: Global Supply Network!');tycoonSave();tycoonRender();}}
-  function tycoonAwardQuestion(correct){if(correct){const reward=tycoonAnswerReward();tycoonState.cash+=reward;tycoonState.lifetimeEarned+=reward;tycoonState.correctAnswers++;tycoonState.currentStreak++;tycoonState.longestStreak=Math.max(tycoonState.longestStreak,tycoonState.currentStreak);tycoonState.research+=tycoonResearchReward();tycoonState.daily.correct++;tycoonState.daily.earned+=reward;const item=TYCOON_ITEMS[Math.floor(Math.random()*TYCOON_ITEMS.length)];tycoonState.inventory[item.id]=(tycoonState.inventory[item.id]||0)+1;tycoonState.daily.items++;const xp=tycoonPetXpReward();tycoonState.pets.forEach(p=>{if(p.level<100){p.xp+=xp;while(p.xp>=p.level*100&&p.level<100){p.xp-=p.level*100;p.level++;tycoonState.research+=10;}}});tycoonAchievementCheck();return {reward,item};}else{const loss=tycoonWrongPenalty();tycoonState.cash=Math.max(0,tycoonState.cash-loss);tycoonState.wrongAnswers++;tycoonState.currentStreak=0;return {loss};}}
-  function tycoonQuestionNext(){if(!tycoonDeck.length)tycoonDeck=tycoonShuffle(TYCOON_TARGETS);const name=tycoonDeck.pop();tycoonCurrent=name;tycoonAnswered=false;const wrong=tycoonShuffle(TYCOON_TARGETS.filter(x=>x!==name)).slice(0,3);const options=tycoonShuffle([name,...wrong]);$('ty-question-kicker').textContent='ALPHA · GEOGRAPHY EARNING ROUND';$('ty-question-title').textContent=`Which place is this? Choose the correct answer.`;$('ty-answer-options').innerHTML=options.map(o=>`<button class="tycoon-answer" type="button" data-ty-answer="${escapeHtml(o)}">${escapeHtml(o)}</button>`).join('');$('ty-feedback').textContent='Correct answers earn cash, research and a material. Wrong answers cost cash.';$('ty-feedback').className='tycoon-feedback';$('ty-next-question').hidden=true;}
+  function tycoonUnlockLab(id){const lab=TYCOON_LABS.find(x=>x.id===id);if(!lab||tycoonState.labs[id])return;if(lab.secret&&!(ownedBusinessCount()>=3&&tycoonState.pets.length>=3&&tycoonState.contractsCompleted>=3))return;if(tycoonState.cash<lab.cost||tycoonState.research<lab.rp){tycoonToast('You need more cash and research progress.');return;}tycoonState.cash-=lab.cost;tycoonState.research-=lab.rp;tycoonState.labs[id]=true;tycoonState.research+=30;tycoonState.daily.research=(tycoonState.daily.research||0)+1;tycoonAchievementCheck();tycoonSave();tycoonRender();tycoonToast(`${lab.name} unlocked!`);tycoonQueueBoardSync();}
+  function tycoonUnlockTech(id){
+    const tech=TYCOON_TECH.find(x=>x.id===id);
+    if(!tech||tycoonState.technologies.includes(id)||!tycoonState.labs[tech.lab])return;
+    if(tech.secret&&!(ownedBusinessCount()>=4&&tycoonState.pets.length>=4&&tycoonState.contractsCompleted>=5))return;
+    const prerequisites=(tech.requires||[]).every(r=>tycoonState.technologies.includes(r));
+    const enough=tycoonState.cash>=tech.cost&&tycoonState.research>=tech.rp
+      &&(tycoonState.blueprints||0)>=(tech.blueprintCost||0)
+      &&(tycoonState.energyCores||0)>=(tech.energyCost||0)
+      &&(tycoonState.ecoCredits||0)>=(tech.ecoCost||0);
+    if(!prerequisites||!enough){tycoonToast('More cash, research, special currency or a prerequisite is needed.');return;}
+    tycoonState.cash-=tech.cost;tycoonState.research-=tech.rp;
+    tycoonState.blueprints=Math.max(0,(tycoonState.blueprints||0)-(tech.blueprintCost||0));
+    tycoonState.energyCores=Math.max(0,(tycoonState.energyCores||0)-(tech.energyCost||0));
+    tycoonState.ecoCredits=Math.max(0,(tycoonState.ecoCredits||0)-(tech.ecoCost||0));
+    tycoonState.technologies.push(id);tycoonState.research+=20;
+    tycoonState.daily.research=(tycoonState.daily.research||0)+1;
+    if(id==='project_atlas'){tycoonState.samples=(tycoonState.samples||0)+1;tycoonToast('Project Atlas discovered! +1 Science Sample.');}
+    if(id==='quantum_city'){tycoonState.gems+=25;tycoonState.samples=(tycoonState.samples||0)+2;tycoonToast('QUANTUM CITY DISCOVERED! +25 Gems and +2 Science Samples.');}
+    tycoonAchievementCheck();tycoonSave();tycoonRender();tycoonToast(`${tech.name} researched!`);tycoonQueueBoardSync();
+    if(tycoonState.technologies.includes('smart_checkout')&&tycoonState.technologies.includes('better_marketing')&&!tycoonState.technologies.includes('global_supply_network')){
+      tycoonState.technologies.push('global_supply_network');tycoonToast('SECRET COMBINATION DISCOVERED: Global Supply Network!');tycoonSave();tycoonRender();
+    }
+  }
+  function tycoonAwardQuestion(correct){if(correct){const reward=tycoonAnswerReward();tycoonState.cash+=reward;tycoonState.lifetimeEarned+=reward;tycoonState.correctAnswers++;tycoonState.currentStreak++;tycoonState.longestStreak=Math.max(tycoonState.longestStreak,tycoonState.currentStreak);const rp=tycoonResearchReward();tycoonState.research+=rp;if(tycoonState.technologies.includes('energy_storage')&&Math.random()<.06)tycoonState.energyCores=(tycoonState.energyCores||0)+1;if(tycoonState.technologies.includes('blueprint_exchange')&&Math.random()<.08)tycoonState.blueprints=(tycoonState.blueprints||0)+1;if(tycoonState.technologies.includes('eco_currency')&&Math.random()<.08)tycoonState.ecoCredits=(tycoonState.ecoCredits||0)+1;tycoonState.daily.correct++;tycoonState.daily.earned+=reward;let items=1;const materialPet=tycoonState.pets.reduce((sum,p)=>{const d=TYCOON_PETS.find(x=>x.id===p.id);return sum+(d&&d.kind==='materials'?d.power:0);},0);const materialStaff=Math.min(.5,(tycoonState.employees.logistics||0)*.035+(tycoonState.employees.inventory_manager||0)*.025);const materialTech=(tycoonState.technologies.includes('recycling_system')?.12:0)+(tycoonState.technologies.includes('water_recycling')?.10:0);const materialChance=Math.min(.75,materialPet+materialStaff+materialTech);if(Math.random()<materialChance)items++;if(tycoonState.technologies.includes('logistics_ai')&&Math.random()<.15)items++;for(let i=0;i<items;i++){const item=TYCOON_ITEMS[Math.floor(Math.random()*TYCOON_ITEMS.length)];tycoonState.inventory[item.id]=(tycoonState.inventory[item.id]||0)+1;}tycoonState.daily.items+=items;let gems=0;const gemChance=tycoonState.pets.reduce((sum,p)=>{const d=TYCOON_PETS.find(x=>x.id===p.id);return sum+(d&&d.kind==='gems'?d.power:0);},0);if(gemChance>0&&Math.random()<Math.min(.5,gemChance)){tycoonState.gems++;gems=1;}const xp=tycoonPetXpReward();tycoonState.pets.forEach(p=>{if(p.level<100){p.xp+=xp;while(p.xp>=p.level*100&&p.level<100){p.xp-=p.level*100;p.level++;tycoonState.research+=10;}}});tycoonAchievementCheck();return {reward,item:TYCOON_ITEMS[0],items,research:rp,gems};}else{const loss=tycoonWrongPenalty();tycoonState.cash=Math.max(0,tycoonState.cash-loss);tycoonState.wrongAnswers++;tycoonState.currentStreak=0;return {loss};}}
+  function tycoonInitMap(){
+    if(tycoonMap)return;
+    const source=$('map');
+    if(!source){$('ty-map-slot').innerHTML='<div class="tycoon-map-error" role="alert">The map could not load. Please refresh the page and try again.</div>';return;}
+    const copy=source.cloneNode(true);
+    copy.id='tycoon-map';copy.classList.add('tycoon-map-copy');copy.classList.remove('typing-mode');
+    copy.querySelectorAll('.context').forEach(el=>el.remove());
+    copy.querySelectorAll('[id]').forEach((el,i)=>{el.id='tycoon-'+el.id+'-'+i;});
+    copy.querySelectorAll('.target[data-code]').forEach(el=>{const t=targets.find(x=>x.code===el.dataset.code);el.classList.remove('is-current','correct-flash','wrong-flash','completed-easy');el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label',t?t.name:'Map location');el.setAttribute('title',t?t.name:'Map location');});
+    $('ty-map-slot').replaceChildren(copy);tycoonMap=copy;
+    tycoonMap.addEventListener('click',tycoonMapClick);
+    tycoonMap.addEventListener('keydown',event=>{if((event.key==='Enter'||event.key===' ')&&event.target.closest('.target[data-code]')){event.preventDefault();tycoonMapAnswer(event.target.closest('.target[data-code]').dataset.code);}});
+  }
+  function tycoonClearMapFeedback(){if(!tycoonMap)return;tycoonMap.classList.remove('map-locked');tycoonMap.querySelectorAll('.target').forEach(el=>el.classList.remove('correct-flash','wrong-flash','map-disabled'));}
+  function tycoonMapClick(event){const shape=event.target.closest&&event.target.closest('.target[data-code]');if(!shape)return;tycoonMapAnswer(shape.dataset.code);}
+  function tycoonRenderQuestionNextButton(label='NEXT QUESTION →'){const b=$('ty-next-question');b.textContent=label;b.hidden=false;}
+  function tycoonStartSkipCooldown(){if(tycoonSkipTimer)clearInterval(tycoonSkipTimer);let left=5;$('ty-next-question').hidden=true;if(tycoonMap)tycoonMap.classList.add('map-locked');$('ty-feedback').textContent=`Four misses — this question was skipped. Next question in ${left} seconds.`;$('ty-feedback').className='tycoon-feedback wrong';tycoonSkipTimer=setInterval(()=>{left--;if(left<=0){clearInterval(tycoonSkipTimer);tycoonSkipTimer=null;if(tycoonActive)tycoonQuestionNext();else{$('ty-feedback').textContent='Cooldown finished. Resume your Tycoon session to continue.';$('ty-feedback').className='tycoon-feedback';}}else{$('ty-feedback').textContent=`Four misses — question skipped. Next question in ${left} seconds.`;}},1000);}
+  function tycoonMapAnswer(code){
+    if(!tycoonActive||tycoonAnswered||tycoonMapBusy||!tycoonCurrent)return;
+    const picked=targets.find(t=>t.code===code),expected=targets.find(t=>t.name===tycoonCurrent);
+    if(!picked||!expected)return;
+    const shape=tycoonMap?tycoonMap.querySelector(`[data-code="${code}"]`):null;
+    if(code===expected.code){
+      tycoonAnswered=true;if(shape)shape.classList.add('correct-flash');if(tycoonMap)tycoonMap.classList.add('map-locked');
+      const result=tycoonAwardQuestion(true);
+      $('ty-feedback').textContent=`Correct! +${money(result.reward)} · +${result.research} RP · +${result.items} material${result.items===1?'':'s'}${result.gems?` · +${result.gems} Gems`:''}. ${tycoonState.currentStreak} streak!`;$('ty-feedback').className='tycoon-feedback';
+      tycoonRenderQuestionNextButton();tycoonSave();tycoonRenderHeader();tycoonRenderMiniStats();tycoonRenderInventory();tycoonRenderContracts();tycoonRenderPets();tycoonRenderBusinesses();tycoonRenderEmployees();tycoonRenderDecor();tycoonRenderResearch();tycoonRenderAchievements();tycoonRefreshAffordableButtons();tycoonQueueBoardSync();return;
+    }
+    tycoonMapBusy=true;if(shape)shape.classList.add('wrong-flash');
+    const result=tycoonAwardQuestion(false);tycoonWrongOnQuestion++;tycoonState.daily.wrong=(tycoonState.daily.wrong||0)+1;tycoonSave();tycoonRenderHeader();tycoonRenderMiniStats();tycoonRefreshAffordableButtons();
+    setTimeout(()=>{if(shape)shape.classList.remove('wrong-flash');tycoonMapBusy=false;},420);
+    if(tycoonWrongOnQuestion>=4){tycoonAnswered=true;tycoonState.skippedQuestions=(tycoonState.skippedQuestions||0)+1;tycoonSave();tycoonStartSkipCooldown();}
+    else{$('ty-feedback').textContent=`Not ${picked.name}. You lost ${money(result.loss)}. ${4-tycoonWrongOnQuestion} ${4-tycoonWrongOnQuestion===1?'miss':'misses'} left before the automatic skip.`;$('ty-feedback').className='tycoon-feedback wrong';}
+    tycoonQueueBoardSync();
+  }
+  function tycoonQuestionNext(){
+    if(tycoonSkipTimer){clearInterval(tycoonSkipTimer);tycoonSkipTimer=null;}
+    if(!tycoonDeck.length)tycoonDeck=tycoonShuffle(TYCOON_TARGETS);
+    const name=tycoonDeck.pop();tycoonCurrent=name;tycoonAnswered=false;tycoonWrongOnQuestion=0;tycoonMapBusy=false;tycoonClearMapFeedback();
+    $('ty-question-kicker').textContent='ALPHA · MAP EARNING ROUND';
+    $('ty-question-title').textContent=`FIND ON THE MAP: ${name.toUpperCase()}`;
+    $('ty-answer-options').hidden=true;
+    $('ty-feedback').textContent='Find the named country or water feature on the map and click its shape. Correct answers earn cash, research and materials. Wrong clicks cost cash; four misses skip the target and start a 5-second cooldown.';
+    $('ty-feedback').className='tycoon-feedback';$('ty-next-question').hidden=true;
+  }
   function tycoonAnswer(answer){if(!tycoonActive||tycoonAnswered||!tycoonCurrent)return;tycoonAnswered=true;const isRight=answer===tycoonCurrent;const result=tycoonAwardQuestion(isRight);document.querySelectorAll('[data-ty-answer]').forEach(btn=>{btn.disabled=true;if(btn.dataset.tyAnswer===tycoonCurrent)btn.classList.add('good');else if(btn.dataset.tyAnswer===answer)btn.classList.add('bad');});if(isRight){$('ty-feedback').textContent=`Correct! +${money(result.reward)} · +${tycoonResearchReward()} RP · +1 ${result.item.name}. ${tycoonState.currentStreak} streak!`;$('ty-feedback').className='tycoon-feedback';}else{$('ty-feedback').textContent=`Not quite. The answer was ${tycoonCurrent}. You lost ${money(result.loss)}. Streak reset.`;$('ty-feedback').className='tycoon-feedback wrong';}tycoonSave();tycoonRenderHeader();tycoonRenderMiniStats();tycoonRenderInventory();tycoonRenderContracts();tycoonRenderPets();tycoonRenderAchievements();$('ty-next-question').hidden=false;tycoonQueueBoardSync();}
-  function tycoonStartSession(){if(tycoonActive){tycoonActive=false;$('ty-session-toggle').textContent='▶ RESUME TYCOON SESSION';$('ty-session-title').textContent='Session paused';$('ty-session-copy').textContent='Active income is paused. Resume when you are ready.';tycoonToast('Tycoon session paused. No income is earned while paused.');}else{tycoonActive=true;$('ty-session-toggle').textContent='Ⅱ PAUSE SESSION';$('ty-session-title').textContent=`Your city is growing, ${tycoonPlayerName()}!`;$('ty-session-copy').textContent='Active business income is running while this page is open and visible. It stops when you pause or leave.';if(!tycoonCurrent||tycoonAnswered)tycoonQuestionNext();tycoonToast('Tycoon session started. Your businesses are active!');}tycoonRenderHeader();}
-  function tycoonUpdateDaily(date=tycoonToday()){if(tycoonState.daily.date!==date)tycoonState.daily={date,correct:0,earned:0,items:0,hires:0,claimed:[]};}
+  function tycoonStartSession(){if(tycoonActive){tycoonActive=false;$('ty-session-toggle').textContent='▶ RESUME TYCOON SESSION';$('ty-session-title').textContent='Session paused';$('ty-session-copy').textContent='Active income is paused. Resume when you are ready.';tycoonToast('Tycoon session paused. No income is earned while paused.');}else{tycoonActive=true;$('ty-session-toggle').textContent='Ⅱ PAUSE SESSION';$('ty-session-title').textContent=`Your city is growing, ${tycoonPlayerName()}!`;$('ty-session-copy').textContent='Active business income is running while this page is open and visible. It stops when you pause or leave.';if(!tycoonCurrent||tycoonAnswered&&!tycoonSkipTimer)tycoonQuestionNext();tycoonToast('Tycoon session started. Your businesses are active!');}tycoonRenderHeader();}
+  function tycoonUpdateDaily(date=tycoonToday()){if(tycoonState.daily.date!==date)tycoonState.daily={date,correct:0,earned:0,items:0,hires:0,businesses:0,pets:0,decorations:0,research:0,upgrades:0,wrong:0,claimed:[]};else{tycoonState.daily={correct:0,earned:0,items:0,hires:0,businesses:0,pets:0,decorations:0,research:0,upgrades:0,wrong:0,claimed:[],...tycoonState.daily};}}
   function tycoonAchievementCheck(){for(const a of TYCOON_ACHIEVEMENTS){if(!tycoonState.achievements.includes(a.id)){let unlocked=false;try{unlocked=!!a.test(tycoonState);}catch{}if(unlocked){tycoonState.achievements.push(a.id);tycoonToast(`🏅 ACHIEVEMENT UNLOCKED: ${a.name}!`);}}}}
-  function tycoonRenderHeader(){const s=tycoonState;if(!$('tycoon-view'))return;$('ty-cash').textContent=money(s.cash);$('ty-gems').textContent=s.gems.toLocaleString();$('ty-rp').textContent=s.research.toLocaleString();$('ty-samples').textContent=s.labs.experimental?(s.samples||0).toLocaleString():'🔒 Locked';$('ty-income').textContent=money(tycoonIncome())+'/s';$('ty-streak-tag').textContent=`🔥 ${s.currentStreak} streak`;$('ty-session-toggle').textContent=tycoonActive?'Ⅱ PAUSE SESSION':'▶ START TYCOON SESSION';$('ty-session-title').textContent=tycoonActive?`Your city is growing, ${tycoonPlayerName()}!`:`Your city is waiting, ${tycoonPlayerName()}.`;$('ty-business-count').textContent=`${ownedBusinessCount()} owned`;$('ty-employee-count').textContent=`${employeeTotal()} employees`;$('ty-pet-count').textContent=`${s.pets.length} pets`;$('ty-decor-count').textContent=`${s.placedDecorations.length} placed`;$('ty-tech-count').textContent=`${s.technologies.length} technologies`;$('ty-achievement-count').textContent=`${s.achievements.length} unlocked`;}
+  function tycoonRenderHeader(){const s=tycoonState;if(!$('tycoon-view'))return;$('ty-cash').textContent=money(s.cash);$('ty-gems').textContent=s.gems.toLocaleString();$('ty-rp').textContent=s.research.toLocaleString();$('ty-samples').textContent=s.labs.experimental?(s.samples||0).toLocaleString():'🔒 Locked';$('ty-blueprints-card').hidden=!s.technologies.includes('blueprint_exchange');$('ty-blueprints').textContent=(s.blueprints||0).toLocaleString();$('ty-eco-card').hidden=!s.technologies.includes('eco_currency');$('ty-eco').textContent=(s.ecoCredits||0).toLocaleString();$('ty-energy-card').hidden=!s.technologies.includes('energy_storage');$('ty-energy').textContent=(s.energyCores||0).toLocaleString();$('ty-income').textContent=money(tycoonIncome())+'/s';$('ty-streak-tag').textContent=`🔥 ${s.currentStreak} streak`;$('ty-session-toggle').textContent=tycoonActive?'Ⅱ PAUSE SESSION':'▶ START TYCOON SESSION';$('ty-session-title').textContent=tycoonActive?`Your city is growing, ${tycoonPlayerName()}!`:`Your city is waiting, ${tycoonPlayerName()}.`;$('ty-business-count').textContent=`${ownedBusinessCount()} owned`;$('ty-employee-count').textContent=`${employeeTotal()} employees`;$('ty-pet-count').textContent=`${s.pets.length} pets`;$('ty-decor-count').textContent=`${s.placedDecorations.length} placed`;$('ty-tech-count').textContent=`${s.technologies.length} technologies`;$('ty-achievement-count').textContent=`${s.achievements.length} unlocked`;}
   function tycoonRenderMiniStats(){const s=tycoonState;$('ty-correct-count').textContent=s.correctAnswers.toLocaleString();$('ty-wrong-count').textContent=s.wrongAnswers.toLocaleString();$('ty-best-streak').textContent=s.longestStreak.toLocaleString();$('ty-lifetime').textContent=money(s.lifetimeEarned);}
-  function tycoonRenderBusinesses(){const s=tycoonState;$('ty-businesses').innerHTML=TYCOON_BUSINESSES.map(d=>{const b=s.businesses[d.id]||{owned:false,level:0};const cost=tycoonBusinessCost(d,b);const owned=b.owned;const locked=!owned&&s.cash<cost;return `<article class="tycoon-item"><div class="tycoon-item-icon">${d.icon}</div><div class="tycoon-item-body"><strong>${d.name} ${owned?`· Level ${b.level}`:''}</strong><small>${d.desc} ${owned?`Active income: ${money(d.base*b.level)}/sec.`:`Buy once to add this separate business to your city.`}</small></div><div class="tycoon-item-actions"><span class="tycoon-cost">${owned?'UPGRADE':'BUY'} · ${money(cost)}</span><button class="tycoon-btn" type="button" data-ty-action="business" data-id="${d.id}">${owned?'Upgrade':'Purchase'}</button></div></article>`;}).join('');}
-  function tycoonRenderEmployees(){const s=tycoonState;$('ty-employees').innerHTML=TYCOON_EMPLOYEES.map(d=>{const count=s.employees[d.id]||0;const cost=Math.round(d.base*Math.pow(1.55,count)*(1-tycoonDiscount()));return `<article class="tycoon-item"><div class="tycoon-item-icon">${d.icon}</div><div class="tycoon-item-body"><strong>${d.name} · ${count} hired</strong><small>${d.desc}</small></div><div class="tycoon-item-actions"><span class="tycoon-cost">${money(cost)}</span><button class="tycoon-btn" type="button" data-ty-action="hire" data-id="${d.id}">Hire</button></div></article>`;}).join('');}
-  function tycoonRenderPets(){const s=tycoonState;const rows=TYCOON_PETS.map(d=>{const p=s.pets.find(x=>x.id===d.id);const cost=Math.round(d.price*(1-tycoonDiscount()));if(p){const goal=p.level*100;return `<article class="tycoon-item"><div class="tycoon-item-icon">${d.icon}</div><div class="tycoon-item-body"><strong>${d.name} · Level ${p.level}</strong><small>${d.bonus} All owned pets are active. XP ${Math.min(p.xp,goal)}/${goal}.</small><div class="tycoon-progress" style="margin-top:6px"><i style="width:${Math.min(100,p.xp/goal*100)}%"></i></div></div><div class="tycoon-item-actions"><span class="tycoon-cost">${p.level>=100?'MAX LEVEL':money(Math.round(90*p.level*(1-tycoonDiscount())))}</span><button class="tycoon-btn" type="button" data-ty-action="feed-pet" data-id="${d.id}" ${p.level>=100?'disabled':''}>Train</button></div></article>`;}return `<article class="tycoon-item"><div class="tycoon-item-icon">${d.icon}</div><div class="tycoon-item-body"><strong>${d.name}</strong><small>${d.bonus} Pets are automatically active when owned.</small></div><div class="tycoon-item-actions"><span class="tycoon-cost">${money(cost)}</span><button class="tycoon-btn" type="button" data-ty-action="buy-pet" data-id="${d.id}">Adopt</button></div></article>`;}).join('');$('ty-pets').innerHTML=rows;}
+  function tycoonRenderBusinesses(){const s=tycoonState;$('ty-businesses').innerHTML=TYCOON_BUSINESSES.map(d=>{const b=s.businesses[d.id]||{owned:false,level:0};const cost=tycoonBusinessCost(d,b);const owned=!!b.owned;return `<article class="tycoon-item"><div class="tycoon-item-icon">${d.icon}</div><div class="tycoon-item-body"><strong>${d.name} ${owned?`· Level ${b.level}`:''}</strong><small>${d.desc} ${owned?`Active income: ${money(d.base*b.level)}/sec.`:'Buy once to add this separate business to your city.'}</small></div><div class="tycoon-item-actions"><span class="tycoon-cost">${owned?'UPGRADE':'BUY'} · ${money(cost)}</span><button class="tycoon-btn" type="button" data-ty-action="business" data-id="${d.id}" data-cash-cost="${cost}">${owned?'Upgrade':'Purchase'}</button></div></article>`;}).join('');}
+  function tycoonRenderEmployees(){const s=tycoonState;$('ty-employees').innerHTML=TYCOON_EMPLOYEES.map(d=>{const count=s.employees[d.id]||0;const recruiter=Math.min(.25,(s.employees.recruiter||0)*.025);const cost=Math.round(d.base*Math.pow(1.55,count)*(1-tycoonDiscount())*(1-recruiter));return `<article class="tycoon-item"><div class="tycoon-item-icon">${d.icon}</div><div class="tycoon-item-body"><strong>${d.name} · ${count} hired</strong><small>${d.desc}</small></div><div class="tycoon-item-actions"><span class="tycoon-cost">${money(cost)}</span><button class="tycoon-btn" type="button" data-ty-action="hire" data-id="${d.id}" data-cash-cost="${cost}">Hire</button></div></article>`;}).join('');}
+  function tycoonRenderPets(){const s=tycoonState;const rows=TYCOON_PETS.map(d=>{const p=s.pets.find(x=>x.id===d.id);const cost=Math.round(d.price*(1-tycoonDiscount()));if(p){const goal=p.level*100;const trainCost=Math.round(90*p.level*(1-tycoonDiscount()));const maxed=p.level>=100;return `<article class="tycoon-item"><div class="tycoon-item-icon">${d.icon}</div><div class="tycoon-item-body"><strong>${d.name} · Level ${p.level}</strong><small>${d.bonus} All owned pets are active. XP ${Math.min(p.xp,goal)}/${goal}.</small><div class="tycoon-progress" style="margin-top:6px"><i style="width:${Math.min(100,p.xp/goal*100)}%"></i></div></div><div class="tycoon-item-actions"><span class="tycoon-cost">${maxed?'MAX LEVEL':money(trainCost)}</span>${maxed?'<span class="tycoon-tag">MAX</span>':`<button class="tycoon-btn" type="button" data-ty-action="feed-pet" data-id="${d.id}" data-cash-cost="${trainCost}">Train</button>`}</div></article>`;}return `<article class="tycoon-item"><div class="tycoon-item-icon">${d.icon}</div><div class="tycoon-item-body"><strong>${d.name}</strong><small>${d.bonus} Pets are automatically active when owned.</small></div><div class="tycoon-item-actions"><span class="tycoon-cost">${money(cost)}</span><button class="tycoon-btn" type="button" data-ty-action="buy-pet" data-id="${d.id}" data-cash-cost="${cost}">Adopt</button></div></article>`;}).join('');$('ty-pets').innerHTML=rows;}
   function tycoonRenderInventory(){const s=tycoonState;$('ty-inventory-count').textContent=`${inventoryTotal()} items`;$('ty-inventory').innerHTML=TYCOON_ITEMS.map(x=>`<span class="tycoon-resource">${x.icon} ${x.name}: <b>${s.inventory[x.id]||0}</b></span>`).join('');}
-  function tycoonRenderContracts(){const s=tycoonState;$('ty-contracts').innerHTML=TYCOON_CONTRACTS.map(c=>{const progress=tycoonDailyProgress(c),claimed=s.daily.claimed.includes(c.id),done=progress>=c.goal;return `<article class="tycoon-contract"><div class="tycoon-contract-top"><strong>${c.name}</strong><span class="tycoon-tag">${claimed?'Claimed':done?'Complete':'Daily'}</span></div><p>${c.desc}</p><div class="tycoon-progress"><i style="width:${Math.min(100,progress/c.goal*100)}%"></i></div><div class="tycoon-contract-bottom"><span>${Math.min(progress,c.goal).toLocaleString()} / ${c.goal.toLocaleString()} · ${money(c.reward)}${c.gems?' + '+c.gems+' 💎':''} + ${c.rp} RP</span><button class="tycoon-btn" type="button" data-ty-action="claim-contract" data-id="${c.id}" ${!done||claimed?'disabled':''}>${claimed?'Claimed':'Claim'}</button></div></article>`;}).join('');}
-  function tycoonRenderDecor(){const s=tycoonState;$('ty-city-plaza').innerHTML='<span title="Starter Shop">🏪</span>'+s.placedDecorations.map(id=>{const d=TYCOON_DECOR.find(x=>x.id===id);return d?`<span title="${d.name}">${d.icon}</span>`:'';}).join('');$('ty-decorations').innerHTML=TYCOON_DECOR.map(d=>{const own=s.decorations.includes(d.id),placed=s.placedDecorations.includes(d.id),cost=Math.round(d.price*(1-tycoonDiscount()));return `<article class="tycoon-item"><div class="tycoon-item-icon">${d.icon}</div><div class="tycoon-item-body"><strong>${d.name}</strong><small>${own?'In your collection. Place or remove it from your city plaza.':'Cosmetic city decoration.'}</small></div><div class="tycoon-item-actions"><span class="tycoon-cost">${own?(placed?'PLACED':'OWNED'):money(cost)}</span><button class="tycoon-btn" type="button" data-ty-action="${own?'place-decor':'buy-decor'}" data-id="${d.id}">${own?(placed?'Remove':'Place'):'Buy'}</button></div></article>`;}).join('');}
+  function tycoonRenderContracts(){const s=tycoonState;$('ty-contracts').innerHTML=TYCOON_CONTRACTS.map(c=>{const progress=tycoonDailyProgress(c),claimed=s.daily.claimed.includes(c.id),done=progress>=c.goal;return `<article class="tycoon-contract"><div class="tycoon-contract-top"><strong>${c.name}</strong><span class="tycoon-tag">${claimed?'Claimed':done?'Complete':'Daily'}</span></div><p>${c.desc}</p><div class="tycoon-progress"><i style="width:${Math.min(100,progress/c.goal*100)}%"></i></div><div class="tycoon-contract-bottom"><span>${Math.min(progress,c.goal).toLocaleString()} / ${c.goal.toLocaleString()} · ${money(c.reward)}${c.gems?' + '+c.gems+' 💎':''} + ${c.rp} RP</span><button class="tycoon-btn" type="button" data-ty-action="claim-contract" data-id="${c.id}" data-claim-ready="${done&&!claimed?'1':'0'}" ${!done||claimed?'disabled':''}>${claimed?'Claimed':'Claim'}</button></div></article>`;}).join('');}
+  function tycoonRenderDecor(){const s=tycoonState;$('ty-city-plaza').innerHTML='<span title="Starter Shop">🏪</span>'+s.placedDecorations.map(id=>{const d=TYCOON_DECOR.find(x=>x.id===id);return d?`<span title="${d.name}">${d.icon}</span>`:'';}).join('');$('ty-decorations').innerHTML=TYCOON_DECOR.map(d=>{const own=s.decorations.includes(d.id),placed=s.placedDecorations.includes(d.id),cost=Math.round(d.price*(1-tycoonDiscount()));return `<article class="tycoon-item"><div class="tycoon-item-icon">${d.icon}</div><div class="tycoon-item-body"><strong>${d.name}</strong><small>${own?'In your collection. Place or remove it from your city plaza.':'Cosmetic city decoration.'}</small></div><div class="tycoon-item-actions"><span class="tycoon-cost">${own?(placed?'PLACED':'OWNED'):money(cost)}</span><button class="tycoon-btn" type="button" data-ty-action="${own?'place-decor':'buy-decor'}" data-id="${d.id}" ${own?'':`data-cash-cost="${cost}"`}>${own?(placed?'Remove':'Place'):'Buy'}</button></div></article>`;}).join('');}
   function tycoonRenderResearch(){
     const s=tycoonState;
     $('ty-labs').innerHTML=TYCOON_LABS.map(l=>{
@@ -818,25 +1109,49 @@
       const secret=l.secret&&!(ownedBusinessCount()>=3&&s.pets.length>=3&&s.contractsCompleted>=3);
       const title=secret?'???':l.name;
       const details=secret?'A hidden laboratory. Grow your city, collect pets and complete contracts to discover it.':l.desc;
-      const action=owned?'<span class="tycoon-tag">UNLOCKED</span>':secret?'<span class="tycoon-tag">HIDDEN</span>':`<button class="tycoon-btn" type="button" data-ty-action="unlock-lab" data-id="${l.id}" ${s.cash<l.cost||s.research<l.rp?'disabled':''}>Unlock · ${money(l.cost)} · ${l.rp} RP required</button>`;
+      let action=owned?'<span class="tycoon-tag">UNLOCKED</span>':secret?'<span class="tycoon-tag">HIDDEN</span>':`<button class="tycoon-btn" type="button" data-ty-action="unlock-lab" data-id="${l.id}" data-cash-cost="${l.cost}" data-research-cost="${l.rp}">Unlock · ${money(l.cost)} · ${l.rp} RP</button>`;
       return `<article class="tycoon-lab ${!owned?'tycoon-lock':''}"><strong>${l.icon} ${title}</strong><p>${details}</p>${action}</article>`;
     }).join('');
     const branches=TYCOON_LABS.filter(l=>s.labs[l.id]).map(l=>{
       const nodes=TYCOON_TECH.filter(t=>t.lab===l.id&&(!t.secret||((ownedBusinessCount()>=4&&s.pets.length>=4&&s.contractsCompleted>=5)||s.technologies.includes(t.id))));
       const techMarkup=nodes.map((t,i)=>{
-        const owned=s.technologies.includes(t.id),prereq=(t.requires||[]).every(r=>s.technologies.includes(r)),can=prereq&&s.cash>=t.cost&&s.research>=t.rp;
-        return `${i?'<div class="tycoon-tech-link">↓ NEXT RESEARCH ↓</div>':''}<article class="tycoon-tech-node ${owned?'is-owned':''}"><span class="tech-icon">${t.icon}</span><div><strong>${t.name}</strong><small>${t.desc} · ${t.rp} RP progress required${t.requires&&t.requires.length?' · requires '+t.requires.join(', '):''}</small></div><button class="tycoon-btn" type="button" data-ty-action="unlock-tech" data-id="${t.id}" ${owned||!can?'disabled':''}>${owned?'Unlocked':money(t.cost)}</button></article>`;
+        const owned=s.technologies.includes(t.id),prereq=(t.requires||[]).every(r=>s.technologies.includes(r));
+        const action=owned?'<span class="tycoon-tag">UNLOCKED</span>':`<button class="tycoon-btn" type="button" data-ty-action="unlock-tech" data-id="${t.id}" data-cash-cost="${t.cost}" data-research-cost="${t.rp}" data-blueprint-cost="${t.blueprintCost||0}" data-energy-cost="${t.energyCost||0}" data-eco-cost="${t.ecoCost||0}" data-locked="${prereq?'0':'1'}">${money(t.cost)} · ${t.rp} RP${t.blueprintCost?` · ${t.blueprintCost} BP`:''}${t.energyCost?` · ${t.energyCost} EC`:''}${t.ecoCost?` · ${t.ecoCost} Eco`:''}</button>`;
+        return `${i?'<div class="tycoon-tech-link">↓ NEXT RESEARCH ↓</div>':''}<article class="tycoon-tech-node ${owned?'is-owned':''}"><span class="tech-icon">${t.icon}</span><div><strong>${t.name}</strong><small>${t.desc} · ${t.rp} RP required${t.requires&&t.requires.length?' · requires '+t.requires.join(', '):''}</small></div>${action}</article>`;
       }).join('');
-      const synergy=s.technologies.includes('global_supply_network')&&l.id==='commerce'?'<div class="tycoon-tech-link">↓ SECRET TECHNOLOGY COMBINATION DISCOVERED ↓</div><article class="tycoon-tech-node is-owned"><span class="tech-icon">🌐</span><div><strong>Global Supply Network</strong><small>Discovered by researching Smart Checkout and Better Marketing together. +10% active income.</small></div><span class="tycoon-tag">SECRET</span></article>':'';
-      return `<section class="tycoon-tech-branch"><div class="tycoon-tech-branch-head"><strong>${l.icon} ${l.name} TREE</strong><span class="tycoon-tag">${nodes.filter(t=>s.technologies.includes(t.id)).length}/${nodes.length} researched</span></div><div class="tycoon-tech-chain">${techMarkup||'<div class="tycoon-empty">No research nodes available in this branch yet.</div>'}${synergy}</div></section>`;
+      const combo=s.technologies.includes('smart_checkout')&&s.technologies.includes('better_marketing')?'<div class="tycoon-tech-link">↓ SECRET TECHNOLOGY COMBINATION DISCOVERED ↓</div><article class="tycoon-tech-node is-owned"><span class="tech-icon">🌐</span><div><strong>Global Supply Network</strong><small>Discovered by researching Smart Checkout and Better Marketing together. +10% active income.</small></div><span class="tycoon-tag">SECRET</span></article>':'';
+      return `<section class="tycoon-tech-branch"><div class="tycoon-tech-branch-head"><strong>${l.icon} ${l.name} TREE</strong><span class="tycoon-tag">${nodes.filter(t=>s.technologies.includes(t.id)).length}/${nodes.length} researched</span></div><div class="tycoon-tech-chain">${techMarkup||'<div class="tycoon-empty">No research nodes available in this branch yet.</div>'}${combo}</div></section>`;
     }).join('');
-    $('ty-technologies').innerHTML=branches+'<div class="tycoon-empty">Research points are earned from answers, contracts, purchases, pet training and other activities. Technology purchases cost cash and require research progress. More branches and hidden discoveries unlock as your city grows.</div>';
+    $('ty-technologies').innerHTML=branches+'<div class="tycoon-empty">Research Points can come from questions, contracts, businesses, employees, pets, and discoveries. Unlock branches gradually. Secret combinations and experimental projects are hidden until their conditions are met.</div>';
   }
   function tycoonRenderAchievements(){const s=tycoonState;$('ty-achievements').innerHTML=TYCOON_ACHIEVEMENTS.map(a=>{const won=s.achievements.includes(a.id);return `<article class="tycoon-item ${won?'':'tycoon-lock'}"><div class="tycoon-item-icon">${won?a.icon:'🔒'}</div><div class="tycoon-item-body"><strong>${won?a.name:'Locked achievement'}</strong><small>${a.desc}</small></div><span class="tycoon-tag">${won?'UNLOCKED':'LOCKED'}</span></article>`;}).join('');}
-  function tycoonRender(){if(!tycoonState)tycoonState=tycoonLoad();tycoonUpdateDaily();tycoonRenderHeader();tycoonRenderMiniStats();tycoonRenderBusinesses();tycoonRenderEmployees();tycoonRenderPets();tycoonRenderInventory();tycoonRenderContracts();tycoonRenderDecor();tycoonRenderResearch();tycoonRenderAchievements();tycoonRenderQuestionState();tycoonRenderMetricOptions();tycoonFetchBoard();}
-  function tycoonRenderQuestionState(){if(!tycoonActive){$('ty-question-title').textContent='Start your Tycoon session to get your first question.';$('ty-question-kicker').textContent='ALPHA QUESTION';$('ty-answer-options').innerHTML='<div class="tycoon-empty">Press Start Tycoon Session when you are ready. Business income will begin while this page is visible.</div>';$('ty-feedback').textContent='';$('ty-next-question').hidden=true;return;}if(!tycoonCurrent||tycoonAnswered){if(tycoonCurrent&&tycoonAnswered)return;tycoonQuestionNext();}}
+  function tycoonRefreshAffordableButtons(){
+    if(!tycoonState)return;
+    $('tycoon-view').querySelectorAll('button[data-cash-cost]').forEach(button=>{
+      const cashCost=Number(button.dataset.cashCost)||0;
+      const researchCost=Number(button.dataset.researchCost)||0;
+      const blueprintCost=Number(button.dataset.blueprintCost)||0;
+      const energyCost=Number(button.dataset.energyCost)||0;
+      const ecoCost=Number(button.dataset.ecoCost)||0;
+      const locked=button.dataset.locked==='1';
+      const currenciesOK=(tycoonState.blueprints||0)>=blueprintCost&&(tycoonState.energyCores||0)>=energyCost&&(tycoonState.ecoCredits||0)>=ecoCost;
+      const can=!locked&&tycoonState.cash>=cashCost&&tycoonState.research>=researchCost&&currenciesOK;
+      button.disabled=!can;
+      button.classList.toggle('can-afford',can);
+      button.classList.toggle('cannot-afford',!can);
+      button.setAttribute('aria-label',can?`${button.textContent.trim()} available`:locked?`${button.textContent.trim()} locked by prerequisites`:`Need ${money(Math.max(0,cashCost-tycoonState.cash))} more cash${researchCost>tycoonState.research?` and ${researchCost-tycoonState.research} more RP`:''}${blueprintCost>(tycoonState.blueprints||0)?` and ${blueprintCost-(tycoonState.blueprints||0)} Blueprints`:''}${energyCost>(tycoonState.energyCores||0)?` and ${energyCost-(tycoonState.energyCores||0)} Energy Cores`:''}${ecoCost>(tycoonState.ecoCredits||0)?` and ${ecoCost-(tycoonState.ecoCredits||0)} Eco Credits`:''}`);
+    });
+    $('tycoon-view').querySelectorAll('button[data-claim-ready]').forEach(button=>{
+      const ready=button.dataset.claimReady==='1';
+      button.disabled=!ready;
+      button.classList.toggle('claim-ready',ready);
+      button.classList.toggle('cannot-afford',!ready);
+    });
+  }
+  function tycoonRender(){if(!tycoonState)tycoonState=tycoonLoad();tycoonUpdateDaily();tycoonRenderHeader();tycoonRenderMiniStats();tycoonRenderBusinesses();tycoonRenderEmployees();tycoonRenderPets();tycoonRenderInventory();tycoonRenderContracts();tycoonRenderDecor();tycoonRenderResearch();tycoonRenderAchievements();tycoonRenderQuestionState();tycoonRenderMetricOptions();tycoonRefreshAffordableButtons();tycoonFetchBoard();}
+  function tycoonRenderQuestionState(){if(!tycoonActive){$('ty-question-title').textContent='Start your Tycoon session to get your first map question.';$('ty-question-kicker').textContent='ALPHA · MAP EARNING ROUND';$('ty-answer-options').hidden=true;$('ty-feedback').textContent='The map is ready: find 14 countries plus the Arabian Sea and Bay of Bengal. Start the session to get a named target, then click its location on the map.';$('ty-feedback').className='tycoon-feedback';$('ty-next-question').hidden=true;tycoonClearMapFeedback();return;}if(!tycoonCurrent||tycoonAnswered){if(tycoonCurrent&&tycoonAnswered)return;tycoonQuestionNext();}}
   function tycoonUpdateVisibleMetrics(){if(!tycoonState)return;tycoonRenderHeader();$('ty-lifetime').textContent=money(tycoonState.lifetimeEarned);}
-  function tycoonTick(){if(!tycoonState||!tycoonActive||$('tycoon-view').hidden||document.visibilityState!=='visible')return;const dayBefore=tycoonState.daily.date;tycoonUpdateDaily();if(tycoonState.daily.date!==dayBefore){tycoonRenderContracts();tycoonSave();}const income=tycoonIncome();if(income>0){const earned=income;tycoonState.cash+=earned;tycoonState.lifetimeEarned+=earned;tycoonState.daily.earned+=earned;}tycoonUpdateVisibleMetrics();if(Date.now()-tycoonLastSaved>5000)tycoonSave();if(Date.now()-tycoonLastSyncAt>45000)tycoonQueueBoardSync();}
+  function tycoonTick(){if(!tycoonState||!tycoonActive||$('tycoon-view').hidden||document.visibilityState!=='visible')return;const dayBefore=tycoonState.daily.date;tycoonUpdateDaily();if(tycoonState.daily.date!==dayBefore){tycoonRenderContracts();tycoonSave();}const income=tycoonIncome();if(income>0){const earned=income;tycoonState.cash+=earned;tycoonState.lifetimeEarned+=earned;tycoonState.daily.earned+=earned;}tycoonUpdateVisibleMetrics();tycoonRefreshAffordableButtons();if(Date.now()-tycoonLastSaved>5000)tycoonSave();if(Date.now()-tycoonLastSyncAt>45000)tycoonQueueBoardSync();}
   function tycoonStartTicker(){if(tycoonTickHandle)return;tycoonTickHandle=setInterval(tycoonTick,1000);}
   function tycoonRenderMetricOptions(){const sel=$('ty-board-metric');if(sel.options.length)return;sel.innerHTML=TYCOON_METRICS.map(m=>`<option value="${m.id}">${m.label}</option>`).join('');}
   function tycoonQueueBoardSync(){if(!SUPABASE_URL||!SUPABASE_PUBLISHABLE_KEY)return;clearTimeout(tycoonSyncTimer);tycoonSyncTimer=setTimeout(tycoonSubmitSnapshot,2200);}
@@ -844,9 +1159,22 @@
   async function tycoonSubmitSnapshot(){if(!tycoonState||!SUPABASE_URL||!SUPABASE_PUBLISHABLE_KEY)return;const player=tycoonPlayerName();if(!player||player==='Guest')return;const snap=tycoonSnapshot();const body=Object.entries(snap).map(([metric,value])=>({player,metric,score_value:Math.max(0,Math.floor(Number(value)||0))}));try{const res=await fetch(`${SUPABASE_URL.replace(/\/$/,'')}/rest/v1/by_knox_tycoon_scores`,{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:`Bearer ${SUPABASE_PUBLISHABLE_KEY}`,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)});if(!res.ok){const txt=await res.text();throw new Error(`${res.status}: ${txt.slice(0,200)}`);}tycoonLastSyncAt=Date.now();$('ty-board-status').textContent='Global Tycoon stats synced';}catch(e){console.warn('Tycoon board sync unavailable. Run tycoon_alpha_setup.sql.',e);$('ty-board-status').textContent='Run tycoon_alpha_setup.sql to activate global boards';}}
   async function tycoonFetchBoard(){const metric=$('ty-board-metric')?.value||'net_worth';if(!SUPABASE_URL||!SUPABASE_PUBLISHABLE_KEY){$('ty-global-board').innerHTML='<li class="tycoon-empty">Global database is not configured.</li>';return;}try{const url=`${SUPABASE_URL.replace(/\/$/,'')}/rest/v1/by_knox_tycoon_best_scores?select=player,metric,score_value,created_at&metric=eq.${encodeURIComponent(metric)}&order=score_value.desc,created_at.asc&limit=20`;const res=await fetch(url,{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:`Bearer ${SUPABASE_PUBLISHABLE_KEY}`}});if(!res.ok){$('ty-global-board').innerHTML='<li class="tycoon-empty">Run the separate tycoon_alpha_setup.sql in Supabase to activate Tycoon Top 20 boards. Your personal Alpha game still works.</li>';$('ty-board-status').textContent='Tycoon leaderboard setup needed';return;}const rows=await res.json();$('ty-board-status').textContent=`Global Top 20 · ${rows.length} players`;const def=TYCOON_METRICS.find(x=>x.id===metric);$('ty-global-board').innerHTML=rows.length?rows.map((r,i)=>`<li class="tycoon-board-row"><span class="tycoon-board-rank">${i+1}</span><span class="tycoon-board-player">${escapeHtml(r.player)}</span><span class="tycoon-board-value">${def?escapeHtml(def.format(r.score_value)):r.score_value}</span></li>`).join(''):'<li class="tycoon-empty">No scores yet. Be the first to play!</li>';}catch(e){console.warn(e);$('ty-global-board').innerHTML='<li class="tycoon-empty">Could not load the Tycoon leaderboard.</li>';}}
   function tycoonHandleClick(event){const btn=event.target.closest('[data-ty-action],[data-ty-answer]');if(!btn)return;if(btn.dataset.tyAnswer){tycoonAnswer(btn.dataset.tyAnswer);return;}const id=btn.dataset.id;switch(btn.dataset.tyAction){case'business':tycoonBuyBusiness(id);break;case'hire':tycoonHire(id);break;case'buy-pet':tycoonBuyPet(id);break;case'feed-pet':tycoonFeedPet(id);break;case'buy-decor':tycoonBuyDecor(id);break;case'place-decor':tycoonPlaceDecor(id);break;case'unlock-lab':tycoonUnlockLab(id);break;case'unlock-tech':tycoonUnlockTech(id);break;case'claim-contract':tycoonContractClaim(id);break;}}
-  function initTycoon(){tycoonState=tycoonLoad();tycoonRender();tycoonStartTicker();$('ty-session-toggle').addEventListener('click',tycoonStartSession);$('ty-next-question').addEventListener('click',()=>{if(tycoonActive)tycoonQuestionNext();});$('tycoon-view').addEventListener('click',tycoonHandleClick);$('ty-board-metric').addEventListener('change',tycoonFetchBoard);$('ty-refresh-boards').addEventListener('click',()=>{tycoonFetchBoard();tycoonQueueBoardSync();});document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')tycoonSave();});window.addEventListener('beforeunload',tycoonSave);$('player-name').addEventListener('change',()=>{if($('tycoon-view')&&!$('tycoon-view').hidden){tycoonState=tycoonLoad();tycoonActive=false;tycoonRender();}});}
+  function initTycoon(){
+    tycoonState=tycoonLoad();
+    tycoonInitMap();
+    tycoonRender();
+    tycoonStartTicker();
+    $('ty-session-toggle').addEventListener('click',tycoonStartSession);
+    $('ty-next-question').addEventListener('click',()=>{if(tycoonActive&&tycoonAnswered)tycoonQuestionNext();});
+    $('tycoon-view').addEventListener('click',tycoonHandleClick);
+    $('ty-board-metric').addEventListener('change',tycoonFetchBoard);
+    $('ty-refresh-boards').addEventListener('click',()=>{tycoonFetchBoard();tycoonQueueBoardSync();});
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')tycoonSave();});
+    window.addEventListener('beforeunload',tycoonSave);
+    $('player-name').addEventListener('change',()=>{if($('tycoon-view')&&!$('tycoon-view').hidden){if(tycoonSkipTimer){clearInterval(tycoonSkipTimer);tycoonSkipTimer=null;}tycoonState=tycoonLoad();tycoonActive=false;tycoonCurrent=null;tycoonAnswered=false;tycoonRender();}});
+  }
 
-  function navTo(view){$('home-view').hidden=!(view==='home'||view==='boards');$('stats-view').hidden=view!=='stats';$('badges-view').hidden=view!=='badges';$('updates-view').hidden=view!=='updates';$('tycoon-view').hidden=view!=='tycoon';document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='stats')updateStatsView();if(view==='boards'){refreshBoards();setTimeout(()=>$('boards-anchor').scrollIntoView({behavior:'smooth',block:'start'}),40);}if(view==='badges'){renderBadgesPage();refreshBadgeRarity();}if(view==='updates')openUpdatesPage();if(view==='tycoon'){tycoonState=tycoonLoad();tycoonRender();tycoonFetchBoard();}}
+  function navTo(view){$('home-view').hidden=!(view==='home'||view==='boards');$('stats-view').hidden=view!=='stats';$('badges-view').hidden=view!=='badges';$('updates-view').hidden=view!=='updates';$('tycoon-view').hidden=view!=='tycoon';document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='stats')updateStatsView();if(view==='boards'){refreshBoards();setTimeout(()=>$('boards-anchor').scrollIntoView({behavior:'smooth',block:'start'}),40);}if(view==='badges'){renderBadgesPage();refreshBadgeRarity();}if(view==='updates')openUpdatesPage();if(view==='tycoon'){tycoonState=tycoonLoad();tycoonInitMap();tycoonRender();tycoonFetchBoard();}}
   async function toggleFullscreen(){const arena=$('game-arena');try{if(document.fullscreenElement){await document.exitFullscreen();}else if(arena.requestFullscreen){await arena.requestFullscreen();}else if(arena.webkitRequestFullscreen){arena.webkitRequestFullscreen();}else{arena.classList.add('fs-fallback');$('exit-fs-btn').hidden=false;}}catch(error){arena.classList.add('fs-fallback');$('exit-fs-btn').hidden=false;}}
   function refreshPersonalUI(){gameStats=loadStats();evaluateLegacyBadges();updateStatsView();if(!$('badges-view').hidden)renderBadgesPage();}
 
