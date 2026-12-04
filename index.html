@@ -33,6 +33,40 @@
     @media(max-width:920px){.game-arena{grid-template-columns:1fr}.control-card{min-height:0}.mode-cards{grid-template-columns:repeat(3,1fr)}.main-mode{grid-template-columns:1fr;text-align:center;gap:4px}.main-mode .emoji{font-size:23px}.stat-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:650px){.achievement-grid{grid-template-columns:1fr}.coming-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.badge-page-header{align-items:flex-start}.badge-total{min-width:108px;padding:8px}.badge-total strong{font-size:21px}.badge-progress-copy{align-items:flex-start;flex-direction:column}.badge-toolbar{align-items:stretch}.badge-toolbar .board-filter{max-width:125px}.achievement-card{grid-template-columns:68px minmax(0,1fr)}.achievement-art{width:68px;height:68px;font-size:32px}.app{padding:17px 10px 25px}.topbar{align-items:flex-start}.brand-icon{width:40px;height:40px}.knox-stamp{padding:8px 10px}.knox-stamp strong{font-size:15px}.brand-title{font-size:27px}.brand-sub{font-size:10px}.map-card,.control-card{padding:10px;border-radius:16px}.map-heading span{display:none}.mode-cards{grid-template-columns:1fr}.main-mode{grid-template-columns:37px minmax(0,1fr);text-align:left}.main-mode .emoji{font-size:23px}.boards-grid,.stats-columns{grid-template-columns:1fr}.section-heading{align-items:flex-start;flex-direction:column}.section-heading p{text-align:left}.stat-grid{gap:7px}.stat-card{padding:11px}.stat-card strong{font-size:22px}.question{font-size:27px}.footer{align-items:flex-start;flex-direction:column}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+    /* BY KNOX roadmap and moderated community suggestions */
+    .updates-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:17px}
+    .updates-header h2{margin:0;font-size:clamp(24px,4vw,34px);letter-spacing:-.04em}
+    .updates-header p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.5;max-width:650px}
+    .updates-banner{border:1px solid rgba(86,216,242,.3);border-radius:19px;padding:17px;background:linear-gradient(110deg,rgba(86,216,242,.11),rgba(185,156,255,.1),rgba(255,209,102,.08));margin-bottom:16px}
+    .updates-banner strong{font-size:13px}.updates-banner p{margin:5px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+    .roadmap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
+    .roadmap-card{border:1px solid var(--line);border-radius:17px;padding:14px;background:linear-gradient(145deg,rgba(35,46,82,.96),rgba(18,27,55,.96));min-width:0}
+    .roadmap-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+    .roadmap-card h3{font-size:13px;margin:0}.roadmap-card p{font-size:10px;color:var(--muted);line-height:1.5;margin:0}
+    .roadmap-status{font-size:8px;font-weight:950;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:5px 8px;white-space:nowrap;background:rgba(255,255,255,.1);color:#d8e0f2}
+    .roadmap-status.planned{background:rgba(255,209,102,.14);color:#ffdc8c}.roadmap-status.progress{background:rgba(86,216,242,.14);color:#9beafa}.roadmap-status.released{background:rgba(164,232,107,.14);color:#baf18c}
+    .community-grid{display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr);gap:13px;align-items:start}
+    .suggestion-form-card,.suggestion-board-card{border:1px solid var(--line);border-radius:19px;padding:16px;background:linear-gradient(155deg,rgba(34,45,80,.97),rgba(22,31,60,.97));box-shadow:var(--shadow);min-width:0}
+    .suggestion-form-card h3,.suggestion-board-card h3{font-size:15px;margin:0 0 6px}.suggestion-intro{font-size:10px;color:var(--muted);line-height:1.5;margin:0 0 13px}
+    .suggestion-label{display:block;font-size:9px;color:#dce4f5;font-weight:900;letter-spacing:.09em;text-transform:uppercase;margin:11px 0 6px}
+    .suggestion-input,.suggestion-textarea{width:100%;border:1px solid rgba(255,255,255,.17);border-radius:11px;background:#101a35;color:var(--ink);padding:10px 11px;font:inherit;font-size:11px}
+    .suggestion-input{height:41px}.suggestion-textarea{min-height:118px;resize:vertical;line-height:1.45}.suggestion-input::placeholder,.suggestion-textarea::placeholder{color:#7f8aa9}
+    .suggestion-charrow{display:flex;justify-content:space-between;gap:8px;font-size:8px;color:var(--soft);margin-top:5px}
+    .suggestion-submit{width:100%;margin-top:12px;border:0;border-radius:11px;padding:12px;background:linear-gradient(100deg,var(--cyan),#b0eff7);color:#14233a;font-size:10px;font-weight:1000}
+    .suggestion-submit:disabled{opacity:.55;cursor:not-allowed}
+    .suggestion-feedback{min-height:34px;margin:10px 0 0;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.045);color:var(--muted);font-size:9px;line-height:1.45}
+    .suggestion-feedback.good{background:rgba(91,203,147,.13);color:#a6efc2}.suggestion-feedback.bad{background:rgba(255,112,129,.13);color:#ffb6bf}
+    .suggestion-moderation-note{margin-top:11px;border-left:3px solid var(--yellow);padding:7px 9px;background:rgba(255,209,102,.07);color:#d7d3c4;font-size:8px;line-height:1.5}
+    .suggestion-board-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0 12px}.suggestion-sort{max-width:145px;border:1px solid var(--line);border-radius:9px;background:#101a35;color:var(--ink);padding:8px;font-size:9px}
+    .suggestion-list{display:grid;gap:9px}.suggestion-item{border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:12px;background:rgba(7,15,33,.3)}
+    .suggestion-item-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.suggestion-item-name{font-size:11px;font-weight:900}.suggestion-item-date{font-size:8px;color:var(--soft)}
+    .suggestion-item-text{font-size:10px;color:#e5e9f7;line-height:1.5;margin:8px 0 10px;overflow-wrap:anywhere;white-space:pre-wrap}
+    .suggestion-item-bottom{display:flex;justify-content:space-between;align-items:center;gap:9px}.suggestion-state{font-size:8px;color:var(--cyan);font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+    .suggestion-vote{border:1px solid rgba(86,216,242,.3);border-radius:99px;padding:7px 10px;background:rgba(86,216,242,.08);color:#b9f3fc;font-size:9px;font-weight:900}.suggestion-vote:disabled{opacity:.5;cursor:default}
+    .suggestion-empty{border:1px dashed var(--line);border-radius:12px;padding:18px;color:var(--muted);font-size:10px;text-align:center}
+    .updates-footnote{font-size:8px;color:var(--soft);line-height:1.5;margin:14px 3px 0}
+    @media(max-width:760px){.community-grid{grid-template-columns:1fr}.roadmap-grid{grid-template-columns:1fr}.updates-header{flex-direction:column}}
   </style>
 </head>
 <body>
@@ -46,6 +80,7 @@
     <button class="nav-btn" data-view="stats" type="button">📊 My Stats</button>
     <button class="nav-btn" data-view="boards" type="button">🏆 Leaderboards</button>
     <button class="nav-btn" data-view="badges" type="button">🎖️ Badges</button>
+    <button class="nav-btn" data-view="updates" type="button">🚧 Updates &amp; Ideas</button>
   </nav>
   <section class="view" id="home-view">
     <div class="chip-row"><span class="chip"><b>16</b> MAP TARGETS</span><span class="chip">3 GAME EXPERIENCES</span><span class="chip">TOP 20 GLOBAL BOARDS</span><span class="chip">BY KNOX EDITION</span></div>
@@ -180,6 +215,44 @@
     </section>
     <p class="badge-footnote" id="badge-global-status">Global rarity uses anonymous browser profiles, not accounts. Your personal badges stay on this device.</p>
   </section>
+
+  <section class="view" id="updates-view" hidden>
+    <header class="updates-header">
+      <div><div class="section-kicker">05 / The future of BY KNOX</div><h2>🚧 Updates &amp; Ideas</h2><p>See what is planned for BY KNOX, and share ideas that could make the game even better.</p></div>
+    </header>
+    <section class="updates-banner">
+      <strong>✦ BY KNOX is always growing ✦</strong>
+      <p>Tycoon is still being planned. Nothing in the roadmap has a promised release date. Roadmap statuses will change as features are actually built and released.</p>
+    </section>
+    <div class="badge-list-heading"><strong>WHAT'S COMING</strong><span>Project roadmap · no release dates promised</span></div>
+    <div class="roadmap-grid" id="roadmap-grid"></div>
+    <div class="badge-list-heading"><strong>COMMUNITY SUGGESTIONS</strong><span>Submit ideas and vote for your favorites</span></div>
+    <div class="community-grid">
+      <form class="suggestion-form-card" id="suggestion-form" novalidate>
+        <h3>💡 Suggest an idea</h3>
+        <p class="suggestion-intro">Have an idea for a new mode, feature, badge, map or upgrade? Send it to the BY KNOX suggestion board.</p>
+        <label class="suggestion-label" for="suggestion-name">Nickname (optional)</label>
+        <input class="suggestion-input" id="suggestion-name" maxlength="16" autocomplete="off" placeholder="Your nickname">
+        <label class="suggestion-label" for="suggestion-text">Your suggestion</label>
+        <textarea class="suggestion-textarea" id="suggestion-text" maxlength="240" required placeholder="I think BY KNOX should add..."></textarea>
+        <div class="suggestion-charrow"><span>5–240 characters</span><span id="suggestion-char-count">0 / 240</span></div>
+        <button class="suggestion-submit" id="suggestion-submit" type="submit">SUBMIT SUGGESTION</button>
+        <p class="suggestion-feedback" id="suggestion-feedback" role="status" aria-live="polite">Suggestions are checked before they can appear publicly.</p>
+        <div class="suggestion-moderation-note">Submissions are private while pending review. Suggestions containing blocked text are rejected, and only approved suggestions appear on the public board.</div>
+      </form>
+      <section class="suggestion-board-card">
+        <h3>🗳️ Community board</h3>
+        <p class="suggestion-intro">Vote for ideas you'd like to see. New submissions appear here after they are approved.</p>
+        <div class="suggestion-board-tools">
+          <span class="suggestion-state" id="suggestion-board-status">Loading approved ideas…</span>
+          <select class="suggestion-sort" id="suggestion-sort" aria-label="Sort suggestions"><option value="popular">Most votes</option><option value="newest">Newest</option></select>
+        </div>
+        <div class="suggestion-list" id="suggestion-list"><div class="suggestion-empty">Loading suggestions…</div></div>
+        <p class="updates-footnote">One vote per browser profile per idea. Voting is for friendly feedback, not a verified poll.</p>
+      </section>
+    </div>
+    <p class="updates-footnote">Please use a nickname, not your real full name or personal contact information. Do not include private information in a suggestion.</p>
+  </section>
   <footer class="footer"><span>14 countries · 2 water features · 3 game experiences</span><strong class="by-knox">✦ BY KNOX ✦</strong></footer>
 </div>
 <div class="countdown-screen" id="countdown-screen"><div style="text-align:center"><div class="countdown-number" id="countdown-number">3</div><div class="countdown-label">GET READY TO PLAY</div></div></div>
@@ -193,6 +266,10 @@
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_UuGbU-fir-DQvxa5Maz_Yw_3zKMsfax';
   const SUPABASE_TABLE = 'by_knox_scores';
   const SUPABASE_BEST_VIEW = 'by_knox_best_scores';
+  const SUGGESTIONS_TABLE = 'by_knox_suggestions';
+  const SUGGESTIONS_LIST_RPC = 'get_by_knox_suggestions';
+  const SUGGESTIONS_VOTE_RPC = 'vote_by_knox_suggestion';
+  const SUGGESTION_VOTER_KEY = 'byKnoxSuggestionVoterV1';
 
   const targets = [
     {code:'TKM',name:'Turkmenistan',type:'country'}, {code:'UZB',name:'Uzbekistan',type:'country'},
@@ -379,6 +456,87 @@
     $('coming-soon-grid').innerHTML=COMING_BADGES.map(b=>`<div class="coming-card"><div class="coming-icon">${b.icon}</div><div><strong>${escapeHtml(b.name)}</strong><small>COMING SOON · ${escapeHtml(b.description)}</small></div></div>`).join('');
   }
   async function refreshBadgeRarity(){if(!SUPABASE_URL||!SUPABASE_PUBLISHABLE_KEY){$('badge-global-status').textContent='Global rarity is unavailable. Personal badge progress still saves locally.';return;}$('badge-global-status').textContent='Loading global badge rarity…';try{const rows=await onlineRequest(`rpc/${BADGE_RARITY_RPC}`,{method:'POST',body:JSON.stringify({})});badgeRarity=new Map((rows||[]).map(row=>[row.badge_id,row]));badgeRarityLoaded=true;const playerCount=rows&&rows.length?Number(rows[0].total_players)||0:0;$('badge-global-status').textContent=playerCount?`Global rarity is based on ${playerCount} anonymous browser profiles that have played. It sorts from most common to rarest.`:'Global rarity will appear after players complete a game. Personal badges still work now.';renderBadgesPage();}catch(error){console.warn('Global badge rarity is not available yet.',error);badgeRarityLoaded=false;$('badge-global-status').textContent='Global rarity is not connected yet. Run badge_setup.sql in Supabase. Your personal badges still save on this device.';renderBadgesPage();}}
+
+  const ROADMAP_ITEMS = [
+    {icon:'🏗️',title:'Geography Tycoon',status:'planned',label:'Planned',description:'Build a huge expanding city with independent businesses, employees, pets, inventory, contracts, decorations, currencies and a technology tree. No resets or final victory.'},
+    {icon:'🐾',title:'Pets, Employees & Collections',status:'planned',label:'Planned',description:'Collect and equip lots of pets, train employees, gather inventory items and customize habitats, buildings and the whole city.'},
+    {icon:'🔬',title:'Tycoon Technology Tree',status:'planned',label:'Planned',description:'Unlock long-term research branches for businesses, pets, production, decorations and new currencies.'},
+    {icon:'🎖️',title:'Badges & Achievements',status:'released',label:'Released',description:'Earn personal achievements, collect badges and see global unlock percentages.'},
+    {icon:'💡',title:'Community Suggestion Board',status:'released',label:'Released with this update',description:'Send ideas for review and vote on approved community suggestions.'}
+  ];
+  const SUGGESTION_BLOCKED_WORDS = ['fuck','fucking','fucker','motherfucker','shit','shitty','bullshit','bitch','bastard','asshole','arsehole','dick','dickhead','cunt','slut','whore','piss','damn'];
+  let approvedSuggestions = [];
+
+  function renderRoadmap(){
+    const root=$('roadmap-grid');
+    root.innerHTML=ROADMAP_ITEMS.map(item=>`<article class="roadmap-card"><div class="roadmap-card-top"><h3>${item.icon} ${escapeHtml(item.title)}</h3><span class="roadmap-status ${item.status==='released'?'released':item.status==='progress'?'progress':'planned'}">${escapeHtml(item.label)}</span></div><p>${escapeHtml(item.description)}</p></article>`).join('');
+  }
+  function suggestionTextBlocked(value){
+    const raw=String(value||'').normalize('NFKC').toLowerCase();
+    const compact=raw.replace(/[^a-z0-9]/g,'');
+    if(compact.includes('67'))return 'The suggestion contains blocked text. Please remove it and try again.';
+    for(const word of SUGGESTION_BLOCKED_WORDS){
+      const flexible=word.split('').map(ch=>ch.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('[^a-z0-9]*');
+      const pattern=new RegExp(`(^|[^a-z0-9])${flexible}($|[^a-z0-9])`,'i');
+      if(pattern.test(raw))return 'The suggestion contains blocked text. Please remove it and try again.';
+    }
+    return '';
+  }
+  function setSuggestionFeedback(message,kind=''){
+    const box=$('suggestion-feedback');box.textContent=message;box.classList.toggle('good',kind==='good');box.classList.toggle('bad',kind==='bad');
+  }
+  function getSuggestionVoterId(){
+    let id=localStorage.getItem(SUGGESTION_VOTER_KEY);
+    if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():`v-${Date.now()}-${Math.random().toString(36).slice(2)}`;localStorage.setItem(SUGGESTION_VOTER_KEY,id);}
+    return id;
+  }
+  function suggestionVotedKey(id){return `byKnoxSuggestionVoted:${id}`;}
+  function formatSuggestionDate(value){try{return new Date(value).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});}catch{return '';}}
+  function renderSuggestions(){
+    const list=$('suggestion-list');
+    let rows=[...approvedSuggestions];
+    if($('suggestion-sort').value==='popular')rows.sort((a,b)=>(Number(b.votes)||0)-(Number(a.votes)||0)||new Date(b.created_at)-new Date(a.created_at));
+    else rows.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+    if(!rows.length){list.innerHTML='<div class="suggestion-empty">No approved suggestions yet. Be the first to share an idea!</div>';return;}
+    const statusNames={approved:'New idea',considering:'Under consideration',planned:'Planned',in_progress:'In progress',added:'Added'};
+    list.innerHTML=rows.map(row=>{
+      const id=Number(row.id);const voted=localStorage.getItem(suggestionVotedKey(id))==='1';
+      return `<article class="suggestion-item"><div class="suggestion-item-top"><span class="suggestion-item-name">${escapeHtml(row.nickname||'Anonymous player')}</span><span class="suggestion-item-date">${escapeHtml(formatSuggestionDate(row.created_at))}</span></div><p class="suggestion-item-text">${escapeHtml(row.suggestion)}</p><div class="suggestion-item-bottom"><span class="suggestion-state">${escapeHtml(statusNames[row.status]||'Community idea')}</span><button class="suggestion-vote" type="button" data-suggestion-vote="${id}" ${voted?'disabled':''}>${voted?'✓ Voted':'▲ Vote'} · ${Number(row.votes)||0}</button></div></article>`;
+    }).join('');
+    list.querySelectorAll('[data-suggestion-vote]').forEach(button=>button.addEventListener('click',()=>voteSuggestion(Number(button.dataset.suggestionVote),button)));
+  }
+  async function loadSuggestions(){
+    const list=$('suggestion-list');
+    if(!SUPABASE_URL||!SUPABASE_PUBLISHABLE_KEY){$('suggestion-board-status').textContent='Database not connected';list.innerHTML='<div class="suggestion-empty">Connect Supabase to load community ideas.</div>';return;}
+    $('suggestion-board-status').textContent='Loading approved ideas…';
+    try{const rows=await onlineRequest(`rpc/${SUGGESTIONS_LIST_RPC}`,{method:'POST',body:JSON.stringify({})});approvedSuggestions=Array.isArray(rows)?rows:[];$('suggestion-board-status').textContent=`${approvedSuggestions.length} approved idea${approvedSuggestions.length===1?'':'s'}`;renderSuggestions();}
+    catch(error){console.warn('Community suggestions could not load:',error);$('suggestion-board-status').textContent='Community board unavailable';list.innerHTML='<div class="suggestion-empty">The suggestion database is not set up yet. Run community_setup.sql in Supabase.</div>';}
+  }
+  async function submitSuggestion(event){
+    event.preventDefault();const text=$('suggestion-text').value.trim();const nickname=$('suggestion-name').value.trim();
+    if(text.length<5||text.length>240){setSuggestionFeedback('Please write a suggestion between 5 and 240 characters.','bad');return;}
+    if(nickname.length>16){setSuggestionFeedback('Nicknames must be 16 characters or fewer.','bad');return;}
+    if(suggestionTextBlocked(text)||suggestionTextBlocked(nickname)){setSuggestionFeedback('This suggestion cannot be submitted because it contains blocked text. Please edit it and try again.','bad');return;}
+    if(!SUPABASE_URL||!SUPABASE_PUBLISHABLE_KEY){setSuggestionFeedback('The suggestion board is not connected yet. Please try again later.','bad');return;}
+    const button=$('suggestion-submit');button.disabled=true;button.textContent='SENDING…';setSuggestionFeedback('Sending your idea for review…');
+    try{
+      await onlineRequest(SUGGESTIONS_TABLE,{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({nickname:nickname||null,suggestion:text})});
+      $('suggestion-text').value='';$('suggestion-char-count').textContent='0 / 240';setSuggestionFeedback('Thanks! Your idea was sent for review. It will appear on the public board only after it is approved.','good');
+    }catch(error){console.warn('Suggestion submission was rejected:',error);setSuggestionFeedback('Your suggestion could not be submitted. It may contain blocked text or the community database may need setup.','bad');}
+    finally{button.disabled=false;button.textContent='SUBMIT SUGGESTION';}
+  }
+  async function voteSuggestion(id,button){
+    if(!Number.isInteger(id)||id<1)return;if(button)button.disabled=true;
+    try{
+      const result=await onlineRequest(`rpc/${SUGGESTIONS_VOTE_RPC}`,{method:'POST',body:JSON.stringify({p_suggestion_id:id,p_voter_id:getSuggestionVoterId()})});
+      localStorage.setItem(suggestionVotedKey(id),'1');
+      const count=Array.isArray(result)?Number(result[0]):Number(result);
+      const row=approvedSuggestions.find(item=>Number(item.id)===id);if(row&&Number.isFinite(count))row.votes=count;
+      renderSuggestions();
+    }catch(error){console.warn('Suggestion vote failed:',error);if(button)button.disabled=false;setSuggestionFeedback('Your vote could not be recorded. Please try again.','bad');}
+  }
+  async function openUpdatesPage(){renderRoadmap();await loadSuggestions();}
+
   const SCORE_SELECT='id,player,mode,difficulty,time_ms,mistakes,skips,is_speedrun,created_at';
   async function getGlobalRows(modeValue,filter='all'){let path=`${SUPABASE_BEST_VIEW}?select=${SCORE_SELECT}&mode=eq.${modeValue}&order=time_ms.asc,mistakes.asc,created_at.asc&limit=20`;if(modeValue==='pin'&&filter!=='all')path+=`&difficulty=eq.${filter}`;return onlineRequest(path);}
   function renderGlobalList(id,rows,modeValue){const list=$(id);if(!rows||!rows.length){list.innerHTML='<li class="score-empty">No scores yet. Be the first!</li>';return;}list.innerHTML=rows.slice(0,20).map((row,i)=>{const d=modeValue==='pin'?`<span class="difficulty-pill ${row.difficulty==='easy'?'easy':'hard'}">${escapeHtml((row.difficulty||'hard').toUpperCase())}</span>`:'';const flags=row.is_speedrun?' · ⚡ speedrun':'';return `<li class="score-row"><span class="rank-num">${String(i+1).padStart(2,'0')}</span><span class="score-player" title="${escapeHtml(row.player)}">${escapeHtml(row.player)}${d}<small class="score-meta">${Number(row.mistakes)||0} wrong · ${Number(row.skips)||0} skips${flags}</small></span><span class="score-time">${formatTime(Number(row.time_ms))}</span></li>`;}).join('');}
@@ -393,7 +551,7 @@
   function stopRun(){if(!isRunning||isFinished)return;if(unlimited){finishRun(true);return;}finishRun(true);}
   function practiceMissed(){const chosen=wrongItems.map(x=>targetByCode(x.code)).filter(Boolean);if(!chosen.length)return;category='classic';isPractice=true;const settings={mode:mode==='spelling'?'typing':mode,difficulty:mode==='pin'?difficulty:null,targets:chosen,leaderboard:false};$('home-view').hidden=false;$('stats-view').hidden=true;document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view==='home'));startRun({practice:true,settings});}
   function backToStart(){if(tickId)clearInterval(tickId);if(nextTimer)clearTimeout(nextTimer);if(cooldownId)clearInterval(cooldownId);tickId=nextTimer=cooldownId=null;isRunning=false;isFinished=false;isLocked=false;mode='pin';$('game-panel').classList.remove('spelling-theme');$('game-panel').hidden=true;$('start-panel').hidden=false;$('map-overlay').hidden=false;$('cooldown-overlay').hidden=true;$('skip-btn').hidden=false;$('end-btn').hidden=false;$('fullscreen-btn').hidden=false;$('exit-fs-btn').hidden=true;clearActiveMap();updateStatsView();}
-  function navTo(view){$('home-view').hidden=!(view==='home'||view==='boards');$('stats-view').hidden=view!=='stats';$('badges-view').hidden=view!=='badges';document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='stats')updateStatsView();if(view==='boards'){refreshBoards();setTimeout(()=>$('boards-anchor').scrollIntoView({behavior:'smooth',block:'start'}),40);}if(view==='badges'){renderBadgesPage();refreshBadgeRarity();}}
+  function navTo(view){$('home-view').hidden=!(view==='home'||view==='boards');$('stats-view').hidden=view!=='stats';$('badges-view').hidden=view!=='badges';$('updates-view').hidden=view!=='updates';document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='stats')updateStatsView();if(view==='boards'){refreshBoards();setTimeout(()=>$('boards-anchor').scrollIntoView({behavior:'smooth',block:'start'}),40);}if(view==='badges'){renderBadgesPage();refreshBadgeRarity();}if(view==='updates')openUpdatesPage();}
   async function toggleFullscreen(){const arena=$('game-arena');try{if(document.fullscreenElement){await document.exitFullscreen();}else if(arena.requestFullscreen){await arena.requestFullscreen();}else if(arena.webkitRequestFullscreen){arena.webkitRequestFullscreen();}else{arena.classList.add('fs-fallback');$('exit-fs-btn').hidden=false;}}catch(error){arena.classList.add('fs-fallback');$('exit-fs-btn').hidden=false;}}
   function refreshPersonalUI(){gameStats=loadStats();evaluateLegacyBadges();updateStatsView();if(!$('badges-view').hidden)renderBadgesPage();}
 
@@ -405,6 +563,7 @@
   $('speedrun-toggle').addEventListener('change',updateStartButton);$('start-btn').addEventListener('click',()=>startRun());$('answer-form').addEventListener('submit',inputSubmit);$('skip-btn').addEventListener('click',manualSkip);$('end-btn').addEventListener('click',stopRun);$('back-btn').addEventListener('click',backToStart);$('fullscreen-btn').addEventListener('click',toggleFullscreen);$('exit-fs-btn').addEventListener('click',()=>{$('game-arena').classList.remove('fs-fallback');$('exit-fs-btn').hidden=true;});
   $('map').addEventListener('click',mapClick);$('map').querySelectorAll('.target').forEach(shape=>shape.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();shape.dispatchEvent(new MouseEvent('click',{bubbles:true}));}}));
   $('player-name').addEventListener('input',()=>{$('nickname-warning').hidden=true;refreshPersonalUI();});$('pin-filter').addEventListener('change',refreshBoards);$('refresh-boards').addEventListener('click',refreshBoards);$('reset-stats').addEventListener('click',()=>{if(confirm('Reset personal stats and badges saved on this browser for this nickname? This does not remove global leaderboard scores or global rarity totals.')){localStorage.removeItem(playerKey());gameStats=emptyStats();updateStatsView();renderBadgesPage();}});
+  $('suggestion-form').addEventListener('submit',submitSuggestion);$('suggestion-text').addEventListener('input',()=>{$('suggestion-char-count').textContent=`${$('suggestion-text').value.length} / 240`;});$('suggestion-sort').addEventListener('change',renderSuggestions);
   $('badge-search').addEventListener('input',renderBadgesPage);$('badge-filter').addEventListener('change',renderBadgesPage);$('badge-pop-close').addEventListener('click',closeBadgeToast);$('badge-pop').addEventListener('click',event=>{if(event.target===$('badge-pop'))closeBadgeToast();});
   $('practice-missed-btn').addEventListener('click',practiceMissed);$('close-rank').addEventListener('click',closeRank);$('rank-pop').addEventListener('click',event=>{if(event.target===$('rank-pop'))closeRank();});document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){$('game-arena').classList.remove('fs-fallback');$('fullscreen-btn').textContent='⛶ Full screen';}else{$('fullscreen-btn').textContent='✕ Exit full screen';}});
   updateStartButton();gameStats=loadStats();evaluateLegacyBadges();updateStatsView();renderBadgesPage();refreshBoards();
