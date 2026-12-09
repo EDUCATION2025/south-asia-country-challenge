@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10162b">
-  <meta name="description" content="BY KNOX — a colorful South Asia geography challenge with classic, unlimited, hard spelling, online Versus rooms and Geography Tycoon Alpha modes.">
-  <title>BY KNOX | South Asia Challenge</title>
+  <meta name="description" content="BY KNOX Test Hub — choose from South Asia Challenge and upcoming science tests, all in one place.">
+  <title>BY KNOX | Test Hub</title>
   <style>
     :root{
       --bg:#10162b;--ink:#f8f8ff;--muted:#b7bed6;--soft:#8e98b8;--line:rgba(255,255,255,.15);
@@ -165,15 +165,110 @@
     @media(max-width:900px){.td-layout{grid-template-columns:1fr}.td-shop-list{max-height:430px;grid-template-columns:repeat(2,minmax(0,1fr))}.td-stats-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media(max-width:560px){.td-hero{padding:16px;align-items:flex-start}.td-season-stamp{min-width:85px;padding:10px}.td-season-stamp strong{font-size:15px}.td-unlock-card{grid-template-columns:1fr}.td-unlock-icon{width:65px;height:65px;font-size:35px}.td-stats-row{grid-template-columns:repeat(2,minmax(0,1fr))}.td-shop-list{grid-template-columns:1fr}.td-bottom-grid{grid-template-columns:1fr}.td-selected-card{grid-template-columns:1fr}.td-selected-actions{width:100%}.td-selected-actions button{flex:1}.td-controls button{flex:1}.td-canvas-hint{font-size:7px}}
 
+    /* BY KNOX multi-test home hub */
+    #test-hub-view{min-height:100vh;padding:clamp(22px,5vw,64px) 18px 52px;}
+    .hub-shell{max-width:1160px;margin:0 auto;}
+    .hub-topline{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:clamp(30px,6vw,64px);}
+    .hub-brand{display:flex;align-items:center;gap:13px;}
+    .hub-logo{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#56d8f2,#b99cff 55%,#ff79b7);color:#131a32;font-size:20px;font-weight:1000;box-shadow:0 12px 34px rgba(86,216,242,.2);}
+    .hub-brand-name{font-size:12px;font-weight:1000;letter-spacing:.24em;color:#f8f8ff;}
+    .hub-brand-sub{font-size:10px;color:#aeb9d4;margin-top:4px;}
+    .hub-stamp{border:1px solid rgba(255,209,102,.38);border-radius:14px;background:rgba(255,209,102,.07);padding:9px 13px;text-align:right;}
+    .hub-stamp b{display:block;color:#ffd166;font-size:13px;letter-spacing:.14em;}
+    .hub-stamp span{display:block;color:#aeb9d4;font-size:8px;font-weight:850;letter-spacing:.15em;margin-top:3px;}
+    .hub-hero{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.15);border-radius:30px;padding:clamp(23px,5vw,52px);background:radial-gradient(circle at 82% 16%,rgba(255,121,183,.22),transparent 28%),radial-gradient(circle at 8% 100%,rgba(86,216,242,.18),transparent 36%),linear-gradient(135deg,rgba(38,52,91,.98),rgba(20,29,57,.98));box-shadow:0 24px 70px rgba(0,0,0,.27);}
+    .hub-hero:after{content:"BK";position:absolute;right:4%;bottom:-44px;font-size:clamp(150px,25vw,310px);line-height:1;font-weight:1000;letter-spacing:-.1em;color:rgba(255,255,255,.035);pointer-events:none;}
+    .hub-kicker{color:#56d8f2;font-size:10px;font-weight:1000;letter-spacing:.24em;text-transform:uppercase;}
+    .hub-hero h1{position:relative;z-index:1;margin:13px 0 10px;font-size:clamp(38px,7vw,76px);line-height:.96;letter-spacing:-.07em;font-weight:1000;}
+    .hub-hero h1 span{background:linear-gradient(100deg,#56d8f2,#b99cff 52%,#ff9bc6);background-clip:text;-webkit-background-clip:text;color:transparent;}
+    .hub-hero p{position:relative;z-index:1;max-width:610px;margin:0;color:#c2cbe0;font-size:clamp(13px,1.7vw,16px);line-height:1.65;}
+    .hub-stats{position:relative;z-index:1;display:flex;gap:9px;flex-wrap:wrap;margin-top:24px;}
+    .hub-pill{border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.06);padding:8px 12px;color:#dce5f8;font-size:9px;font-weight:900;letter-spacing:.08em;}
+    .hub-section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:32px 2px 14px;}
+    .hub-section-head h2{margin:0;font-size:clamp(21px,3vw,29px);letter-spacing:-.04em;}
+    .hub-section-head p{margin:5px 0 0;color:#aeb9d4;font-size:11px;}
+    .hub-section-count{white-space:nowrap;color:#9eabc9;font-size:9px;font-weight:950;letter-spacing:.12em;}
+    .hub-test-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+    .hub-test-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:310px;border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:20px;background:linear-gradient(155deg,rgba(36,47,82,.98),rgba(21,30,59,.98));box-shadow:0 18px 46px rgba(0,0,0,.2);}
+    .hub-test-card.available{border-color:rgba(86,216,242,.34);}
+    .hub-card-art{height:138px;position:relative;overflow:hidden;border-radius:17px;margin-bottom:17px;display:grid;place-items:center;}
+    .hub-card-art.geo{background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.26),transparent 38%),linear-gradient(135deg,#16617a,#325a91 54%,#68559a);}
+    .hub-card-art.geo:before{content:"";position:absolute;width:175px;height:175px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 18px rgba(255,255,255,.035),0 0 0 38px rgba(255,255,255,.025);}
+    .hub-map-icon{position:relative;z-index:1;font-size:67px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.22));}
+    .hub-card-art.science{background:radial-gradient(circle at 72% 24%,rgba(255,255,255,.18),transparent 25%),linear-gradient(135deg,#3d397e,#7c4c91 52%,#a85f8a);}
+    .hub-card-art.science:before,.hub-card-art.science:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.25);border-radius:50%;width:160px;height:74px;transform:rotate(-30deg);}
+    .hub-card-art.science:after{transform:rotate(45deg);width:185px;height:85px;}
+    .hub-science-icon{position:relative;z-index:1;font-size:64px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.24));}
+    .hub-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;}
+    .hub-card-tag{display:inline-flex;align-items:center;border:1px solid rgba(86,216,242,.32);border-radius:999px;padding:5px 9px;color:#a9eff9;background:rgba(86,216,242,.08);font-size:8px;font-weight:1000;letter-spacing:.13em;}
+    .hub-card-tag.soon{border-color:rgba(255,209,102,.34);color:#ffdf9a;background:rgba(255,209,102,.08);}
+    .hub-test-card h3{margin:0 0 7px;font-size:23px;letter-spacing:-.04em;}
+    .hub-test-card p{margin:0;color:#b7c2dc;font-size:11px;line-height:1.6;min-height:54px;}
+    .hub-features{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0 17px;}
+    .hub-feature{border:1px solid rgba(255,255,255,.11);border-radius:999px;padding:5px 8px;color:#cbd5e9;font-size:8px;font-weight:850;background:rgba(255,255,255,.035);}
+    .hub-card-action{margin-top:auto;width:100%;min-height:43px;border:0;border-radius:12px;background:linear-gradient(105deg,#56d8f2,#9ce8f3);color:#142039;font-size:10px;font-weight:1000;letter-spacing:.1em;box-shadow:0 8px 22px rgba(86,216,242,.13);}
+    .hub-card-action:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px);}
+    .hub-card-action:disabled{cursor:not-allowed;color:#aeb9d4;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.11);box-shadow:none;}
+    .hub-coming-note{font-size:9px;color:#ffdf9a;margin-top:8px;}
+    .hub-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 3px 0;color:#8f9bb9;font-size:9px;}
+    .hub-footer strong{color:#ffd166;letter-spacing:.14em;}
+    .hub-back-btn{border-color:rgba(86,216,242,.28)!important;color:#a9eff9!important;background:rgba(86,216,242,.08)!important;}
+    .hub-back-btn:hover{background:rgba(86,216,242,.17)!important;}
+    @media(max-width:760px){.hub-test-grid{grid-template-columns:1fr}.hub-test-card{min-height:0}.hub-topline{margin-bottom:25px}.hub-stamp{padding:8px 10px}.hub-logo{width:46px;height:46px;border-radius:15px}.hub-section-head{align-items:start;flex-direction:column}.hub-card-art{height:120px}}
+
 </style>
 </head>
 <body>
-<div class="app" id="app-root">
+
+<main id="test-hub-view" aria-labelledby="hub-title">
+  <div class="hub-shell">
+    <div class="hub-topline">
+      <div class="hub-brand">
+        <div class="hub-logo">BK</div>
+        <div><div class="hub-brand-name">BY KNOX</div><div class="hub-brand-sub">Independent tests & learning games</div></div>
+      </div>
+      <div class="hub-stamp"><b>BY KNOX</b><span>TEST NETWORK</span></div>
+    </div>
+    <section class="hub-hero">
+      <div class="hub-kicker">ONE WEBSITE · MULTIPLE TESTS</div>
+      <h1 id="hub-title">Choose your <span>challenge.</span></h1>
+      <p>Welcome to the BY KNOX Test Hub. Pick a test below to open its games, challenges, leaderboards and achievements. More tests will be added here over time.</p>
+      <div class="hub-stats"><span class="hub-pill">🎮 INTERACTIVE TESTS</span><span class="hub-pill">🏆 PERSONAL PROGRESS</span><span class="hub-pill">✦ MADE BY KNOX</span></div>
+    </section>
+    <div class="hub-section-head">
+      <div><h2>Available tests</h2><p>Choose a test to get started.</p></div>
+      <span class="hub-section-count">1 AVAILABLE · 1 COMING SOON</span>
+    </div>
+    <section class="hub-test-grid" aria-label="Available tests">
+      <article class="hub-test-card available">
+        <div class="hub-card-art geo"><div class="hub-map-icon" aria-hidden="true">🌏</div></div>
+        <div class="hub-card-top"><span class="hub-card-tag">AVAILABLE NOW</span><span class="hub-feature">GEOGRAPHY</span></div>
+        <h3>South Asia Challenge</h3>
+        <p>Learn the map, beat the clock and compete. Includes Pin and Typing, Hard Spelling, Tycoon, Tower Defense, online Versus, badges and global leaderboards.</p>
+        <div class="hub-features"><span class="hub-feature">📍 Pin mode</span><span class="hub-feature">⌨️ Typing</span><span class="hub-feature">🏗️ Tycoon</span><span class="hub-feature">🛡️ Tower Defense</span><span class="hub-feature">🌐 Versus</span></div>
+        <button class="hub-card-action" id="open-south-asia" type="button">OPEN SOUTH ASIA CHALLENGE →</button>
+      </article>
+      <article class="hub-test-card">
+        <div class="hub-card-art science"><div class="hub-science-icon" aria-hidden="true">🧪</div></div>
+        <div class="hub-card-top"><span class="hub-card-tag soon">COMING SOON</span><span class="hub-feature">SCIENCE</span></div>
+        <h3>Science Test</h3>
+        <p>A new science test is being planned. Its topics, question types and game modes will be added after the details are ready.</p>
+        <div class="hub-features"><span class="hub-feature">🔬 Science</span><span class="hub-feature">📚 Study</span><span class="hub-feature">🧠 Practice</span></div>
+        <button class="hub-card-action" type="button" disabled>SCIENCE TEST · COMING SOON</button>
+        <div class="hub-coming-note">The science test details will be announced here.</div>
+      </article>
+    </section>
+    <footer class="hub-footer"><span>More tests can be added to this hub without creating another website.</span><strong>BY KNOX</strong></footer>
+  </div>
+</main>
+
+<div class="app" id="app-root" hidden>
   <header class="topbar">
     <div class="brand-wrap"><div class="brand-icon">BK</div><div><div class="eyebrow">GEOGRAPHY ARCADE</div><h1 class="brand-title">South Asia Challenge</h1><p class="brand-sub">Learn the map. Beat the clock. Climb the board.</p></div></div>
     <div class="knox-stamp"><small>INDEPENDENT PROJECT</small><strong>BY KNOX</strong></div>
   </header>
   <nav class="nav" aria-label="Main navigation">
+    <button class="nav-btn hub-back-btn" id="hub-back-btn" type="button">🏠 All Tests</button>
     <button class="nav-btn active" data-view="home" type="button">🎮 Play</button>
     <button class="nav-btn" data-view="stats" type="button">📊 My Stats</button>
     <button class="nav-btn" data-view="boards" type="button">🏆 Leaderboards</button>
@@ -1915,6 +2010,28 @@
   // ----------------------------------------------------
 
   function tdGamePanelHidden(){return !$('td-game-panel')||$('td-game-panel').hidden;}
+  function openSouthAsiaTest(){
+    $('test-hub-view').hidden=true;
+    $('app-root').hidden=false;
+    document.title='BY KNOX | South Asia Challenge';
+    navTo('home');
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+  function returnToTestHub(){
+    // Stop unfinished timed runs without submitting a score when leaving the test.
+    if(tickId){clearInterval(tickId);tickId=null;}
+    if(nextTimer){clearTimeout(nextTimer);nextTimer=null;}
+    if(cooldownId){clearInterval(cooldownId);cooldownId=null;}
+    if(typeof isRunning!=='undefined')isRunning=false;
+    if(typeof isLocked!=='undefined')isLocked=false;
+    if(typeof tycoonActive!=='undefined'&&tycoonActive){tycoonActive=false;tycoonSave();}
+    if(typeof tycoonSkipTimer!=='undefined'&&tycoonSkipTimer){clearInterval(tycoonSkipTimer);tycoonSkipTimer=null;}
+    if(typeof tdWaveActive!=='undefined'&&tdWaveActive){tdPaused=true;tdWaveActive=false;if(typeof tdState!=='undefined'&&tdState){tdSave();tdRenderAll();}}
+    $('app-root').hidden=true;
+    $('test-hub-view').hidden=false;
+    document.title='BY KNOX | Test Hub';
+    window.scrollTo({top:0,behavior:'instant'});
+  }
   function navTo(view){$('home-view').hidden=!(view==='home'||view==='boards');$('stats-view').hidden=view!=='stats';$('badges-view').hidden=view!=='badges';$('updates-view').hidden=view!=='updates';$('tycoon-view').hidden=view!=='tycoon';$('versus-view').hidden=view!=='versus';$('tower-defense-view').hidden=view!=='tower-defense';document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='stats')updateStatsView();if(view==='boards'){refreshBoards();setTimeout(()=>$('boards-anchor').scrollIntoView({behavior:'smooth',block:'start'}),40);}if(view==='badges'){renderBadgesPage();refreshBadgeRarity();}if(view==='updates')openUpdatesPage();if(view==='tycoon'){tycoonState=tycoonLoad();tycoonInitMap();tycoonRender();tycoonFetchBoard();}if(view==='versus'){fetchCommunityMilestone();$('versus-locked-panel').hidden=true;$('versus-setup-panel').hidden=false;}if(view==='tower-defense'){fetchCommunityMilestone();tdUpdateGate();tdRenderAll();if(!tdGamePanelHidden())tdStartLoop();}else if(tdWaveActive){tdLastTick=performance.now();} }
   async function toggleFullscreen(){const arena=$('game-arena');try{if(document.fullscreenElement){await document.exitFullscreen();}else if(arena.requestFullscreen){await arena.requestFullscreen();}else if(arena.webkitRequestFullscreen){arena.webkitRequestFullscreen();}else{arena.classList.add('fs-fallback');$('exit-fs-btn').hidden=false;}}catch(error){arena.classList.add('fs-fallback');$('exit-fs-btn').hidden=false;}}
   function refreshPersonalUI(){gameStats=loadStats();evaluateLegacyBadges();updateStatsView();if(!$('badges-view').hidden)renderBadgesPage();}
@@ -2164,6 +2281,7 @@
   document.querySelectorAll('[data-difficulty]').forEach(btn=>btn.addEventListener('click',()=>setDifficulty(btn.dataset.difficulty)));
   document.querySelectorAll('[data-unlimited-mode]').forEach(btn=>btn.addEventListener('click',()=>setUnlimitedMode(btn.dataset.unlimitedMode)));
   document.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>navTo(btn.dataset.view)));
+  $('open-south-asia').addEventListener('click',openSouthAsiaTest);$('hub-back-btn').addEventListener('click',returnToTestHub);
   $('speedrun-toggle').addEventListener('change',updateStartButton);$('start-btn').addEventListener('click',()=>startRun());$('answer-form').addEventListener('submit',inputSubmit);$('skip-btn').addEventListener('click',manualSkip);$('end-btn').addEventListener('click',stopRun);$('back-btn').addEventListener('click',backToStart);$('fullscreen-btn').addEventListener('click',toggleFullscreen);$('exit-fs-btn').addEventListener('click',()=>{$('game-arena').classList.remove('fs-fallback');$('exit-fs-btn').hidden=true;});
   $('map').addEventListener('click',mapClick);$('map').querySelectorAll('.target').forEach(shape=>shape.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();shape.dispatchEvent(new MouseEvent('click',{bubbles:true}));}}));
   $('player-name').addEventListener('input',()=>{$('nickname-warning').hidden=true;refreshPersonalUI();});$('pin-filter').addEventListener('change',refreshBoards);$('refresh-boards').addEventListener('click',refreshBoards);$('reset-stats').addEventListener('click',()=>{if(confirm('Reset personal stats and badges saved on this browser for this nickname? This does not remove global leaderboard scores or global rarity totals.')){localStorage.removeItem(playerKey());gameStats=emptyStats();updateStatsView();renderBadgesPage();}});
