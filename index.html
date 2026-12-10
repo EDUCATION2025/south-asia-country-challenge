@@ -214,6 +214,17 @@
     .hub-footer strong{color:#ffd166;letter-spacing:.14em;}
     .hub-back-btn{border-color:rgba(86,216,242,.28)!important;color:#a9eff9!important;background:rgba(86,216,242,.08)!important;}
     .hub-back-btn:hover{background:rgba(86,216,242,.17)!important;}
+
+    .hub-filterbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 2px 14px;padding:10px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.035)}
+    .hub-filterbar strong{font-size:9px;color:#aeb9d4;letter-spacing:.12em;margin:0 6px 0 2px}
+    .hub-filter-btn{border:1px solid rgba(255,255,255,.13);border-radius:999px;padding:8px 13px;background:rgba(255,255,255,.05);color:#cbd5e9;font-size:9px;font-weight:950}
+    .hub-filter-btn.active{background:linear-gradient(105deg,#56d8f2,#9ce8f3);color:#142039;border-color:transparent}
+    .hub-test-card.is-past .hub-card-tag{border-color:rgba(185,156,255,.4);color:#d5c6ff;background:rgba(185,156,255,.1)}
+    .hub-test-card.is-past{border-color:rgba(185,156,255,.32)}
+    .hub-test-card[hidden]{display:none!important}
+    .hub-date-note{font-size:8px;color:#aeb9d4;margin:-8px 0 12px}
+    @media(max-width:520px){.hub-filterbar{align-items:flex-start}.hub-filterbar strong{width:100%;margin-bottom:2px}}
+
     @media(max-width:760px){.hub-test-grid{grid-template-columns:1fr}.hub-test-card{min-height:0}.hub-topline{margin-bottom:25px}.hub-stamp{padding:8px 10px}.hub-logo{width:46px;height:46px;border-radius:15px}.hub-section-head{align-items:start;flex-direction:column}.hub-card-art{height:120px}}
 
 
@@ -360,6 +371,21 @@
 @media(max-width:650px){#science-root .science-profile{grid-template-columns:repeat(2,minmax(0,1fr))}#science-root .science-profile-field{grid-column:1/-1}#science-root .science-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#science-root .science-game-layout{grid-template-columns:1fr}#science-root .science-option-list{grid-template-columns:1fr}#science-root .micro-studio-top{padding:13px}#science-root .micro-view-switch{width:100%}#science-root .micro-view-switch button{flex:1}#science-root .micro-scale-row{justify-content:flex-start}#science-root .micro-label-list{grid-template-columns:1fr 1fr}#science-root .kingdom-sheet-actions .science-btn-row{width:100%}#science-root .kingdom-sheet-actions .science-btn{flex:1}}
 @media(max-width:420px){#science-root .science-grid{grid-template-columns:1fr}#science-root .micro-label-list{grid-template-columns:1fr}#science-root .science-unlimited-hud>div{min-width:80px}}
 
+
+#science-root .micro-studio{gap:16px}
+#science-root .micro-studio-top{background:linear-gradient(115deg,#e8f5f8,#f2f0ff 60%,#fff5e8);border-color:#d4e4ed;box-shadow:0 9px 22px rgba(43,78,104,.07)}
+#science-root .micro-visual-card{border-color:#cfdde8;box-shadow:0 14px 34px rgba(35,66,92,.1)}
+#science-root .micro-visual-head{background:linear-gradient(90deg,#f7fbfe,#eef5fa);color:#526f86}
+#science-root .micro-visual-wrap{padding:12px;background:linear-gradient(145deg,#edf5f9,#f8fbfd)}
+#science-root .micro-clean-svg{background:#f5f9fc;box-shadow:inset 0 0 0 1px #e0eaf0}
+#science-root .micro-clean-svg .micro-part{cursor:pointer;transition:filter .16s ease,opacity .16s ease}
+#science-root .micro-clean-svg .micro-part:hover{filter:drop-shadow(0 0 7px rgba(42,166,184,.55)) brightness(1.05)}
+#science-root .micro-clean-svg .micro-part.micro-is-focused{filter:url(#mGlow)!important}
+#science-root .micro-clean-svg .micro-part.sci-part-found{filter:drop-shadow(0 0 9px rgba(31,194,132,.95))!important}
+#science-root .micro-label-list button{min-height:39px;font-size:9px}
+#science-root .micro-focus-detail{background:linear-gradient(130deg,#e8f7f5,#f1f2ff);border-color:#d5e8e7}
+#science-root .micro-test-prompt{background:linear-gradient(105deg,#183c5c,#2b6379);box-shadow:0 8px 22px rgba(27,71,100,.12)}
+
 </style>
 </head>
 <body>
@@ -380,21 +406,28 @@
       <div class="hub-stats"><span class="hub-pill">🎮 INTERACTIVE TESTS</span><span class="hub-pill">🏆 PERSONAL PROGRESS</span><span class="hub-pill">✦ MADE BY KNOX</span></div>
     </section>
     <div class="hub-section-head">
-      <div><h2>Available tests</h2><p>Choose a test to get started.</p></div>
-      <span class="hub-section-count">2 AVAILABLE TESTS</span>
+      <div><h2 id="hub-list-title">Your tests</h2><p id="hub-list-subtitle">Upcoming tests and saved past-test practice, all in one place.</p></div>
+      <span class="hub-section-count" id="hub-section-count">2 TESTS</span>
     </div>
-    <section class="hub-test-grid" aria-label="Available tests">
-      <article class="hub-test-card available">
+    <div class="hub-filterbar" role="group" aria-label="Filter tests">
+      <strong>SHOW TESTS</strong>
+      <button class="hub-filter-btn active" type="button" data-hub-filter="upcoming" aria-pressed="true">⏳ Upcoming</button>
+      <button class="hub-filter-btn" type="button" data-hub-filter="past" aria-pressed="false">📚 Past test studies</button>
+      <button class="hub-filter-btn" type="button" data-hub-filter="all" aria-pressed="false">All tests</button>
+    </div>
+    <p class="hub-date-note">Tests move into Past automatically based on their scheduled date. Past tests stay playable for review.</p>
+    <section class="hub-test-grid" id="hub-test-grid" aria-label="Available and past tests">
+      <article class="hub-test-card available" data-hub-test data-test-key="south-asia" data-test-end="2026-12-11T15:00:00-06:00">
         <div class="hub-card-art geo"><div class="hub-map-icon" aria-hidden="true">🌏</div></div>
-        <div class="hub-card-top"><span class="hub-card-tag">AVAILABLE NOW</span><span class="hub-feature">GEOGRAPHY</span></div>
+        <div class="hub-card-top"><span class="hub-card-tag" data-test-status>UPCOMING · THROUGH FRIDAY</span><span class="hub-feature">GEOGRAPHY</span></div>
         <h3>South Asia Challenge</h3>
         <p>Learn the map, beat the clock and compete. Includes Pin and Typing, Hard Spelling, Tycoon, Tower Defense, online Versus, badges and global leaderboards.</p>
         <div class="hub-features"><span class="hub-feature">📍 Pin mode</span><span class="hub-feature">⌨️ Typing</span><span class="hub-feature">🏗️ Tycoon</span><span class="hub-feature">🛡️ Tower Defense</span><span class="hub-feature">🌐 Versus</span></div>
         <button class="hub-card-action" id="open-south-asia" type="button">OPEN SOUTH ASIA CHALLENGE →</button>
       </article>
-      <article class="hub-test-card available science-available">
+      <article class="hub-test-card available science-available" data-hub-test data-test-key="life-science" data-test-end="2026-12-17T15:00:00-06:00">
         <div class="hub-card-art science"><div class="hub-science-icon" aria-hidden="true">🧬</div></div>
-        <div class="hub-card-top"><span class="hub-card-tag">AVAILABLE NOW</span><span class="hub-feature">LIFE SCIENCE</span></div>
+        <div class="hub-card-top"><span class="hub-card-tag" data-test-status>UPCOMING · DECEMBER TEST</span><span class="hub-feature">LIFE SCIENCE</span></div>
         <h3>CPO Life Science</h3>
         <p>December 2026 Test Challenge. Practice the exact Life Science reading topics, the plant and animal cell word bank, the six-kingdom chart, and your class microscope diagram.</p>
         <div class="hub-features"><span class="hub-feature">📚 Study Deck</span><span class="hub-feature">🧠 Quick Quiz</span><span class="hub-feature">🔬 Cell Lab</span><span class="hub-feature">🌿 Six Kingdoms</span><span class="hub-feature">🏆 Leaderboards</span></div>
@@ -442,13 +475,18 @@
         <button class="science-mode-card science-mode-unlimited" style="--accent:#e2a944" data-science-mode="unlimited" type="button"><span class="science-mode-icon">♾️</span><strong>Unlimited Practice</strong><p>Keep answering forever. Questions shuffle and repeat only after the approved study pool has cycled.</p><span class="science-mode-meta">NO TIMER · ENDLESS · LOCAL STREAK TRACKER</span></button>
         <button class="science-mode-card" style="--accent:#55a6d8" data-science-mode="cells" type="button"><span class="science-mode-icon">🔬</span><strong>Cell Label Lab</strong><p>Label only the ten organelles from your plant and animal cell word bank, and learn their listed functions.</p><span class="science-mode-meta">10 LABELS · DIAGRAM PRACTICE</span></button>
         <button class="science-mode-card" style="--accent:#6fb46d" data-science-mode="kingdoms" type="button"><span class="science-mode-icon">🌿</span><strong>Six Kingdoms Table</strong><p>Fill in the exact comparison table from your homework: cell type, cell count and nutrition.</p><span class="science-mode-meta">6 KINGDOMS · 18 TABLE CELLS</span></button>
-        <button class="science-mode-card" style="--accent:#9274cf" data-science-mode="microscope" type="button"><span class="science-mode-icon">🔭</span><strong>Microscope Study Studio</strong><p>A clean, large diagram with Study and Test Me views. Uses only the 12 labels on your notebook page.</p><span class="science-mode-meta">12 NOTEBOOK LABELS · STUDY + TEST</span></button>
+        <button class="science-mode-card" style="--accent:#9274cf" data-science-mode="microscope" type="button"><span class="science-mode-icon">🔭</span><strong>Microscope Study Studio</strong><p>A redesigned, clear diagram with a study list and a 12-part identification test. Uses only your notebook labels.</p><span class="science-mode-meta">12 NOTEBOOK LABELS · STUDY + TEST</span></button>
+        <button class="science-mode-card" style="--accent:#3d9eb0" data-science-mode="microscopeEndless" type="button"><span class="science-mode-icon">♾️</span><strong>Microscope Endless Practice</strong><p>Keep identifying the 12 microscope parts. The order reshuffles and the practice keeps going.</p><span class="science-mode-meta">12 PARTS · ENDLESS · NO TIMER</span></button>
         <button class="science-mode-card" style="--accent:#e07b62" data-science-mode="detective" type="button"><span class="science-mode-icon">🕵️</span><strong>Life Detective</strong><p>Inspect clues and decide whether something is alive. Use all five characteristics, not just movement.</p><span class="science-mode-meta">8 SCENARIOS · STUDY GUIDE</span></button>
-        <button class="science-mode-card" style="--accent:#4d9b86" data-science-mode="homeostasis" type="button"><span class="science-mode-icon">🌡️</span><strong>Homeostasis Lab</strong><p>Match changing variables to body responses: sweating, shivering, panting and more.</p><span class="science-mode-meta">8 SCENARIOS · STUDY GUIDE</span></button>
+        <button class="science-mode-card" style="--accent:#4d9b86" data-science-mode="homeostasis" type="button"><span class="science-mode-icon">🌡️</span><strong>Homeostasis Lab</strong><p>Practice the named variables and the sweating and shivering examples from the assigned reading.</p><span class="science-mode-meta">8 SCENARIOS · STUDY GUIDE</span></button>
         <button class="science-mode-card" style="--accent:#cf9b42" data-science-mode="factory" type="button"><span class="science-mode-icon">🧩</span><strong>Organelle Function Match</strong><p>Match each structure from your plant and animal cell word bank with its function.</p><span class="science-mode-meta">CELL WORD BANK · 10 PARTS</span></button>
         <button class="science-mode-card" style="--accent:#7187cb" data-science-mode="classification" type="button"><span class="science-mode-icon">🪜</span><strong>Classification Ladder</strong><p>Climb from kingdom to species and master the order of taxonomy.</p><span class="science-mode-meta">7 QUESTIONS · STUDY GUIDE</span></button>
         <button class="science-mode-card" style="--accent:#9a75c9" data-science-mode="timeline" type="button"><span class="science-mode-icon">🔬</span><strong>Finding Out About Cells</strong><p>Practice the cell discoveries and cell-theory ideas from the assigned reading.</p><span class="science-mode-meta">6 QUESTIONS · CELL READING</span></button>
         <button class="science-mode-card" style="--accent:#69a86c" data-science-mode="kingdomSort" type="button"><span class="science-mode-icon">🦠</span><strong>Kingdom Sort Challenge</strong><p>Identify organisms and sort them into the correct kingdom from their cell and nutrition clues.</p><span class="science-mode-meta">8 QUESTIONS · STUDY GUIDE</span></button>
+        <button class="science-mode-card" style="--accent:#d17a63" data-science-mode="lifeSprint" type="button"><span class="science-mode-icon">🌱</span><strong>Five Characteristics Sprint</strong><p>Focus only on the five characteristics of living things, with short examples and instant explanations.</p><span class="science-mode-meta">LIVING THINGS · STUDY GUIDE</span></button>
+        <button class="science-mode-card" style="--accent:#4e9eb0" data-science-mode="organization" type="button"><span class="science-mode-icon">🧱</span><strong>Six Levels Builder</strong><p>Practice the exact order from molecule to organism and identify each level in between.</p><span class="science-mode-meta">6 LEVELS · ASSIGNED READING</span></button>
+        <button class="science-mode-card" style="--accent:#9a78bf" data-science-mode="species" type="button"><span class="science-mode-icon">🧬</span><strong>Species & Taxonomy</strong><p>Practice the species definition, example, taxonomy, and classification order.</p><span class="science-mode-meta">SPECIES + CLASSIFICATION</span></button>
+        <button class="science-mode-card" style="--accent:#6e8fc3" data-science-mode="cellBasics" type="button"><span class="science-mode-icon">🔍</span><strong>Cell Basics Challenge</strong><p>Review what cells are and the discoveries and cell-theory ideas from the assigned reading.</p><span class="science-mode-meta">CELLS · ASSIGNED READING</span></button>
       </div>
       <div class="science-section-title"><div><h2>Study topics covered</h2><p>Grouped to match the headings and homework on your teacher's sheet.</p></div></div>
       <div class="science-topic-grid">
@@ -2587,7 +2625,7 @@
   const SCIENCE_BOARD_VIEW='by_knox_science_best_scores';
   const SCIENCE_NAME_KEY='byknox_science_name_v1';
   const SCIENCE_PROFILE_PREFIX='byknox_science_profile_v1_';
-  const SCIENCE_MODE_LABELS={quick:'Quick Quiz',final:'Final Test Simulator',unlimited:'Unlimited Practice',cells:'Cell Label Lab',kingdoms:'Six Kingdoms Table',microscope:'Microscope Study Studio',detective:'Life Detective',homeostasis:'Homeostasis Lab',factory:'Organelle Function Match',classification:'Classification Ladder',timeline:'Finding Out About Cells',kingdomSort:'Kingdom Sort Challenge'};
+  const SCIENCE_MODE_LABELS={quick:'Quick Quiz',final:'Final Test Simulator',unlimited:'Unlimited Practice',cells:'Cell Label Lab',kingdoms:'Six Kingdoms Table',microscope:'Microscope Study Studio',microscopeEndless:'Microscope Endless Practice',detective:'Life Detective',homeostasis:'Homeostasis Lab',factory:'Organelle Function Match',classification:'Classification Ladder',timeline:'Finding Out About Cells',kingdomSort:'Kingdom Sort Challenge',lifeSprint:'Five Characteristics Sprint',organization:'Six Levels Builder',species:'Species & Taxonomy',cellBasics:'Cell Basics Challenge'};
   // Rebuilt strictly from the teacher's photographed study guide and the readings/homework it names.
   // Each set of four choices stays within the same science topic and uses parallel wording.
   const SCIENCE_QUESTIONS=[
@@ -2598,11 +2636,11 @@
     {topic:'Living things',group:'life',scope:'reading',q:'In the assigned reading, what does growth include?',o:['An increase in size, mass, or number of cells','Making more organisms of the same kind','Reacting to a change in the surroundings','Using materials to carry out life functions'],a:0,e:'The reading explains that growth can include increases in size, mass, and number of cells.'},
     {topic:'Living things',group:'life',scope:'guide',q:'What does reproduction allow living things to do?',o:['Make more organisms of the same kind','Maintain a steady internal environment','React to a change in the surroundings','Use materials to carry out life functions'],a:0,e:'Reproduction is the process of making more organisms of the same kind.'},
     {topic:'Living things',group:'life',scope:'guide',q:'Why do living things use energy?',o:['To carry out the functions needed for life','To make every cell look exactly the same','To keep all outside conditions from changing','To place organisms into classification groups'],a:0,e:'Living things use energy to carry out life functions.'},
-    {topic:'Living things',group:'life',scope:'reading',q:'What is an organism?',o:['An individual form of life','A group of organs working together','A group of specialized cells','A group of similar species'],a:0,e:'The assigned reading defines an organism as an individual form of life.'},
+    {topic:'Living things',group:'life',scope:'reading',q:'What is an organism?',o:['An individual living thing that carries out life functions','A group of organs working together as one system','A group of specialized cells working together as tissue','A group of similar organisms that belong to one species'],a:0,e:'The assigned reading defines an organism as an individual form of life.'},
 
-    {topic:'Living systems',group:'homeostasis',scope:'guide',q:'What is a living system?',o:['A group of related parts or factors that interact','A single structure that works without other parts','A list of organisms placed in one kingdom','A group of unrelated objects found together'],a:0,e:'The reading describes a system as a group of related factors; an organism can be understood as a living system.'},
+    {topic:'Living systems',group:'homeostasis',scope:'guide',q:'What is a living system?',o:['A group of related parts and conditions that interact','A single body part considered without the rest of the organism','A group of organisms classified by shared characteristics','A set of separate parts that do not interact with one another'],a:0,e:'The reading describes a system as a group of related factors; an organism can be understood as a living system.'},
     {topic:'Living systems',group:'homeostasis',scope:'guide',q:'Which set contains variables named in the assigned section that can affect a living system?',o:['Temperature, food, water, and oxygen','Sunlight, soil, shelter, and rainfall','Salinity, acidity, wind, and soil type','Light, minerals, space, and rainfall'],a:0,e:'The assigned section names temperature, food, water, and oxygen as variables that affect living systems.'},
-    {topic:'Living systems',group:'homeostasis',scope:'guide',q:'What is homeostasis?',o:['Maintaining a life-supporting internal environment','Changing an organism’s features to match its surroundings','Making new organisms of the same kind','Grouping organisms by shared characteristics'],a:0,e:'Homeostasis is the process of maintaining a steady, life-supporting internal environment.'},
+    {topic:'Living systems',group:'homeostasis',scope:'guide',q:'What is homeostasis?',o:['Keeping an organism’s internal conditions steady','Changing an organism’s body features to fit outside conditions','Making additional organisms of the same kind','Sorting organisms into groups by shared characteristics'],a:0,e:'Homeostasis is the process of maintaining a steady, life-supporting internal environment.'},
     {topic:'Living systems',group:'homeostasis',scope:'guide',q:'A person sweats when their body gets too hot. What is the response helping to maintain?',o:['A steady internal body temperature','A steady number of cells in the body','A steady amount of food in the stomach','A steady level of light around the body'],a:0,e:'Sweating cools the body and helps maintain a steady internal temperature.'},
     {topic:'Living systems',group:'homeostasis',scope:'guide',q:'A person shivers when their body gets too cold. What does shivering help the body do?',o:['Warm back up and maintain a steady temperature','Cool down and maintain a steady temperature','Increase the number of cells in the body','Change the body’s classification level'],a:0,e:'Shivering helps warm the body when its temperature falls.'},
     {topic:'Living systems',group:'organization',scope:'guide',q:'Which order shows the six levels of organization from smallest to largest?',o:['Molecule → cell → tissue → organ → organ system → organism','Cell → molecule → tissue → organ system → organ → organism','Molecule → tissue → cell → organ → organism → organ system','Cell → tissue → molecule → organ system → organism → organ'],a:0,e:'The six levels begin with molecules and build to cells, tissues, organs, organ systems, and the whole organism.'},
@@ -2612,23 +2650,23 @@
     {topic:'Living systems',group:'organization',scope:'reading',q:'Which description matches the organism level of organization?',o:['An independently functioning living thing','A group of specialized cells with one function','A group of tissues that forms one structure','A group of organs that works as one system'],a:0,e:'An organism is an independently functioning living thing.'},
     {topic:'Living systems',group:'organization',scope:'reading',q:'Which statement describes a molecule in the organization of living systems?',o:['A basic unit of matter that can be part of living things','A basic unit of structure and function in a living thing','A group of specialized cells performing a function','A group of organs working together as a system'],a:0,e:'The reading describes a molecule as a basic unit of matter.'},
 
-    {topic:'Species and classification',group:'species',scope:'guide',q:'What is a species?',o:['A group of similar organisms that can produce offspring together','A group of organisms that belong to the same kingdom','A group of organs that performs related functions','A group of cells that share the same structure'],a:0,e:'The reading defines a species as similar organisms that can produce offspring together.'},
+    {topic:'Species and classification',group:'species',scope:'guide',q:'What is a species?',o:['A group of similar organisms that can produce offspring together','A group of organisms that share a habitat but are not the same species','A group of organisms that share a genus but belong to different species','A group of organisms that look alike but cannot produce offspring together'],a:0,e:'The reading defines a species as similar organisms that can produce offspring together.'},
     {topic:'Species and classification',group:'species',scope:'reading',q:'Which pair gives the species names shown in the textbook table for a human and a dog?',o:['Homo sapiens and Canis familiaris','Homo sapiens and Canis lupus','Homo erectus and Canis familiaris','Homo erectus and Canis lupus'],a:0,e:'The table gives Homo sapiens for humans and Canis familiaris for dogs. Homo and Canis are genus names; Animalia and Mammalia are broader levels.'},
-    {topic:'Classification',group:'classification',scope:'guide',q:'What is taxonomy?',o:['The process of identifying and classifying living things','The process of maintaining a steady internal environment','The process of making proteins inside cells','The process of producing more organisms of the same kind'],a:0,e:'Taxonomy is the process of identifying and classifying living things.'},
+    {topic:'Classification',group:'classification',scope:'guide',q:'What is taxonomy?',o:['The process of identifying and classifying living things','The process of naming organisms without grouping them by shared traits','The process of comparing organisms only by where they live','The process of describing how an organism grows and reproduces'],a:0,e:'Taxonomy is the process of identifying and classifying living things.'},
     {topic:'Classification',group:'classification',scope:'reading',q:'Which sequence gives the animal classification levels from broadest to most specific?',o:['Kingdom → phylum → class → order → family → genus → species','Species → genus → family → order → class → phylum → kingdom','Kingdom → class → phylum → family → order → genus → species','Phylum → kingdom → class → order → genus → family → species'],a:0,e:'The order in the assigned reading is kingdom, phylum, class, order, family, genus, and species.'},
-    {topic:'Classification',group:'classification',scope:'guide',q:'Which three questions are used to place an organism into a kingdom?',o:['Cell type; number of cells; how it gets energy','Body color; body size; speed of movement','Habitat type; age; number of offspring','Body shape; temperature; location'],a:0,e:'The reading classifies kingdoms by prokaryotic or eukaryotic cells, single-celled or multicellular organization, and producer or consumer nutrition.'},
+    {topic:'Classification',group:'classification',scope:'guide',q:'Which three questions are used to place an organism into a kingdom?',o:['Cell type, cell count, and how it obtains food','Body shape, body size, and how it moves','Habitat, geographic range, and climate','Life span, offspring number, and growth rate'],a:0,e:'The reading classifies kingdoms by prokaryotic or eukaryotic cells, single-celled or multicellular organization, and producer or consumer nutrition.'},
     {topic:'Classification',group:'classification',scope:'reading',q:'How does taxonomy group living things?',o:['By shared characteristics among organisms','By the order in which organisms were discovered','By the size of organisms in their habitats','By the number of organs in each organism'],a:0,e:'Organisms with shared characteristics are grouped together.'},
     {topic:'Classification',group:'classification',scope:'guide',q:'What is a prokaryotic cell?',o:['A cell without a nucleus or membrane-covered organelles','A cell with a nucleus and membrane-covered organelles','A cell with chloroplasts and a large central vacuole','A cell with a cell wall and a membrane-bound nucleus'],a:0,e:'The reading defines prokaryotic cells as cells without a nucleus or membrane-covered organelles.'},
     {topic:'Classification',group:'classification',scope:'guide',q:'What is a eukaryotic cell?',o:['A cell with a nucleus and membrane-covered organelles','A cell without a nucleus or membrane-covered organelles','A cell that is always single-celled and microscopic','A cell that is always a member of the bacteria kingdoms'],a:0,e:'The reading defines eukaryotic cells as cells with a nucleus and membrane-covered organelles.'},
 
     {topic:'Six kingdoms',group:'kingdoms',scope:'guide',q:'Which description matches both Archaebacteria and Eubacteria in the six-kingdom table?',o:['Prokaryotic; single-celled; some are producers and some are consumers','Eukaryotic; single-celled; all are producers and consumers','Eukaryotic; multicellular; some are producers and some are consumers','Prokaryotic; multicellular; all are producers and consumers'],a:0,e:'The reading says bacteria are prokaryotic and single-celled; some produce their own food and others break down and absorb food.'},
-    {topic:'Six kingdoms',group:'kingdoms',scope:'reading',q:'In the assigned reading, what is the difference between Archaebacteria and Eubacteria?',o:['Archaebacteria are called primitive bacteria; Eubacteria are called true bacteria','Archaebacteria are true bacteria; Eubacteria are called primitive bacteria','Archaebacteria are plants; Eubacteria are animals','Archaebacteria are multicellular; Eubacteria are single-celled'],a:0,e:'The reading calls Archaebacteria primitive bacteria and Eubacteria true bacteria.'},
+    {topic:'Six kingdoms',group:'kingdoms',scope:'reading',q:'In the assigned reading, what is the difference between Archaebacteria and Eubacteria?',o:['Archaebacteria are called primitive bacteria; Eubacteria are called true bacteria','Archaebacteria are called true bacteria; Eubacteria are called primitive bacteria','Archaebacteria are eukaryotic bacteria; Eubacteria are prokaryotic bacteria','Archaebacteria are multicellular bacteria; Eubacteria are single-celled bacteria'],a:0,e:'The reading calls Archaebacteria primitive bacteria and Eubacteria true bacteria.'},
     {topic:'Six kingdoms',group:'kingdoms',scope:'guide',q:'Which description matches Kingdom Protista in the six-kingdom table?',o:['Eukaryotic; mostly single-celled, some multicellular; producers and consumers','Prokaryotic; always single-celled; producers and consumers','Eukaryotic; always multicellular; consumers only','Eukaryotic; mostly multicellular; producers only'],a:0,e:'Protists are eukaryotic, mostly single-celled with some multicellular forms, and include producers and consumers.'},
     {topic:'Six kingdoms',group:'kingdoms',scope:'guide',q:'Which description matches Kingdom Fungi in the six-kingdom table?',o:['Eukaryotic; mostly multicellular except yeasts; consumers','Prokaryotic; single-celled; producers','Eukaryotic; multicellular; producers','Eukaryotic; mostly single-celled; producers and consumers'],a:0,e:'Fungi have eukaryotic cells, most are multicellular except yeasts, and they obtain energy by breaking down and absorbing material.'},
     {topic:'Six kingdoms',group:'kingdoms',scope:'guide',q:'Which description matches Kingdom Plantae in the six-kingdom table?',o:['Eukaryotic; multicellular; producers','Prokaryotic; single-celled; consumers','Eukaryotic; mostly single-celled; producers and consumers','Eukaryotic; multicellular; consumers'],a:0,e:'Plants are eukaryotic, multicellular producers that use photosynthesis.'},
     {topic:'Six kingdoms',group:'kingdoms',scope:'guide',q:'Which description matches Kingdom Animalia in the six-kingdom table?',o:['Eukaryotic; multicellular; consumers','Prokaryotic; single-celled; producers','Eukaryotic; multicellular; producers','Eukaryotic; mostly single-celled; producers and consumers'],a:0,e:'Animals are eukaryotic, multicellular consumers that get energy by eating other organisms.'},
-    {topic:'Six kingdoms',group:'kingdoms',scope:'reading',q:'What does a producer do?',o:['Makes its own food instead of obtaining it from another organism','Gets food by eating another organism instead of making it','Breaks down dead material and absorbs food from it','Uses ready-made food from other organisms in its surroundings'],a:0,e:'A producer makes its own food. The textbook gives plants as an example.'},
-    {topic:'Six kingdoms',group:'kingdoms',scope:'reading',q:'What does a consumer do?',o:['Gets energy by obtaining food from other organisms','Makes its own food using photosynthesis','Uses sunlight to make food from simple materials','Produces food without taking in materials'],a:0,e:'A consumer gets food from other organisms; the text also describes fungi breaking down and absorbing material.'},
+    {topic:'Six kingdoms',group:'kingdoms',scope:'reading',q:'What does a producer do?',o:['Makes its own food rather than obtaining it from another organism','Gets energy by eating another organism instead of making food','Gets energy by breaking down dead material and absorbing it','Gets food by taking in materials made by other organisms'],a:0,e:'A producer makes its own food. The textbook gives plants as an example.'},
+    {topic:'Six kingdoms',group:'kingdoms',scope:'reading',q:'What does a consumer do?',o:['Gets energy by taking in food from other organisms','Gets energy by making food through photosynthesis','Gets energy by using sunlight to make its own food','Gets energy by producing food without taking in materials'],a:0,e:'A consumer gets food from other organisms; the text also describes fungi breaking down and absorbing material.'},
 
     {topic:'Cells and discoveries',group:'history',scope:'guide',q:'What is a cell?',o:['The basic unit of structure and function in a living thing','A group of tissues working together as an organ','A group of organs working together as a system','A group of organisms that can produce offspring'],a:0,e:'The reading describes the cell as the basic unit of structure and function in living things.'},
     {topic:'Cells and discoveries',group:'history',scope:'reading',q:'After looking at cork, what did Robert Hooke report?',o:['He saw tiny compartments and named them cells','He watched tiny living organisms move in pond water','He concluded plants and animals are made of cells','He proposed cells can only come from other cells'],a:0,e:'Robert Hooke observed cork and named the tiny compartments “cells.”'},
@@ -2641,7 +2679,7 @@
     {topic:'Cell organelles',group:'organelles',scope:'guide',q:'What does the cell membrane do?',o:['Controls materials moving into and out of the cell','Stores water, food, and waste inside the cell','Breaks down worn-out cell parts for reuse','Makes proteins used by the cell'],a:0,e:'The cell membrane separates the cell from its surroundings and controls what enters and leaves.'},
     {topic:'Cell organelles',group:'organelles',scope:'guide',q:'What is the function of the cell wall?',o:['Provides rigid support around a plant cell','Controls materials moving into and out of the cell','Captures light energy for photosynthesis','Stores water and other materials inside the cell'],a:0,e:'The cell wall provides structure and support for plant cells.'},
     {topic:'Cell organelles',group:'organelles',scope:'guide',q:'What is the function of chloroplasts?',o:['Capture light energy for photosynthesis','Release usable energy from food for cell functions','Make proteins needed by the cell','Break down worn-out cell parts for reuse'],a:0,e:'Chloroplasts capture light energy that is used in photosynthesis.'},
-    {topic:'Cell organelles',group:'organelles',scope:'guide',q:'What are cilia?',o:['Short hair-like projections that can move a cell or nearby material','Small fluid-filled sacs that store water and other materials','Structures that make proteins for the cell','A fluid mixture that contains the cell organelles'],a:0,e:'Cilia are short hair-like projections that can help a cell move or move material along its surface.'},
+    {topic:'Cell organelles',group:'organelles',scope:'guide',q:'What are cilia?',o:['Short hair-like projections that can move a cell or nearby material','Small membrane sacs that store water and other cell materials','Tiny cell structures that build proteins from materials','The fluid inside a cell that surrounds its organelles'],a:0,e:'Cilia are short hair-like projections that can help a cell move or move material along its surface.'},
     {topic:'Cell organelles',group:'organelles',scope:'guide',q:'What is the cytoplasm?',o:['The fluid mixture inside a cell that contains organelles','The rigid outer layer that supports a plant cell','The control center that contains hereditary material','The structure that controls materials entering and leaving'],a:0,e:'Cytoplasm is the fluid mixture inside the cell that contains organelles and other compounds the cell needs.'},
     {topic:'Cell organelles',group:'organelles',scope:'guide',q:'What is the function of lysosomes?',o:['Break down materials and worn-out cell parts for reuse','Make proteins needed for cell growth and repair','Store water, food, and waste inside the cell','Capture light energy for photosynthesis'],a:0,e:'Lysosomes contain enzymes that break down materials and help recycle old cell parts.'},
     {topic:'Cell organelles',group:'organelles',scope:'guide',q:'What is the function of mitochondria?',o:['Produce much of the energy a cell needs for its functions','Capture light energy for photosynthesis in plant cells','Make proteins from materials inside the cell','Store water, food, and waste for later use'],a:0,e:'Mitochondria produce much of the energy a cell needs to carry out its functions.'},
@@ -2656,7 +2694,11 @@
     factory:SCIENCE_QUESTIONS.filter(q=>q.group==='organelles'),
     classification:SCIENCE_QUESTIONS.filter(q=>q.group==='classification'||q.group==='species'),
     timeline:SCIENCE_QUESTIONS.filter(q=>q.group==='history'),
-    kingdomSort:SCIENCE_QUESTIONS.filter(q=>q.group==='kingdoms')
+    kingdomSort:SCIENCE_QUESTIONS.filter(q=>q.group==='kingdoms'),
+    lifeSprint:SCIENCE_QUESTIONS.filter(q=>q.group==='life'),
+    organization:SCIENCE_QUESTIONS.filter(q=>q.group==='organization'),
+    species:SCIENCE_QUESTIONS.filter(q=>q.group==='species'||q.group==='classification'),
+    cellBasics:SCIENCE_QUESTIONS.filter(q=>q.group==='history')
   };
   // This is the sole multiple-choice pool. Class-note water-molecule details are not quizzed
   // until the actual class-notes diagram is available; the Study Deck keeps a reminder card.
@@ -2762,9 +2804,9 @@
       sci$('science-game-heading').textContent='Six Kingdoms Explorer';
       sci$('science-game-subtitle').textContent='Complete the exact 6-row comparison table from your class worksheet.';
       sci$('science-game-clock').textContent='NO TIMER';sciRenderKingdomTable();
-    }else if(['cells','microscope'].includes(mode)){
+    }else if(['cells','microscope','microscopeEndless'].includes(mode)){
       sci$('science-game-heading').textContent=SCIENCE_MODE_LABELS[mode];
-      sci$('science-game-subtitle').textContent=mode==='cells'?'Practice only the ten structures in your plant and animal cell word bank.':'Study the exact 12 labels on your notebook microscope diagram, then switch to Test Me when ready.';
+      sci$('science-game-subtitle').textContent=mode==='cells'?'Practice only the ten structures in your plant and animal cell word bank.':mode==='microscopeEndless'?'Endless no-timer practice: identify the same 12 notebook parts in newly shuffled rounds.':'Study the exact 12 labels on your notebook microscope diagram, then switch to Test Me when ready.';
       sci$('science-game-clock').textContent='NO TIMER';sciStartInteractive(mode);
     }
   }
@@ -2788,7 +2830,7 @@
       const count=sci$('science-unlimited-count'),streak=sci$('science-unlimited-streak');if(count)count.textContent=scienceAnswered;if(streak)streak.textContent=`${scienceCurrentStreak} 🔥`;
       return;
     }
-    const interactive=['cells','microscope'].includes(scienceMode),total=scienceMode==='kingdoms'?18:interactive?scienceInteractiveTargets.length:scienceQuestions.length,current=scienceMode==='kingdoms'?0:interactive?scienceInteractiveIndex+(scienceInteractiveSolved?1:0):scienceIndex+(scienceQuestions.length?1:0);
+    const interactive=['cells','microscope','microscopeEndless'].includes(scienceMode),total=scienceMode==='kingdoms'?18:interactive?scienceInteractiveTargets.length:scienceQuestions.length,current=scienceMode==='kingdoms'?0:interactive?scienceInteractiveIndex+(scienceInteractiveSolved?1:0):scienceIndex+(scienceQuestions.length?1:0);
     sci$('science-game-progress').textContent=`${Math.min(current,total)} / ${total}`;sci$('science-game-progress-fill').style.width=`${total?Math.min(100,(current/total)*100):0}%`;sci$('science-game-correct').textContent=scienceCorrect;sci$('science-game-wrong').textContent=scienceWrong;
   }
   function sciChooseAnswer(btn){
@@ -2872,57 +2914,103 @@
     sci$('science-game-progress').textContent='18 / 18';sci$('science-game-progress-fill').style.width='100%';
     sciFinishMode(false);
   }
-  function sciStartInteractive(mode){scienceStartedAt=Date.now();scienceCorrect=0;scienceWrong=0;scienceInteractiveIndex=0;scienceInteractiveAttempts=0;scienceInteractiveSolved=false;if(mode==='microscope'){scienceMicroscopeView='study';scienceInteractiveTargets=[...SCIENCE_MICROSCOPE_PARTS];sciRenderMicroscopeStudio();return;}if(mode==='cells')scienceInteractiveTargets=sciShuffle(SCIENCE_CELL_PARTS);sci$('science-game-stage').innerHTML=`<div class="science-game-kicker" id="science-interactive-kicker">LABEL 1</div><div class="science-question-text" id="science-interactive-prompt"></div><div class="science-diagram-card" id="science-diagram-stage"></div><div class="science-feedback" id="science-interactive-feedback" hidden></div><div class="science-btn-row"><button class="science-btn secondary" id="science-interactive-reveal" type="button">REVEAL ANSWER</button><button class="science-btn" id="science-interactive-next" type="button" disabled>NEXT →</button></div>`;sciRenderInteractive();}
+  function sciStartInteractive(mode){scienceStartedAt=Date.now();scienceCorrect=0;scienceWrong=0;scienceInteractiveIndex=0;scienceInteractiveAttempts=0;scienceInteractiveSolved=false;if(mode==='microscope'){scienceMicroscopeView='study';scienceInteractiveTargets=[...SCIENCE_MICROSCOPE_PARTS];sciRenderMicroscopeStudio();return;}if(mode==='microscopeEndless'){scienceMicroscopeView='test';scienceInteractiveTargets=sciShuffle([...SCIENCE_MICROSCOPE_PARTS]);sciRenderMicroscopeStudio();return;}if(mode==='cells')scienceInteractiveTargets=sciShuffle(SCIENCE_CELL_PARTS);sci$('science-game-stage').innerHTML=`<div class="science-game-kicker" id="science-interactive-kicker">LABEL 1</div><div class="science-question-text" id="science-interactive-prompt"></div><div class="science-diagram-card" id="science-diagram-stage"></div><div class="science-feedback" id="science-interactive-feedback" hidden></div><div class="science-btn-row"><button class="science-btn secondary" id="science-interactive-reveal" type="button">REVEAL ANSWER</button><button class="science-btn" id="science-interactive-next" type="button" disabled>NEXT →</button></div>`;sciRenderInteractive();}
   function sciCellSvg(){return `<div class="science-diagram-caption">Plant cell on the left · Animal cell on the right. Tap the structure named above.</div><svg width="760" height="360" viewBox="0 0 760 360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original diagram of a plant cell and an animal cell"><rect x="8" y="8" width="744" height="344" rx="18" fill="#f1f8ff"/><text x="190" y="30" text-anchor="middle" font-size="16" font-weight="900" fill="#3d6f58">PLANT CELL</text><text x="565" y="30" text-anchor="middle" font-size="16" font-weight="900" fill="#4b6892">ANIMAL CELL</text><rect x="35" y="49" width="315" height="270" rx="48" fill="#9bcf83" stroke="#397b4e" stroke-width="12" data-sci-part="cell-wall"/><rect x="49" y="63" width="287" height="242" rx="38" fill="#d6f0c8" stroke="#4e9f79" stroke-width="5" data-sci-part="cell-membrane"/><circle cx="310" cy="174" r="18" fill="#bde7cf" stroke="#4e9f79" stroke-width="2" stroke-dasharray="4 3" data-sci-part="cytoplasm"/><text x="310" y="177" text-anchor="middle" font-size="6.5" font-weight="900" fill="#356b52" pointer-events="none">CYTO</text><ellipse cx="201" cy="187" rx="76" ry="53" fill="#8ed5e8" stroke="#4e9bac" stroke-width="3" data-sci-part="vacuole"/><circle cx="112" cy="133" r="36" fill="#b89be9" stroke="#7251a9" stroke-width="4" data-sci-part="nucleus"/><circle cx="112" cy="133" r="12" fill="#785ba9"/><ellipse cx="274" cy="105" rx="25" ry="13" fill="#57ac69" stroke="#347c48" stroke-width="3" data-sci-part="chloroplasts"/><ellipse cx="285" cy="265" rx="25" ry="13" fill="#57ac69" stroke="#347c48" stroke-width="3" data-sci-part="chloroplasts"/><ellipse cx="111" cy="253" rx="24" ry="12" fill="#a16aca" stroke="#69468e" stroke-width="3" data-sci-part="mitochondria"/><g fill="#365f54" data-sci-part="ribosomes"><circle cx="160" cy="86" r="4"/><circle cx="178" cy="96" r="4"/><circle cx="245" cy="151" r="4"/><circle cx="76" cy="213" r="4"/><circle cx="303" cy="207" r="4"/><circle cx="155" cy="282" r="4"/></g><rect x="412" y="67" width="280" height="240" rx="118" fill="#f6c9b3" stroke="#bb7866" stroke-width="6" data-sci-part="cell-membrane"/><ellipse cx="549" cy="188" rx="82" ry="54" fill="#f3d7f9" stroke="#a878b8" stroke-width="3" data-sci-part="cytoplasm"/><circle cx="533" cy="175" r="38" fill="#8e9fe2" stroke="#576eb4" stroke-width="4" data-sci-part="nucleus"/><ellipse cx="634" cy="125" rx="20" ry="12" fill="#9e6cc2" stroke="#75439d" stroke-width="3" data-sci-part="lysosomes"/><ellipse cx="468" cy="249" rx="22" ry="11" fill="#9e6cc2" stroke="#75439d" stroke-width="3" data-sci-part="mitochondria"/><ellipse cx="600" cy="225" rx="14" ry="9" fill="#9dcce9" stroke="#5d8fb4" stroke-width="2" data-sci-part="vacuole"/><g fill="#45627e" data-sci-part="ribosomes"><circle cx="587" cy="94" r="4"/><circle cx="613" cy="174" r="4"/><circle cx="489" cy="112" r="4"/><circle cx="590" cy="267" r="4"/></g><g stroke="#527d9e" stroke-width="4" stroke-linecap="round" data-sci-part="cilia"><path d="M430 82 l-15 -12 M452 68 l-8 -17 M476 58 l-1 -18 M500 55 l5 -17 M526 54 l11 -17 M553 54 l17 -15 M581 58 l20 -11 M609 64 l22 -5 M635 76 l18 2 M659 91 l15 8 M680 111 l16 13 M689 137 l18 15 M691 166 l20 14 M689 195 l20 13 M681 222 l18 14 M663 250 l15 15 M639 273 l10 17 M610 291 l3 18"/></g><text x="190" y="338" text-anchor="middle" font-size="10" fill="#64846f">Tap outer wall, membrane, chloroplasts, etc.</text><text x="555" y="338" text-anchor="middle" font-size="10" fill="#7c6a82">Tap cilia, lysosomes and shared parts.</text></svg>`;}
   function sciMicroscopeSvg(){return `
-    <div class="micro-figure-caption">COMPOUND LIGHT MICROSCOPE · YOUR 12 NOTEBOOK LABELS</div>
-    <svg class="micro-clean-svg" viewBox="0 0 900 620" role="img" aria-label="Clean side view of a compound microscope with twelve clickable parts from the user's notebook diagram">
+    <svg class="micro-clean-svg micro-illustration" viewBox="0 0 1000 700" role="img" aria-label="Clean side-view microscope illustration with twelve clickable parts from the class worksheet" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbfdff"/><stop offset=".42" stop-color="#b9c8d6"/><stop offset="1" stop-color="#6f8498"/></linearGradient>
-        <linearGradient id="metalDark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#60758a"/><stop offset="1" stop-color="#293e54"/></linearGradient>
-        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dffaff"/><stop offset=".45" stop-color="#75c9d7"/><stop offset="1" stop-color="#2e728d"/></linearGradient>
-        <linearGradient id="stageMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#edf3f8"/><stop offset="1" stop-color="#8096aa"/></linearGradient>
-        <pattern id="microDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d9e5ef"/></pattern>
-        <filter id="microGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="blur"/><feFlood flood-color="#5bd6c8" flood-opacity=".95"/><feComposite in2="blur" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        <filter id="microShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#283e54" flood-opacity=".20"/></filter>
+        <linearGradient id="mBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9fcff"/><stop offset=".45" stop-color="#cbd8e4"/><stop offset="1" stop-color="#8297aa"/></linearGradient>
+        <linearGradient id="mDark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#62798d"/><stop offset=".5" stop-color="#263e54"/><stop offset="1" stop-color="#142b40"/></linearGradient>
+        <linearGradient id="mMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8fcff"/><stop offset=".35" stop-color="#b7c8d6"/><stop offset=".7" stop-color="#e7f0f6"/><stop offset="1" stop-color="#8297aa"/></linearGradient>
+        <linearGradient id="mGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c8f5f6"/><stop offset=".5" stop-color="#5ca6bd"/><stop offset="1" stop-color="#244f70"/></linearGradient>
+        <linearGradient id="mBase" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#506a80"/><stop offset="1" stop-color="#1e354b"/></linearGradient>
+        <radialGradient id="mHalo"><stop stop-color="#e9faff"/><stop offset="1" stop-color="#dcebf4"/></radialGradient>
+        <filter id="mShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#28445b" flood-opacity=".18"/></filter>
+        <filter id="mGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7" result="blur"/><feFlood flood-color="#27c99b" flood-opacity=".9"/><feComposite in2="blur" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
-      <rect x="8" y="8" width="884" height="604" rx="24" fill="#f9fcff"/><rect x="8" y="8" width="884" height="604" rx="24" fill="url(#microDots)" opacity=".68"/>
-      <ellipse cx="480" cy="548" rx="290" ry="20" fill="#b9cad8" opacity=".28"/>
-      <!-- ARM: rear curved support -->
-      <g data-sci-part="arm" role="button" tabindex="0" aria-label="Arm" class="micro-part"><path d="M545 189 C638 194 690 271 702 367 C713 451 677 503 591 518" fill="none" stroke="#42596f" stroke-width="64" stroke-linecap="round"/><path d="M545 189 C638 194 690 271 702 367 C713 451 677 503 591 518" fill="none" stroke="url(#metal)" stroke-width="51" stroke-linecap="round"/><path d="M570 207 C640 228 671 303 676 375" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/></g>
-      <!-- BASE -->
-      <g data-sci-part="base" role="button" tabindex="0" aria-label="Base" class="micro-part" filter="url(#microShadow)"><path d="M246 518 Q284 493 372 493 L626 493 Q692 494 721 535 L729 554 Q720 574 684 576 L250 576 Q198 573 190 552 Q193 533 246 518Z" fill="#293f55"/><path d="M250 514 Q294 500 375 500 L624 500 Q680 500 709 535 L710 548 L216 548 Q218 528 250 514Z" fill="url(#metal)" stroke="#72889d" stroke-width="4"/><path d="M244 553 L688 553" stroke="#fff" stroke-width="4" opacity=".45" stroke-linecap="round"/></g>
-      <!-- ARM FOOT / PILLAR (part of arm silhouette, not separately selectable) -->
-      <path d="M556 438 L565 512 L622 512 L631 438Z" fill="url(#metalDark)" stroke="#3b5065" stroke-width="5"/>
-      <!-- FOCUS KNOBS -->
-      <g data-sci-part="coarse-knob" role="button" tabindex="0" aria-label="Coarse focus knob" class="micro-part" filter="url(#microShadow)"><circle cx="686" cy="364" r="48" fill="#354b61"/><circle cx="686" cy="364" r="39" fill="url(#metal)" stroke="#5d7185" stroke-width="4"/><circle cx="686" cy="364" r="17" fill="#71889d" stroke="#dfe9f0" stroke-width="4"/><path d="M686 332 L686 396 M654 364 L718 364" stroke="#e9f1f7" stroke-width="3" opacity=".45"/></g>
-      <g data-sci-part="fine-knob" role="button" tabindex="0" aria-label="Fine focus knob" class="micro-part" filter="url(#microShadow)"><circle cx="647" cy="433" r="25" fill="#3b5269"/><circle cx="647" cy="433" r="18" fill="url(#metal)" stroke="#71889d" stroke-width="3"/><circle cx="647" cy="433" r="6" fill="#71889d"/></g>
-      <!-- BODY / HEAD -->
-      <g filter="url(#microShadow)"><path d="M442 170 Q492 146 554 176 L592 218 L579 259 L494 275 L434 227Z" fill="url(#metal)" stroke="#536a80" stroke-width="6"/><path d="M466 178 Q513 163 551 190 L571 213" fill="none" stroke="#fff" stroke-width="6" opacity=".75" stroke-linecap="round"/></g>
-      <!-- EYEPIECE TUBE -->
-      <g data-sci-part="eyepiece-tube" role="button" tabindex="0" aria-label="Eyepiece tube" class="micro-part" filter="url(#microShadow)"><path d="M461 196 L312 89" stroke="#354b62" stroke-width="57" stroke-linecap="round"/><path d="M461 196 L312 89" stroke="url(#metal)" stroke-width="46" stroke-linecap="round"/><path d="M438 180 L324 98" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></g>
-      <!-- EYEPIECE / OCULAR -->
-      <g data-sci-part="eyepiece" role="button" tabindex="0" aria-label="Eyepiece 10 times" class="micro-part" filter="url(#microShadow)"><g transform="translate(303 82) rotate(-55)"><rect x="-35" y="-26" width="70" height="52" rx="15" fill="#243b52"/><rect x="-28" y="-21" width="56" height="42" rx="11" fill="url(#metalDark)"/><ellipse cx="0" cy="0" rx="22" ry="15" fill="url(#glass)" stroke="#d8edf5" stroke-width="4"/><path d="M-7 -5 Q0 -13 10 -5" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/></g><rect x="255" y="28" width="80" height="25" rx="12" fill="#e8f5fb" stroke="#8da8bd" stroke-width="2"/><text x="295" y="45" font-size="13" font-weight="900" text-anchor="middle" fill="#31566e">10×</text></g>
-      <!-- NOSEPIECE -->
-      <g data-sci-part="nosepiece" role="button" tabindex="0" aria-label="Nosepiece" class="micro-part"><path d="M493 245 Q519 233 546 252 L557 273 L537 296 L499 285 L478 265Z" fill="#647b90" stroke="#354c62" stroke-width="5"/><ellipse cx="520" cy="263" rx="42" ry="20" fill="#c3d0dc" stroke="#4e667c" stroke-width="4"/><circle cx="520" cy="263" r="11" fill="#3c5369"/></g>
-      <!-- OBJECTIVE LENSES -->
-      <g data-sci-part="objective-lenses" role="button" tabindex="0" aria-label="Objective lenses 4 times 10 times and 40 times" class="micro-part">
-        <g><path d="M486 285 L505 288 L500 357 L488 370 L477 356Z" fill="url(#metalDark)" stroke="#293f55" stroke-width="4"/><path d="M479 352 L501 355 L499 370 L478 367Z" fill="url(#glass)" stroke="#e6f4fb" stroke-width="2"/><text x="490" y="389" text-anchor="middle" font-size="13" font-weight="900" fill="#3d5f78">4×</text></g>
-        <g><path d="M514 286 L535 287 L538 361 L525 374 L513 360Z" fill="url(#metalDark)" stroke="#293f55" stroke-width="4"/><path d="M514 358 L538 359 L539 375 L514 374Z" fill="url(#glass)" stroke="#e6f4fb" stroke-width="2"/><text x="526" y="394" text-anchor="middle" font-size="13" font-weight="900" fill="#3d5f78">10×</text></g>
-        <g><path d="M544 282 L565 275 L589 341 L583 361 L566 350Z" fill="url(#metalDark)" stroke="#293f55" stroke-width="4"/><path d="M565 346 L588 338 L593 353 L570 364Z" fill="url(#glass)" stroke="#e6f4fb" stroke-width="2"/><text x="583" y="388" text-anchor="middle" font-size="13" font-weight="900" fill="#3d5f78">40×</text></g>
+      <rect width="1000" height="700" rx="26" fill="#f5f9fc"/>
+      <circle cx="505" cy="330" r="245" fill="url(#mHalo)" opacity=".8"/>
+      <g opacity=".34" stroke="#c9d9e4" stroke-width="1"><path d="M60 110H940M60 590H940M140 55V645M860 55V645" stroke-dasharray="4 9"/></g>
+      <!-- Base -->
+      <g data-sci-part="base" class="micro-part" role="button" tabindex="0" aria-label="Base">
+        <path d="M228 573 Q305 548 425 555 L746 565 Q803 572 824 609 Q838 633 812 646 Q643 673 368 656 L210 629 Q182 617 193 594Z" fill="url(#mBase)" stroke="#203a50" stroke-width="7" filter="url(#mShadow)"/>
+        <path d="M235 590 Q425 568 742 584 Q785 589 800 611 Q650 633 370 625 L224 613Z" fill="#9fb5c5" opacity=".48"/>
+        <path d="M290 635 Q518 653 760 631" fill="none" stroke="#dceaf1" stroke-width="5" opacity=".7" stroke-linecap="round"/>
       </g>
-      <!-- STAGE -->
-      <g data-sci-part="stage" role="button" tabindex="0" aria-label="Stage" class="micro-part" filter="url(#microShadow)"><path d="M280 382 Q414 365 566 378 L612 395 L600 421 Q455 433 288 414Z" fill="#344c63"/><path d="M285 379 Q420 361 570 376 L605 391 L593 408 Q440 424 286 405Z" fill="url(#stageMetal)" stroke="#516a80" stroke-width="5"/><path d="M318 385 Q430 374 555 386" stroke="#fff" stroke-width="4" opacity=".7" fill="none"/><path d="M408 389 L476 385" stroke="#7ccbd2" stroke-width="5" stroke-linecap="round"/></g>
-      <!-- STAGE CLIPS -->
-      <g data-sci-part="stage-clips" role="button" tabindex="0" aria-label="Stage clips" class="micro-part"><path d="M332 368 L373 365 L376 385 L361 392 L335 387Z" fill="#d4a24c" stroke="#775a2a" stroke-width="4"/><path d="M520 369 L562 373 L558 392 L531 389Z" fill="#d4a24c" stroke="#775a2a" stroke-width="4"/><path d="M339 372 L367 370 M529 374 L552 378" stroke="#fff0c6" stroke-width="4" stroke-linecap="round"/></g>
-      <!-- DIAPHRAGM -->
-      <g data-sci-part="diaphragm" role="button" tabindex="0" aria-label="Diaphragm" class="micro-part"><path d="M396 425 L505 425 L491 451 L411 451Z" fill="#405f78" stroke="#293f55" stroke-width="4"/><ellipse cx="450" cy="437" rx="24" ry="7" fill="#172c3c"/><circle cx="450" cy="437" r="5" fill="#7bcbd2"/></g>
-      <!-- ILLUMINATOR -->
-      <g data-sci-part="illuminator" role="button" tabindex="0" aria-label="Illuminator light" class="micro-part"><path d="M400 460 L500 460 L519 499 L382 499Z" fill="url(#metal)" stroke="#6e8498" stroke-width="4"/><ellipse cx="451" cy="481" rx="34" ry="12" fill="#f3d98c" stroke="#a9863f" stroke-width="3"/><ellipse cx="451" cy="481" rx="18" ry="5" fill="#fff8d8"/></g>
-      <!-- light path -->
-      <path d="M451 461 L451 414 L451 373" stroke="#62c9dc" stroke-width="3" stroke-dasharray="6 8" opacity=".65" pointer-events="none"/>
-      <text x="36" y="572" fill="#71859a" font-size="12" font-weight="900" letter-spacing="2">BY KNOX · CLASS DIAGRAM PRACTICE</text>
-      <text x="865" y="572" fill="#8a9bad" font-size="11" text-anchor="end">12 label targets</text>
+      <!-- Arm -->
+      <g data-sci-part="arm" class="micro-part" role="button" tabindex="0" aria-label="Arm">
+        <path d="M654 176 Q766 206 781 320 Q794 420 747 551 L692 575 Q663 562 661 531 Q700 425 684 330 Q673 257 590 238 L505 229 Q477 208 490 180Z" fill="url(#mBody)" stroke="#647e93" stroke-width="8" filter="url(#mShadow)"/>
+        <path d="M678 229 Q735 278 737 362 Q740 448 707 527" fill="none" stroke="#f8fcff" stroke-width="15" opacity=".75" stroke-linecap="round"/>
+        <path d="M610 234 Q670 270 675 338" fill="none" stroke="#8098aa" stroke-width="5" opacity=".65"/>
+      </g>
+      <!-- Eyepiece tube -->
+      <g data-sci-part="eyepiece-tube" class="micro-part" role="button" tabindex="0" aria-label="Eyepiece tube">
+        <path d="M475 205 L326 96 Q308 82 292 102 L267 133 Q257 147 276 163 L426 274 L463 248Z" fill="url(#mDark)" stroke="#263e54" stroke-width="7" filter="url(#mShadow)"/>
+        <path d="M300 121 L437 224" stroke="#d8e8f1" stroke-width="8" opacity=".62" stroke-linecap="round"/>
+        <path d="M281 145 L425 252" stroke="#102b42" stroke-width="5" opacity=".45"/>
+      </g>
+      <!-- Eyepiece -->
+      <g data-sci-part="eyepiece" class="micro-part" role="button" tabindex="0" aria-label="Eyepiece 10 times">
+        <path d="M249 82 L298 111 L276 147 L226 117Z" fill="url(#mMetal)" stroke="#526d83" stroke-width="6"/>
+        <path d="M218 103 L263 132 L244 164 L199 134Z" fill="url(#mDark)" stroke="#263e54" stroke-width="6"/>
+        <ellipse cx="208" cy="137" rx="25" ry="15" transform="rotate(32 208 137)" fill="url(#mGlass)" stroke="#d8edf5" stroke-width="5"/>
+        <path d="M201 132 Q210 125 220 137" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
+      </g>
+      <!-- Head and nosepiece -->
+      <path d="M450 235 Q492 211 544 232 L568 269 L537 306 L468 287Z" fill="url(#mBody)" stroke="#607b91" stroke-width="7" filter="url(#mShadow)"/>
+      <g data-sci-part="nosepiece" class="micro-part" role="button" tabindex="0" aria-label="Nosepiece">
+        <path d="M469 281 Q512 261 555 284 L571 316 Q554 343 519 342 L472 320Z" fill="url(#mDark)" stroke="#253f55" stroke-width="7"/>
+        <ellipse cx="521" cy="310" rx="53" ry="20" fill="url(#mMetal)" stroke="#526d83" stroke-width="5"/>
+        <circle cx="521" cy="310" r="15" fill="#233f56" stroke="#d9e7ef" stroke-width="4"/>
+      </g>
+      <!-- Objective lenses -->
+      <g data-sci-part="objective-lenses" class="micro-part" role="button" tabindex="0" aria-label="Objective lenses 4 times 10 times and 40 times">
+        <g><path d="M482 333 L505 338 L499 418 L481 437 L468 420Z" fill="url(#mDark)" stroke="#243f55" stroke-width="5"/><path d="M471 414 L501 420 L497 439 L469 432Z" fill="url(#mGlass)" stroke="#d7edf3" stroke-width="3"/></g>
+        <g><path d="M516 335 L540 335 L550 417 L533 441 L516 419Z" fill="url(#mDark)" stroke="#243f55" stroke-width="5"/><path d="M518 414 L547 414 L550 435 L520 439Z" fill="url(#mGlass)" stroke="#d7edf3" stroke-width="3"/></g>
+        <g><path d="M550 329 L574 320 L610 395 L600 421 L579 411Z" fill="url(#mDark)" stroke="#243f55" stroke-width="5"/><path d="M578 402 L607 391 L615 412 L587 424Z" fill="url(#mGlass)" stroke="#d7edf3" stroke-width="3"/></g>
+        <rect x="454" y="445" width="177" height="28" rx="14" fill="#e6f1f6" stroke="#b4c8d6" stroke-width="2" opacity=".95"/>
+        <text x="542" y="464" font-size="14" font-weight="900" fill="#46647b" text-anchor="middle">4×   ·   10×   ·   40×</text>
+      </g>
+      <!-- Stage -->
+      <g data-sci-part="stage" class="micro-part" role="button" tabindex="0" aria-label="Stage">
+        <path d="M292 443 Q426 420 594 439 L668 461 L647 495 Q470 515 294 488Z" fill="#344f67" stroke="#203c54" stroke-width="6" filter="url(#mShadow)"/>
+        <path d="M297 438 Q430 418 596 435 L656 454 L641 478 Q465 499 294 476Z" fill="url(#mMetal)" stroke="#637e94" stroke-width="5"/>
+        <path d="M335 446 Q460 432 595 448" fill="none" stroke="#fff" stroke-width="6" opacity=".75" stroke-linecap="round"/>
+        <ellipse cx="478" cy="459" rx="28" ry="8" fill="#365b73" opacity=".75"/>
+      </g>
+      <!-- Stage clips -->
+      <g data-sci-part="stage-clips" class="micro-part" role="button" tabindex="0" aria-label="Stage clips">
+        <path d="M338 425 L386 420 L393 451 L373 461 L342 451Z" fill="#e0b45d" stroke="#946e35" stroke-width="5"/>
+        <path d="M574 429 L623 436 L615 465 L584 461Z" fill="#e0b45d" stroke="#946e35" stroke-width="5"/>
+        <path d="M347 431 L379 427 M586 436 L613 441" stroke="#fff2c8" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <!-- Diaphragm -->
+      <g data-sci-part="diaphragm" class="micro-part" role="button" tabindex="0" aria-label="Diaphragm">
+        <path d="M407 497 L553 497 L536 531 L424 531Z" fill="url(#mDark)" stroke="#263f55" stroke-width="6"/>
+        <ellipse cx="480" cy="511" rx="28" ry="9" fill="#0f283c" stroke="#90aabc" stroke-width="3"/>
+        <circle cx="480" cy="511" r="7" fill="#6ec7d3"/>
+      </g>
+      <!-- Illuminator -->
+      <g data-sci-part="illuminator" class="micro-part" role="button" tabindex="0" aria-label="Illuminator light">
+        <path d="M411 537 Q480 522 550 537 L570 579 Q485 596 390 579Z" fill="url(#mMetal)" stroke="#627f94" stroke-width="6"/>
+        <ellipse cx="480" cy="560" rx="47" ry="17" fill="#f4d98e" stroke="#a98743" stroke-width="4"/>
+        <ellipse cx="480" cy="560" rx="25" ry="8" fill="#fff8d7"/>
+        <path d="M480 535V493" stroke="#ffe9a8" stroke-width="5" stroke-dasharray="5 7" opacity=".8"/>
+      </g>
+      <!-- Coarse and fine focus knobs -->
+      <g data-sci-part="coarse-knob" class="micro-part" role="button" tabindex="0" aria-label="Coarse focus knob">
+        <circle cx="743" cy="402" r="52" fill="url(#mDark)" stroke="#203a50" stroke-width="7" filter="url(#mShadow)"/>
+        <circle cx="743" cy="402" r="34" fill="url(#mMetal)" stroke="#5e788e" stroke-width="5"/>
+        <circle cx="743" cy="402" r="14" fill="#526e84" stroke="#dce9f0" stroke-width="4"/>
+        <path d="M743 360V373 M743 431V444 M701 402H714 M772 402H785" stroke="#e6f0f5" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g data-sci-part="fine-knob" class="micro-part" role="button" tabindex="0" aria-label="Fine focus knob">
+        <circle cx="715" cy="478" r="27" fill="url(#mDark)" stroke="#263f55" stroke-width="6"/>
+        <circle cx="715" cy="478" r="15" fill="url(#mMetal)" stroke="#637d91" stroke-width="3"/>
+        <circle cx="715" cy="478" r="5" fill="#38566e"/>
+      </g>
+      <!-- Soft callout anchors: not labels, just diagram landmarks -->
+      <g fill="#6b8295" font-size="12" font-weight="900" letter-spacing="2"><text x="85" y="670">BY KNOX · MICROSCOPE PARTS</text><text x="915" y="670" text-anchor="end">12 CLASS LABELS</text></g>
     </svg>`;
   }
   function sciMicroStudyText(part){
@@ -2945,16 +3033,17 @@
   function sciRenderMicroscopeStudio(){
     const stage=sci$('science-game-stage');
     const studying=scienceMicroscopeView==='study';
+    const endless= scienceMode==='microscopeEndless';
     const target=scienceInteractiveTargets[scienceInteractiveIndex];
     const part=SCIENCE_MICROSCOPE_PARTS.find(p=>p.id===scienceMicroscopeFocus)||SCIENCE_MICROSCOPE_PARTS[0];
     stage.innerHTML=`<div class="micro-studio">
       <div class="micro-studio-top"><div><span class="micro-kicker">YOUR NOTEBOOK · 12 PARTS ONLY</span><h3>Microscope Study Studio</h3><p>${studying?'Choose a label from your worksheet list. The matching part lights up on the diagram.':'Find the named part on the microscope. The 12 worksheet labels are shuffled for each run.'}</p></div><div class="micro-view-switch"><button type="button" data-microscope-view="study" class="${studying?'active':''}">STUDY DIAGRAM</button><button type="button" data-microscope-view="test" class="${!studying?'active':''}">TEST ME</button></div></div>
-      ${!studying?`<div class="micro-test-prompt"><div><small>FIND THIS PART · ${scienceInteractiveIndex+1} OF 12</small><strong>${target?.name||''}</strong></div><span>${scienceInteractiveAttempts} wrong tries</span></div>`:''}
+      ${!studying?`<div class="micro-test-prompt"><div><small>${endless?'ENDLESS ROUND':'FIND THIS PART'} · ${scienceInteractiveIndex+1} OF 12</small><strong>${target?.name||''}</strong></div><span>${scienceInteractiveAttempts} wrong tries</span></div>`:''}
       <div class="micro-studio-layout"><div class="micro-visual-card"><div class="micro-visual-head"><span>COMPOUND LIGHT MICROSCOPE</span><span>${studying?'SELECT A LABEL':'TAP THE DIAGRAM'}</span></div><div class="micro-visual-wrap">${sciMicroscopeSvg()}</div><div class="micro-scale-row"><span><b>Eyepiece:</b> 10×</span><span><b>Objective lenses:</b> 4× · 10× · 40×</span><span><b>Targets:</b> 12</span></div></div>
         <aside class="micro-side-card">${studying?`<div class="micro-focus-detail"><span id="micro-focus-number">01</span><div><small>SELECTED NOTEBOOK LABEL</small><strong id="micro-focus-name">${sciEsc(part.name)}</strong><p id="micro-focus-note">${sciEsc(sciMicroStudyText(part))}</p></div></div><div class="micro-label-list">${SCIENCE_MICROSCOPE_PARTS.map((p,i)=>`<button type="button" data-micro-focus="${p.id}" class="${p.id===scienceMicroscopeFocus?'active':''}"><span>${String(i+1).padStart(2,'0')}</span>${sciEsc(p.name)}<i>↗</i></button>`).join('')}</div><div class="micro-note">The class sheet asks for part identification. This activity does not test extra microscope functions.</div>`:`<div class="micro-test-side"><span class="micro-kicker">QUESTION</span><h4>Tap the matching part on the microscope diagram.</h4><div class="micro-test-meter"><i style="width:${(scienceInteractiveIndex+(scienceInteractiveSolved?1:0))/12*100}%"></i></div><div class="micro-test-feedback science-feedback" id="science-interactive-feedback" hidden></div><div class="science-btn-row"><button class="science-btn secondary" id="science-interactive-reveal" type="button">REVEAL PART</button><button class="science-btn" id="science-interactive-next" type="button" disabled>NEXT PART →</button></div><button type="button" class="micro-back-study" data-microscope-view="study">← BACK TO STUDY DIAGRAM</button></div>`}</aside>
       </div>
     </div>`;
-    if(!studying){const prompt=sci$('science-interactive-prompt');if(prompt)prompt.textContent=`Find ${target?.name||'the part'} on the diagram.`;sci$('science-interactive-next').textContent=scienceInteractiveIndex===scienceInteractiveTargets.length-1?'SEE RESULTS →':'NEXT PART →';sci$('science-interactive-next').disabled=!scienceInteractiveSolved;}
+    if(!studying){const prompt=sci$('science-interactive-prompt');if(prompt)prompt.textContent=`Find ${target?.name||'the part'} on the diagram.`;sci$('science-interactive-next').textContent=!endless&&scienceInteractiveIndex===scienceInteractiveTargets.length-1?'SEE RESULTS →':'NEXT PART →';sci$('science-interactive-next').disabled=!scienceInteractiveSolved;}
     if(studying)sciApplyMicroscopeFocus();else document.querySelectorAll('#science-game-stage [data-sci-part]').forEach(el=>el.classList.remove('micro-is-focused'));
     if(studying){sci$('science-game-progress').textContent='12 labels';sci$('science-game-progress-fill').style.width='100%';sci$('science-game-correct').textContent='—';sci$('science-game-wrong').textContent='—';}
     else sciUpdateGameProgress();
@@ -2986,7 +3075,7 @@
   function sciHandleDiagramClick(ev){
     const el=ev.target.closest('[data-sci-part]');
     if(!el)return;
-    if(scienceMode==='microscope'&&scienceMicroscopeView==='study'){sciSetMicroscopeFocus(el.dataset.sciPart);return;}
+    if(['microscope','microscopeEndless'].includes(scienceMode)&&scienceMicroscopeView==='study'){sciSetMicroscopeFocus(el.dataset.sciPart);return;}
     if(scienceInteractiveSolved||!['cells','microscope'].includes(scienceMode))return;
     const target=scienceInteractiveTargets[scienceInteractiveIndex];if(!target)return;
     const explanation=scienceMode==='cells'?sciCellFunction(target.id):sciMicroFunction(target.id);
@@ -3016,7 +3105,26 @@
   }
   function sciCellFunction(id){return ({'cell-wall':'Provides rigid support around a plant cell.','cell-membrane':'Controls what enters and leaves the cell.','chloroplasts':'Capture sunlight energy for photosynthesis.','cytoplasm':'Fluid material inside the cell that contains organelles.','lysosomes':'Contain enzymes that break down materials.','mitochondria':'Produce much of the energy used by the cell.','nucleus':'Contains DNA and controls cell activities.','ribosomes':'Make proteins.','vacuole':'Stores water, food and waste.','cilia':'Hair-like projections that can move a cell or move material past it.'})[id]||'A cell structure.';}
   function sciMicroFunction(id){const part=SCIENCE_MICROSCOPE_PARTS.find(p=>p.id===id);return part?sciMicroStudyText(part):'This exact label appears on your class microscope diagram.';}
-  function sciInteractiveNext(){if(!scienceInteractiveSolved)return;scienceInteractiveIndex++;scienceInteractiveAttempts=0;scienceInteractiveSolved=false;if(scienceInteractiveIndex>=scienceInteractiveTargets.length){sciFinishMode(false);return;}if(scienceMode==='microscope'){scienceMicroscopeFocus=scienceInteractiveTargets[scienceInteractiveIndex].id;sciRenderMicroscopeStudio();}else sciRenderInteractive();}
+  function sciInteractiveNext(){
+    if(!scienceInteractiveSolved)return;
+    scienceInteractiveIndex++;
+    scienceInteractiveAttempts=0;
+    scienceInteractiveSolved=false;
+    if(scienceInteractiveIndex>=scienceInteractiveTargets.length){
+      if(scienceMode==='microscopeEndless'){
+        scienceInteractiveTargets=sciShuffle([...SCIENCE_MICROSCOPE_PARTS]);
+        scienceInteractiveIndex=0;
+        scienceMissed=[];
+      }else{
+        sciFinishMode(false);
+        return;
+      }
+    }
+    if(scienceMode==='microscope'||scienceMode==='microscopeEndless'){
+      scienceMicroscopeFocus=scienceInteractiveTargets[scienceInteractiveIndex].id;
+      sciRenderMicroscopeStudio();
+    }else sciRenderInteractive();
+  }
   function sciRevealInteractive(){
     const target=scienceInteractiveTargets[scienceInteractiveIndex];if(!target||scienceInteractiveSolved)return;
     scienceInteractiveSolved=true;scienceWrong++;
@@ -3027,6 +3135,39 @@
     sci$('science-interactive-feedback').textContent=`Answer: ${target.name}. ${explanation}`;
     sci$('science-interactive-feedback').hidden=false;sci$('science-interactive-next').disabled=false;sciUpdateGameProgress();
   }
+  // Hub archive: scheduled tests move into Past automatically; practice remains available.
+  function initHubArchiveFilters(){
+    const cards=[...document.querySelectorAll('[data-hub-test]')];
+    const buttons=[...document.querySelectorAll('[data-hub-filter]')];
+    const count=document.getElementById('hub-section-count');
+    const title=document.getElementById('hub-list-title');
+    const subtitle=document.getElementById('hub-list-subtitle');
+    const now=()=>Date.now();
+    function refresh(){
+      const t=now();
+      cards.forEach(card=>{
+        const ended=Date.parse(card.dataset.testEnd||'')<=t;
+        card.classList.toggle('is-past',ended);
+        const badge=card.querySelector('[data-test-status]');
+        if(badge)badge.textContent=ended?'PAST TEST · PRACTICE STILL OPEN':card.dataset.testKey==='south-asia'?'UPCOMING · THROUGH FRIDAY':'UPCOMING · DECEMBER TEST';
+        card.dataset.testStatus=ended?'past':'upcoming';
+      });
+      const active=document.querySelector('[data-hub-filter].active')?.dataset.hubFilter||'upcoming';
+      let shown=0;
+      cards.forEach(card=>{const show=active==='all'||card.dataset.testStatus===active;card.hidden=!show;if(show)shown++;});
+      if(count)count.textContent=`${shown} ${shown===1?'TEST':'TESTS'}`;
+      if(title)title.textContent=active==='past'?'Past test studies':active==='upcoming'?'Upcoming tests':'All tests';
+      if(subtitle)subtitle.textContent=active==='past'?'Finished tests stay here so you can keep practicing.':active==='upcoming'?'Tests move here automatically when their scheduled date passes.':'Browse every test, whether upcoming or finished.';
+      buttons.forEach(b=>{const on=b.dataset.hubFilter===active;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
+    }
+    buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.remove('active'));b.classList.add('active');refresh();}));
+    refresh();
+    // Refresh when a tab is restored after the scheduled cutoff.
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+    window.addEventListener('focus',refresh);
+  }
+  initHubArchiveFilters();
+
   // Event wiring for the Science section.
   sci$('open-science').addEventListener('click',openScienceTest);
   sci$('science-back-hub').addEventListener('click',returnFromScience);
