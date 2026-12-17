@@ -405,7 +405,7 @@
 .knox-skin-card{min-width:82px;padding:8px 7px;border-radius:11px;border:1px solid #ffffff22;background:#111b35;text-align:center;cursor:pointer;color:white}
 .knox-skin-card .skin-emoji{display:block;font-size:24px}.knox-skin-card b{display:block;font-size:9px;margin-top:4px}.knox-skin-card small{display:block;font-size:8px;color:#c4d0e8;margin-top:3px}
 .knox-skin-card.equipped{outline:2px solid #ffe078;background:#3a3a4d}.knox-skin-card.locked{opacity:.5;cursor:default}
-.skin-common{color:#d4deef!important}.skin-uncommon{color:#83e6a6!important}.skin-rare{color:#75c9ff!important}.skin-epic{color:#c6a0ff!important}.skin-legendary{color:#ffd66f!important}
+.skin-common{color:#d4deef!important}.skin-uncommon{color:#83e6a6!important}.skin-rare{color:#75c9ff!important}.skin-epic{color:#c6a0ff!important}.skin-legendary{color:#ffd66f!important}.skin-mythic{color:#ff8fe8!important;text-shadow:0 0 10px #ff69d466}
 .knox-crate-result{margin-top:10px;padding:12px;border-radius:12px;background:#101a35;border:1px solid #ffffff24;text-align:center;min-height:65px}
 .knox-crate-result strong{display:block;font-size:13px}.knox-crate-result span{font-size:28px}.knox-mini-player{display:flex;align-items:center;gap:9px;padding:9px 12px;margin:0 0 12px;border:1px solid #ffffff20;border-radius:13px;background:rgba(24,36,65,.9)}
 .knox-mini-avatar{font-size:23px}.knox-mini-info{flex:1;min-width:0}.knox-mini-info b{display:block;font-size:11px}.knox-mini-info small{font-size:9px;color:#c4d0e8}.knox-mini-player button{border:1px solid #ffffff2b;border-radius:9px;padding:8px 10px;background:#35456d;color:#fff;font-size:9px;font-weight:900}
@@ -439,7 +439,18 @@
       <div class="knox-profile-controls"><input id="knox-profile-nickname" maxlength="16" placeholder="Choose your nickname" aria-label="Player nickname"><button type="button" id="knox-save-profile">SAVE PROFILE</button></div>
       <div class="knox-avatar-picker" id="knox-avatar-picker" aria-label="Choose avatar"></div>
       <div class="knox-daily"><div class="knox-daily-top"><strong>🎁 DAILY REWARDS</strong><span id="knox-daily-streak">DAY 1 OF 7</span></div><div class="knox-reward-days" id="knox-reward-days"></div><button type="button" class="knox-reward-claim" id="knox-claim-reward">CLAIM TODAY'S REWARD</button><p class="knox-daily-note" id="knox-daily-note">Come back each day to build your streak and collect coins + XP. Your progress saves on this device.</p></div>
-      <div class="knox-crate-zone" id="knox-crate-zone"><div class="knox-crate-title"><strong>📦 SKIN CRATES</strong><small>Collect skins · Equip your look</small></div><div class="knox-crate-buttons"><button type="button" class="knox-crate-buy" id="knox-basic-crate"><span>📦</span>COMMON CRATE<small>100 coins · Common to Epic</small></button><button type="button" class="knox-crate-buy premium" id="knox-premium-crate"><span>💎</span>PREMIUM CRATE<small>250 coins · Better rare odds</small></button></div><div class="knox-crate-result" id="knox-crate-result" aria-live="polite">Open a crate to discover a new skin!</div><div class="knox-skin-inventory" id="knox-skin-inventory" aria-label="Your unlocked skins"></div></div>
+      <div class="knox-spin-card"><div class="knox-spin-wheel" aria-hidden="true">🎡</div><div><h4>🎯 DAILY LUCKY SPIN</h4><p id="knox-spin-note">One free spin every day. Win coins, XP, accessories, or a bonus crate!</p><button type="button" class="knox-spin-btn" id="knox-daily-spin">SPIN FOR FREE</button></div></div>
+      <div class="knox-crate-zone" id="knox-crate-zone"><div class="knox-crate-title"><strong>📦 THE CRATE COLLECTION</strong><small>Skins · accessories · rare drops</small></div><div class="knox-crate-buttons">
+        <button type="button" class="knox-crate-buy" data-knox-crate="basic"><span>📦</span>STARTER CRATE<small>100 coins · 0.5% Legendary</small></button>
+        <button type="button" class="knox-crate-buy premium" data-knox-crate="premium"><span>💎</span>ELITE CRATE<small>250 coins · 30% Rare · 1.0% Mythic</small></button>
+        <button type="button" class="knox-crate-buy" data-knox-crate="farm"><span>🌾</span>FARM CRATE<small>180 coins · farm collection</small></button>
+        <button type="button" class="knox-crate-buy" data-knox-crate="future"><span>🤖</span>FUTURE CRATE<small>300 coins · tech collection</small></button>
+        <button type="button" class="knox-crate-buy" data-knox-crate="ocean"><span>🌊</span>OCEAN CRATE<small>220 coins · ocean collection</small></button>
+        <button type="button" class="knox-crate-buy premium" data-knox-crate="galaxy"><span>🌌</span>GALAXY CRATE<small>400 coins · 30% Rare · 1.0% Mythic</small></button>
+        <button type="button" class="knox-crate-buy" data-knox-crate="volcano"><span>🌋</span>VOLCANO CRATE<small>260 coins · fire collection</small></button>
+        <button type="button" class="knox-crate-buy premium" data-knox-crate="mythic"><span>👑</span>MYTHIC CRATE<small>650 coins · 1% Mythic</small></button>
+      </div><div class="knox-crate-result" id="knox-crate-result" aria-live="polite">Choose a crate to discover a new skin or accessory!</div><div class="knox-skin-inventory" id="knox-skin-inventory" aria-label="Your unlocked skins and accessories"></div></div>
+      <div class="knox-blooket-row"><div><strong>📚 BLOOKET ACCOUNT</strong><small>Open your Blooket dashboard in a new tab.</small></div><a class="knox-blooket-link" href="https://dashboard.blooket.com/user/SECRETBOY314" target="_blank" rel="noopener noreferrer">OPEN BLOOKET ↗</a></div>
     </section>
 
     <div class="hub-section-head">
@@ -462,7 +473,7 @@
         <div class="hub-features"><span class="hub-feature">📍 Pin mode</span><span class="hub-feature">⌨️ Typing</span><span class="hub-feature">🏗️ Tycoon</span><span class="hub-feature">🛡️ Tower Defense</span><span class="hub-feature">🌐 Versus</span></div>
         <button class="hub-card-action" id="open-south-asia" type="button">OPEN SOUTH ASIA CHALLENGE →</button>
       </article>
-      <article class="hub-test-card available science-available" data-hub-test data-test-key="life-science" data-test-end="2026-12-17T15:00:00-06:00">
+      <article class="hub-test-card available science-available" data-hub-test data-test-key="life-science" data-test-end="2026-12-17T13:00:00-06:00">
         <div class="hub-card-art science"><div class="hub-science-icon" aria-hidden="true">🧬</div></div>
         <div class="hub-card-top"><span class="hub-card-tag" data-test-status>UPCOMING · DECEMBER TEST</span><span class="hub-feature">LIFE SCIENCE</span></div>
         <h3>CPO Life Science</h3>
@@ -1080,21 +1091,85 @@
     {id:'dragon',name:'Dragon',emoji:'🐲',rarity:'Rare'},
     {id:'unicorn',name:'Unicorn',emoji:'🦄',rarity:'Epic'},
     {id:'phoenix',name:'Phoenix',emoji:'🔥',rarity:'Epic'},
-    {id:'crown',name:'Royal Crown',emoji:'👑',rarity:'Legendary'}
+    {id:'crown',name:'Royal Crown',emoji:'👑',rarity:'Legendary'},
+    {id:'farm-fox',name:'Farmer Fox',emoji:'🦊🌾',rarity:'Uncommon',crate:'farm'},
+    {id:'cowboy',name:'Cowboy Koala',emoji:'🐨🤠',rarity:'Rare',crate:'farm'},
+    {id:'bee-keeper',name:'Bee Keeper',emoji:'🐝',rarity:'Rare',crate:'farm'},
+    {id:'golden-chicken',name:'Golden Chicken',emoji:'🐔✨',rarity:'Epic',crate:'farm'},
+    {id:'robot-knight',name:'Cyber Knight',emoji:'🤖⚔️',rarity:'Epic',crate:'future'},
+    {id:'holo-fox',name:'Holo Fox',emoji:'🦊💠',rarity:'Legendary',crate:'future'},
+    {id:'quantum-overlord',name:'Quantum Overlord',emoji:'🧬⚡',rarity:'Mythic',crate:'future'},
+    {id:'neon-alien',name:'Neon Alien',emoji:'👽💜',rarity:'Rare',crate:'future'},
+    {id:'shark',name:'Shark Suit',emoji:'🦈',rarity:'Uncommon',crate:'ocean'},
+    {id:'coral-king',name:'Coral King',emoji:'🪸👑',rarity:'Epic',crate:'ocean'},
+    {id:'deep-diver',name:'Deep Diver',emoji:'🤿',rarity:'Rare',crate:'ocean'},
+    {id:'cosmic-cat',name:'Cosmic Cat',emoji:'🐱🌌',rarity:'Epic',crate:'galaxy'},
+    {id:'star-guardian',name:'Star Guardian',emoji:'🌟🛡️',rarity:'Legendary',crate:'galaxy'},
+    {id:'galaxy-emperor',name:'Galaxy Emperor',emoji:'🌌👑',rarity:'Mythic',crate:'galaxy'},
+    {id:'moon-owl',name:'Moon Owl',emoji:'🦉🌙',rarity:'Rare',crate:'galaxy'},
+    {id:'lava-dragon',name:'Lava Dragon',emoji:'🐉🌋',rarity:'Epic',crate:'volcano'},
+    {id:'ember-wolf',name:'Ember Wolf',emoji:'🐺🔥',rarity:'Rare',crate:'volcano'},
+    {id:'phoenix-royal',name:'Royal Phoenix',emoji:'🦅🔥',rarity:'Legendary',crate:'volcano'},
+    {id:'crown-glow',name:'Crown Aura',emoji:'👑✨',rarity:'Mythic',crate:'mythic',kind:'accessory'},
+    {id:'angel-wings',name:'Angel Wings',emoji:'🪽',rarity:'Epic',crate:'mythic',kind:'accessory'},
+    {id:'dark-horns',name:'Shadow Horns',emoji:'😈',rarity:'Legendary',crate:'mythic',kind:'accessory'},
+    {id:'pixel-glasses',name:'Pixel Shades',emoji:'🕶️',rarity:'Rare',crate:'future',kind:'accessory'},
+    {id:'golden-backpack',name:'Golden Backpack',emoji:'🎒✨',rarity:'Epic',crate:'farm',kind:'accessory'},
+    {id:'bubble-aura',name:'Bubble Aura',emoji:'🫧',rarity:'Rare',crate:'ocean',kind:'accessory'},
+    {id:'comet-trail',name:'Comet Trail',emoji:'☄️',rarity:'Legendary',crate:'galaxy',kind:'accessory'},
+    {id:'flame-crown',name:'Flame Crown',emoji:'🔥👑',rarity:'Mythic',crate:'volcano',kind:'accessory'}
   ];
   const KNOX_AVATARS=KNOX_SKINS.map(x=>x.emoji);
   const KNOX_DAILY=[{coins:50,xp:20},{coins:75,xp:25},{coins:100,xp:30},{coins:125,xp:35},{coins:150,xp:40},{coins:200,xp:50},{coins:350,xp:100}];
   const KNOX_RARITY_CLASS=r=>'skin-'+String(r||'common').toLowerCase();
   const knoxLocalDate=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
   const knoxDateDiff=(a,b)=>{if(!a||!b)return 999;return Math.round((Date.parse(b+'T12:00:00')-Date.parse(a+'T12:00:00'))/86400000);};
-  function knoxLoadProfile(){try{const p=JSON.parse(localStorage.getItem(KNOX_PROFILE_KEY)||'{}');const inventory=Array.isArray(p.skinInventory)?p.skinInventory.filter(id=>KNOX_SKINS.some(x=>x.id===id)):['fox-starter'];if(!inventory.includes('fox-starter'))inventory.unshift('fox-starter');let equipped=KNOX_SKINS.find(x=>x.id===p.equippedSkin&&inventory.includes(x.id));if(!equipped)equipped=KNOX_SKINS.find(x=>x.emoji===p.avatar&&inventory.includes(x.id))||KNOX_SKINS[0];return {nickname:String(p.nickname||''),avatar:equipped.emoji,equippedSkin:equipped.id,skinInventory:inventory,coins:Math.max(0,Number(p.coins)||0),xp:Math.max(0,Number(p.xp)||0),streak:Math.max(0,Number(p.streak)||0),lastClaim:String(p.lastClaim||''),claimedDays:Array.isArray(p.claimedDays)?p.claimedDays:[]};}catch{return {nickname:'',avatar:'🦊',equippedSkin:'fox-starter',skinInventory:['fox-starter'],coins:0,xp:0,streak:0,lastClaim:'',claimedDays:[]};}}
+  function knoxLoadProfile(){try{const p=JSON.parse(localStorage.getItem(KNOX_PROFILE_KEY)||'{}');const inventory=Array.isArray(p.skinInventory)?p.skinInventory.filter(id=>KNOX_SKINS.some(x=>x.id===id)):['fox-starter'];if(!inventory.includes('fox-starter'))inventory.unshift('fox-starter');let equipped=KNOX_SKINS.find(x=>x.id===p.equippedSkin&&inventory.includes(x.id));if(!equipped)equipped=KNOX_SKINS.find(x=>x.emoji===p.avatar&&inventory.includes(x.id))||KNOX_SKINS[0];return {nickname:String(p.nickname||''),avatar:equipped.emoji,equippedSkin:equipped.id,skinInventory:inventory,coins:Math.max(0,Number(p.coins)||0),xp:Math.max(0,Number(p.xp)||0),streak:Math.max(0,Number(p.streak)||0),lastClaim:String(p.lastClaim||''),claimedDays:Array.isArray(p.claimedDays)?p.claimedDays:[],lastSpin:String(p.lastSpin||'')};}catch{return {nickname:'',avatar:'🦊',equippedSkin:'fox-starter',skinInventory:['fox-starter'],coins:0,xp:0,streak:0,lastClaim:'',claimedDays:[],lastSpin:''};}}
   let knoxProfile=knoxLoadProfile();
   function knoxSaveProfile(){try{localStorage.setItem(KNOX_PROFILE_KEY,JSON.stringify(knoxProfile));}catch(e){console.warn('Profile save failed',e);}knoxRenderProfile();}
   function knoxAddReward(coins,xp,reason){knoxProfile.coins+=coins;knoxProfile.xp+=xp;knoxSaveProfile();if(reason)console.info(`BY KNOX reward: +${coins} coins, +${xp} XP (${reason})`);}
-  function knoxRenderProfile(){const level=Math.floor(knoxProfile.xp/100)+1,into=knoxProfile.xp%100;const set=(id,v)=>{const el=$(id);if(el)el.textContent=v;};set('knox-avatar-current',knoxProfile.avatar);set('knox-profile-name',knoxProfile.nickname||'Your Player Profile');set('knox-profile-level',`LEVEL ${level} · ${level===1?'New Explorer':level<5?'Rising Player':level<10?'Pro Explorer':'BY KNOX Legend'}`);set('knox-profile-coins',knoxProfile.coins);set('knox-profile-xp',knoxProfile.xp);set('knox-profile-streak',knoxProfile.streak);set('knox-xp-label',`${into} / 100 XP to Level ${level+1}`);const fill=$('knox-xp-fill');if(fill)fill.style.width=into+'%';const name=$('knox-profile-nickname');if(name&&document.activeElement!==name)name.value=knoxProfile.nickname;if(knoxProfile.nickname){if($('player-name'))$('player-name').value=knoxProfile.nickname;if($('science-player-name'))$('science-player-name').value=knoxProfile.nickname;}const picker=$('knox-avatar-picker');if(picker)picker.innerHTML=KNOX_SKINS.filter(x=>knoxProfile.skinInventory.includes(x.id)).map(x=>`<button type="button" class="knox-avatar-choice ${x.id===knoxProfile.equippedSkin?'selected':''}" data-knox-skin="${x.id}" title="${x.name} · ${x.rarity}" aria-label="Equip ${x.name}" aria-pressed="${x.id===knoxProfile.equippedSkin}">${x.emoji}</button>`).join('');const inv=$('knox-skin-inventory');if(inv)inv.innerHTML=KNOX_SKINS.filter(x=>knoxProfile.skinInventory.includes(x.id)).map(x=>`<button type="button" class="knox-skin-card ${x.id===knoxProfile.equippedSkin?'equipped':''}" data-knox-equip="${x.id}" title="Equip ${x.name}"><span class="skin-emoji">${x.emoji}</span><b>${x.name}</b><small class="${KNOX_RARITY_CLASS(x.rarity)}">${x.rarity}${x.id===knoxProfile.equippedSkin?' · EQUIPPED':''}</small></button>`).join('');for(const prefix of ['knox-map','knox-science']){set(prefix+'-avatar',knoxProfile.avatar);set(prefix+'-player',knoxProfile.nickname||'Your Player');set(prefix+'-coins',knoxProfile.coins);}const today=knoxLocalDate(),last=knoxProfile.lastClaim,diff=knoxDateDiff(last,today),claimed=last===today;const day=claimed?Math.max(1,knoxProfile.streak):Math.min(7,Math.max(1,knoxProfile.streak+1));set('knox-daily-streak',`DAY ${day} OF 7`);const days=$('knox-reward-days');if(days)days.innerHTML=KNOX_DAILY.map((r,i)=>`<div class="knox-reward-day ${i+1<day||claimed&&i+1===day?'claimed':''} ${i+1===day&&!claimed?'today':''}"><b>${i+1<day||claimed&&i+1===day?'✓':'🎁'}</b><small>DAY ${i+1}<br>🪙${r.coins}</small></div>`).join('');const btn=$('knox-claim-reward');if(btn){btn.disabled=claimed;btn.textContent=claimed?"REWARD CLAIMED TODAY":"CLAIM TODAY’S REWARD";btn.style.opacity=claimed?'.55':'1';}set('knox-daily-note',claimed?'You already collected today’s reward. Come back tomorrow to continue your streak.':diff>1&&last?`Your previous streak ended. Claim today to start a new 1-day streak.`:`Claim today's reward to collect ${KNOX_DAILY[day-1].coins} coins + ${KNOX_DAILY[day-1].xp} XP.`);}
+  function knoxRenderProfile(){const level=Math.floor(knoxProfile.xp/100)+1,into=knoxProfile.xp%100;const set=(id,v)=>{const el=$(id);if(el)el.textContent=v;};set('knox-avatar-current',knoxProfile.avatar);set('knox-profile-name',knoxProfile.nickname||'Your Player Profile');set('knox-profile-level',`LEVEL ${level} · ${level===1?'New Explorer':level<5?'Rising Player':level<10?'Pro Explorer':'BY KNOX Legend'}`);set('knox-profile-coins',knoxProfile.coins);set('knox-profile-xp',knoxProfile.xp);set('knox-profile-streak',knoxProfile.streak);set('knox-xp-label',`${into} / 100 XP to Level ${level+1}`);const fill=$('knox-xp-fill');if(fill)fill.style.width=into+'%';const name=$('knox-profile-nickname');if(name&&document.activeElement!==name)name.value=knoxProfile.nickname;if(knoxProfile.nickname){if($('player-name'))$('player-name').value=knoxProfile.nickname;if($('science-player-name'))$('science-player-name').value=knoxProfile.nickname;}const picker=$('knox-avatar-picker');if(picker)picker.innerHTML=KNOX_SKINS.filter(x=>knoxProfile.skinInventory.includes(x.id)).map(x=>`<button type="button" class="knox-avatar-choice ${x.id===knoxProfile.equippedSkin?'selected':''}" data-knox-skin="${x.id}" title="${x.name} · ${x.rarity}" aria-label="Equip ${x.name}" aria-pressed="${x.id===knoxProfile.equippedSkin}">${x.emoji}</button>`).join('');const inv=$('knox-skin-inventory');if(inv)inv.innerHTML=KNOX_SKINS.filter(x=>knoxProfile.skinInventory.includes(x.id)).map(x=>`<button type="button" class="knox-skin-card ${x.id===knoxProfile.equippedSkin?'equipped':''}" data-knox-equip="${x.id}" title="Equip ${x.name}"><span class="skin-emoji">${x.emoji}</span><b>${x.name}</b><small class="${KNOX_RARITY_CLASS(x.rarity)}">${x.kind==='accessory'?'ACCESSORY · ':''}${x.rarity}${x.id===knoxProfile.equippedSkin?' · EQUIPPED':''}</small></button>`).join('');for(const prefix of ['knox-map','knox-science']){set(prefix+'-avatar',knoxProfile.avatar);set(prefix+'-player',knoxProfile.nickname||'Your Player');set(prefix+'-coins',knoxProfile.coins);}const today=knoxLocalDate(),last=knoxProfile.lastClaim,diff=knoxDateDiff(last,today),claimed=last===today;const day=claimed?Math.max(1,knoxProfile.streak):Math.min(7,Math.max(1,knoxProfile.streak+1));set('knox-daily-streak',`DAY ${day} OF 7`);const days=$('knox-reward-days');if(days)days.innerHTML=KNOX_DAILY.map((r,i)=>`<div class="knox-reward-day ${i+1<day||claimed&&i+1===day?'claimed':''} ${i+1===day&&!claimed?'today':''}"><b>${i+1<day||claimed&&i+1===day?'✓':'🎁'}</b><small>DAY ${i+1}<br>🪙${r.coins}</small></div>`).join('');const btn=$('knox-claim-reward');if(btn){btn.disabled=claimed;btn.textContent=claimed?"REWARD CLAIMED TODAY":"CLAIM TODAY’S REWARD";btn.style.opacity=claimed?'.55':'1';}const spinBtn=$('knox-daily-spin');if(spinBtn){spinBtn.disabled=knoxProfile.lastSpin===today;spinBtn.textContent=spinBtn.disabled?'COME BACK TOMORROW':'SPIN FOR FREE';}if(knoxProfile.lastSpin===today&&$('knox-spin-note'))$('knox-spin-note').textContent='You used today’s spin. A fresh spin arrives tomorrow.';set('knox-daily-note',claimed?'You already collected today’s reward. Come back tomorrow to continue your streak.':diff>1&&last?`Your previous streak ended. Claim today to start a new 1-day streak.`:`Claim today's reward to collect ${KNOX_DAILY[day-1].coins} coins + ${KNOX_DAILY[day-1].xp} XP.`);}
   function knoxClaimDaily(){const today=knoxLocalDate();if(knoxProfile.lastClaim===today)return;const diff=knoxDateDiff(knoxProfile.lastClaim,today);knoxProfile.streak=diff===1?Math.min(7,knoxProfile.streak+1):1;const reward=KNOX_DAILY[knoxProfile.streak-1];knoxProfile.lastClaim=today;knoxProfile.claimedDays.push(today);if(knoxProfile.claimedDays.length>40)knoxProfile.claimedDays=knoxProfile.claimedDays.slice(-40);knoxProfile.coins+=reward.coins;knoxProfile.xp+=reward.xp;knoxSaveProfile();}
-  function knoxOpenCrate(premium=false){const cost=premium?250:100;if(knoxProfile.coins<cost){const out=$('knox-crate-result');if(out)out.innerHTML=`<strong>Not enough coins yet!</strong><small>You need ${cost-knoxProfile.coins} more coins. Finish a test or claim your daily reward.</small>`;return;}knoxProfile.coins-=cost;const weights=premium?{Common:25,Uncommon:30,Rare:27,Epic:14,Legendary:4}:{Common:62,Uncommon:24,Rare:10,Epic:3.5,Legendary:.5};const roll=Math.random()*100;let total=0,rarity='Common';for(const [r,w] of Object.entries(weights)){total+=w;if(roll<=total){rarity=r;break;}}const pool=KNOX_SKINS.filter(x=>x.rarity===rarity);const fresh=pool.filter(x=>!knoxProfile.skinInventory.includes(x.id));const picked=(fresh.length?fresh:pool)[Math.floor(Math.random()*(fresh.length?fresh:pool).length)];const duplicate=knoxProfile.skinInventory.includes(picked.id);if(!duplicate)knoxProfile.skinInventory.push(picked.id);else knoxProfile.coins+=Math.max(10,Math.floor(cost*.3));knoxProfile.lastCrateSkin=picked.id;knoxSaveProfile();const out=$('knox-crate-result');if(out)out.innerHTML=`<span>${picked.emoji}</span><strong class="${KNOX_RARITY_CLASS(picked.rarity)}">${duplicate?'DUPLICATE · ':'NEW SKIN! '}${picked.name}</strong><small class="${KNOX_RARITY_CLASS(picked.rarity)}">${picked.rarity.toUpperCase()} ${duplicate?'· converted to bonus coins':'· added to your collection'}</small>`;}
-  function knoxInitProfile(){knoxRenderProfile();$('knox-save-profile').addEventListener('click',()=>{knoxProfile.nickname=String($('knox-profile-nickname').value||'').trim().replace(/[<>]/g,'').slice(0,16);knoxSaveProfile();if($('player-name'))$('player-name').value=knoxProfile.nickname;if(document.getElementById('science-player-name'))document.getElementById('science-player-name').value=knoxProfile.nickname;});$('knox-profile-nickname').addEventListener('keydown',e=>{if(e.key==='Enter')$('knox-save-profile').click();});$('knox-avatar-picker').addEventListener('click',e=>{const b=e.target.closest('[data-knox-skin]');if(!b)return;const skin=KNOX_SKINS.find(x=>x.id===b.dataset.knoxSkin);if(!skin||!knoxProfile.skinInventory.includes(skin.id))return;knoxProfile.equippedSkin=skin.id;knoxProfile.avatar=skin.emoji;knoxSaveProfile();});$('knox-skin-inventory').addEventListener('click',e=>{const b=e.target.closest('[data-knox-equip]');if(!b)return;const skin=KNOX_SKINS.find(x=>x.id===b.dataset.knoxEquip);if(!skin||!knoxProfile.skinInventory.includes(skin.id))return;knoxProfile.equippedSkin=skin.id;knoxProfile.avatar=skin.emoji;knoxSaveProfile();});$('knox-basic-crate').addEventListener('click',()=>knoxOpenCrate(false));$('knox-premium-crate').addEventListener('click',()=>knoxOpenCrate(true));$('knox-claim-reward').addEventListener('click',knoxClaimDaily);$('knox-map-crates').addEventListener('click',()=>{returnToTestHub();setTimeout(()=>$('knox-crate-zone').scrollIntoView({behavior:'smooth',block:'center'}),30);});$('knox-science-crates').addEventListener('click',()=>{returnFromScience();setTimeout(()=>$('knox-crate-zone').scrollIntoView({behavior:'smooth',block:'center'}),30);});$('knox-map-hub').addEventListener('click',returnToTestHub);}
+  const KNOX_CRATES={
+    basic:{name:'Starter Crate',cost:100,weights:{Common:55,Uncommon:29,Rare:12,Epic:3.5,Legendary:.5}},
+    premium:{name:'Elite Crate',cost:250,weights:{Common:25,Uncommon:25,Rare:30,Epic:17,Legendary:2,Mythic:1}},
+    farm:{name:'Farm Crate',cost:180,theme:'farm',weights:{Common:35,Uncommon:35,Rare:20,Epic:8,Legendary:2}},
+    future:{name:'Future Crate',cost:300,theme:'future',weights:{Common:25,Uncommon:30,Rare:25,Epic:15,Legendary:4,Mythic:1}},
+    ocean:{name:'Ocean Crate',cost:220,theme:'ocean',weights:{Common:35,Uncommon:32,Rare:22,Epic:9,Legendary:2}},
+    galaxy:{name:'Galaxy Crate',cost:400,theme:'galaxy',weights:{Common:16,Uncommon:25,Rare:30,Epic:20,Legendary:8,Mythic:1}},
+    volcano:{name:'Volcano Crate',cost:260,theme:'volcano',weights:{Common:28,Uncommon:32,Rare:24,Epic:12,Legendary:4}},
+    mythic:{name:'Mythic Crate',cost:650,theme:'mythic',weights:{Common:10,Uncommon:18,Rare:27,Epic:28,Legendary:16,Mythic:1}}
+  };
+  function knoxOpenCrate(crateId='basic'){
+    const cfg=KNOX_CRATES[crateId]||KNOX_CRATES.basic,out=$('knox-crate-result');
+    if(knoxProfile.coins<cfg.cost){if(out)out.innerHTML=`<strong>Not enough coins for ${cfg.name}!</strong><small>You need ${cfg.cost-knoxProfile.coins} more coins. Answer questions, try harder modes, or claim your daily rewards.</small>`;return;}
+    let pool=KNOX_SKINS.filter(x=>!cfg.theme||x.crate===cfg.theme||(!x.crate&&['Common','Uncommon'].includes(x.rarity)));
+    if(crateId==='mythic')pool=KNOX_SKINS.filter(x=>x.crate==='mythic');
+    if(!pool.length)pool=KNOX_SKINS;
+    const available=Object.entries(cfg.weights).filter(([rarity])=>pool.some(x=>x.rarity===rarity));
+    const totalWeight=available.reduce((a,[,w])=>a+w,0),roll=Math.random()*totalWeight;let cursor=0,rarity=available[0]?.[0]||'Common';
+    for(const [r,w] of available){cursor+=w;if(roll<=cursor){rarity=r;break;}}
+    let rarityPool=pool.filter(x=>x.rarity===rarity);if(!rarityPool.length)rarityPool=pool;
+    const fresh=rarityPool.filter(x=>!knoxProfile.skinInventory.includes(x.id));
+    const choices=fresh.length?fresh:rarityPool,picked=choices[Math.floor(Math.random()*choices.length)];
+    knoxProfile.coins-=cfg.cost;const duplicate=knoxProfile.skinInventory.includes(picked.id);
+    if(!duplicate)knoxProfile.skinInventory.push(picked.id);else knoxProfile.coins+=Math.max(15,Math.floor(cfg.cost*.35));
+    knoxProfile.lastCrateSkin=picked.id;knoxSaveProfile();
+    if(out)out.innerHTML=`<span>${picked.emoji}</span><strong class="${KNOX_RARITY_CLASS(picked.rarity)}">${duplicate?'DUPLICATE · ':'NEW DROP! '}${picked.name}</strong><small>${cfg.name} · ${picked.kind==='accessory'?'ACCESSORY':'AVATAR'} · <b class="${KNOX_RARITY_CLASS(picked.rarity)}">${picked.rarity.toUpperCase()}</b> ${duplicate?'· converted to bonus coins':'· added to your collection'}</small>`;
+  }
+  function knoxDailySpin(){
+    const today=knoxLocalDate(),out=$('knox-spin-note');if(knoxProfile.lastSpin===today)return;
+    const rewards=[{label:'25 coins',run:()=>knoxProfile.coins+=25},{label:'50 coins',run:()=>knoxProfile.coins+=50},{label:'100 coins',run:()=>knoxProfile.coins+=100},{label:'75 XP',run:()=>knoxProfile.xp+=75},{label:'150 coins',run:()=>knoxProfile.coins+=150},{label:'Bonus Starter Crate',run:()=>knoxOpenSpinCrate()},{label:'Mystery accessory',run:()=>knoxGrantAccessory()}];
+    const weights=[25,22,18,12,10,8,5],sum=weights.reduce((a,b)=>a+b,0);let n=Math.random()*sum,index=0;for(;index<weights.length-1;index++){n-=weights[index];if(n<0)break;}
+    const reward=rewards[index];reward.run();knoxProfile.lastSpin=today;knoxSaveProfile();const btn=$('knox-daily-spin');if(btn){btn.disabled=true;btn.textContent='COME BACK TOMORROW';}if(out)out.textContent=`🎉 Today's spin: ${reward.label}!`;
+  }
+  function knoxOpenSpinCrate(){const pool=KNOX_SKINS.filter(x=>!knoxProfile.skinInventory.includes(x.id));const item=pool[Math.floor(Math.random()*pool.length)];if(item)knoxProfile.skinInventory.push(item.id);else knoxProfile.coins+=100;}
+  function knoxGrantAccessory(){const pool=KNOX_SKINS.filter(x=>x.kind==='accessory'&&!knoxProfile.skinInventory.includes(x.id));const item=pool[Math.floor(Math.random()*pool.length)];if(item)knoxProfile.skinInventory.push(item.id);else knoxProfile.coins+=125;}
+  function knoxQuestionCoins(kind='normal'){
+    let min=1,max=5;if(kind==='hard'){min=4;max=9;}else if(kind==='medium'){min=2;max=6;}else if(kind==='science-hard'){min=4;max=8;}
+    const coins=min+Math.floor(Math.random()*(max-min+1));knoxProfile.coins+=coins;knoxProfile.xp+=Math.max(1,coins*2);knoxSaveProfile();return coins;
+  }
+  function knoxInitProfile(){knoxRenderProfile();$('knox-save-profile').addEventListener('click',()=>{knoxProfile.nickname=String($('knox-profile-nickname').value||'').trim().replace(/[<>]/g,'').slice(0,16);knoxSaveProfile();if($('player-name'))$('player-name').value=knoxProfile.nickname;if(document.getElementById('science-player-name'))document.getElementById('science-player-name').value=knoxProfile.nickname;});$('knox-profile-nickname').addEventListener('keydown',e=>{if(e.key==='Enter')$('knox-save-profile').click();});$('knox-avatar-picker').addEventListener('click',e=>{const b=e.target.closest('[data-knox-skin]');if(!b)return;const skin=KNOX_SKINS.find(x=>x.id===b.dataset.knoxSkin);if(!skin||!knoxProfile.skinInventory.includes(skin.id))return;knoxProfile.equippedSkin=skin.id;knoxProfile.avatar=skin.emoji;knoxSaveProfile();});$('knox-skin-inventory').addEventListener('click',e=>{const b=e.target.closest('[data-knox-equip]');if(!b)return;const skin=KNOX_SKINS.find(x=>x.id===b.dataset.knoxEquip);if(!skin||!knoxProfile.skinInventory.includes(skin.id))return;knoxProfile.equippedSkin=skin.id;knoxProfile.avatar=skin.emoji;knoxSaveProfile();});$('knox-crate-zone').addEventListener('click',e=>{const b=e.target.closest('[data-knox-crate]');if(b)knoxOpenCrate(b.dataset.knoxCrate);});$('knox-claim-reward').addEventListener('click',knoxClaimDaily);$('knox-daily-spin').addEventListener('click',knoxDailySpin);$('knox-map-crates').addEventListener('click',()=>{returnToTestHub();setTimeout(()=>$('knox-crate-zone').scrollIntoView({behavior:'smooth',block:'center'}),30);});$('knox-science-crates').addEventListener('click',()=>{returnFromScience();setTimeout(()=>$('knox-crate-zone').scrollIntoView({behavior:'smooth',block:'center'}),30);});$('knox-map-hub').addEventListener('click',returnToTestHub);}
   knoxInitProfile();
   const LOCAL_PREFIX = 'byKnoxSouthAsiaStatsV4:';
   const CURRENT_NICKNAME_KEY = 'byKnoxCurrentNicknameV1';
@@ -1238,13 +1313,13 @@
     const item=wrongItems.find(x=>x.code===target.code);if(attempt)item.attempts.push(String(attempt).slice(0,32));
   }
   function rightAnswer(){
-    if(isLocked||isFinished)return;isLocked=true;const target=currentTarget();correct++;attemptCount++;completedCount++;gameStats.totalCorrect=(gameStats.totalCorrect||0)+1;gameStats.mastered=gameStats.mastered||{};gameStats.mastered[target.code]=true;
+    if(isLocked||isFinished)return;isLocked=true;const target=currentTarget();const earned=knoxQuestionCoins(difficulty==='hard'?'hard':difficulty==='medium'?'medium':'normal');correct++;attemptCount++;completedCount++;gameStats.totalCorrect=(gameStats.totalCorrect||0)+1;gameStats.mastered=gameStats.mastered||{};gameStats.mastered[target.code]=true;
     currentStreak++;runLongestStreak=Math.max(runLongestStreak,currentStreak);
     if(unlimited)updateStreak();else gameStats.longestStreak=Math.max(gameStats.longestStreak||0,runLongestStreak);
     evaluateLiveBadges();
     if(!isPractice)recordCommunityQuestion();
     const shape=shapeFor(target.code);if(shape){shape.classList.remove('is-current','wrong-flash');if(mode==='pin'&&difficulty==='easy')shape.classList.add('completed-easy');else shape.classList.add('correct-flash');}
-    renderCounters();setStatus('Correct! Keep going.','good');
+    renderCounters();setStatus(`Correct! +${earned} BY KNOX coins. Keep going.`,'good');
     setTimeout(()=>{if(shape&&!(mode==='pin'&&difficulty==='easy'))shape.classList.remove('correct-flash');questionIndex++;renderQuestion();},unlimited?180:280);
   }
   function wrongAnswer(attempt=''){
@@ -1950,7 +2025,7 @@
       tycoonState.technologies.push('global_supply_network');tycoonToast('SECRET COMBINATION DISCOVERED: Global Supply Network!');tycoonSave();tycoonRender();
     }
   }
-  function tycoonAwardQuestion(correct){if(correct){const reward=tycoonAnswerReward();tycoonState.cash+=reward;tycoonState.lifetimeEarned+=reward;tycoonState.correctAnswers++;tycoonState.currentStreak++;tycoonState.longestStreak=Math.max(tycoonState.longestStreak,tycoonState.currentStreak);const rp=tycoonResearchReward();tycoonState.research+=rp;if(tycoonState.technologies.includes('energy_storage')&&Math.random()<.06)tycoonState.energyCores=(tycoonState.energyCores||0)+1;if(tycoonState.technologies.includes('blueprint_exchange')&&Math.random()<.08)tycoonState.blueprints=(tycoonState.blueprints||0)+1;if(tycoonState.technologies.includes('eco_currency')&&Math.random()<.08)tycoonState.ecoCredits=(tycoonState.ecoCredits||0)+1;tycoonState.daily.correct++;tycoonState.daily.earned+=reward;let items=1;const materialPet=tycoonState.pets.reduce((sum,p)=>{const d=TYCOON_PETS.find(x=>x.id===p.id);return sum+(d&&d.kind==='materials'?d.power:0);},0);const materialStaff=Math.min(.5,(tycoonState.employees.logistics||0)*.035+(tycoonState.employees.inventory_manager||0)*.025);const materialTech=(tycoonState.technologies.includes('recycling_system')?.12:0)+(tycoonState.technologies.includes('water_recycling')?.10:0);const materialChance=Math.min(.75,materialPet+materialStaff+materialTech);if(Math.random()<materialChance)items++;if(tycoonState.technologies.includes('logistics_ai')&&Math.random()<.15)items++;for(let i=0;i<items&&inventoryTotal()<tycoonInventoryCapacity();i++){const item=TYCOON_ITEMS[Math.floor(Math.random()*TYCOON_ITEMS.length)];tycoonState.inventory[item.id]=(tycoonState.inventory[item.id]||0)+1;}tycoonState.daily.items+=items;let gems=0;const gemChance=tycoonState.pets.reduce((sum,p)=>{const d=TYCOON_PETS.find(x=>x.id===p.id);return sum+(d&&d.kind==='gems'?d.power:0);},0);if(gemChance>0&&Math.random()<Math.min(.5,gemChance)){tycoonState.gems++;gems=1;}const xp=tycoonPetXpReward();tycoonState.pets.forEach(p=>{if(p.level<100){p.xp+=xp;while(p.xp>=p.level*100&&p.level<100){p.xp-=p.level*100;p.level++;tycoonState.research+=10;}}});tycoonAchievementCheck();return {reward,item:TYCOON_ITEMS[0],items,research:rp,gems};}else{const loss=tycoonWrongPenalty();tycoonState.cash=Math.max(0,tycoonState.cash-loss);tycoonState.wrongAnswers++;tycoonState.currentStreak=0;return {loss};}}
+  function tycoonAwardQuestion(correct){if(correct){const profileCoins=knoxQuestionCoins('normal');const reward=tycoonAnswerReward();tycoonState.cash+=reward;tycoonState.lifetimeEarned+=reward;tycoonState.correctAnswers++;tycoonState.currentStreak++;tycoonState.longestStreak=Math.max(tycoonState.longestStreak,tycoonState.currentStreak);const rp=tycoonResearchReward();tycoonState.research+=rp;if(tycoonState.technologies.includes('energy_storage')&&Math.random()<.06)tycoonState.energyCores=(tycoonState.energyCores||0)+1;if(tycoonState.technologies.includes('blueprint_exchange')&&Math.random()<.08)tycoonState.blueprints=(tycoonState.blueprints||0)+1;if(tycoonState.technologies.includes('eco_currency')&&Math.random()<.08)tycoonState.ecoCredits=(tycoonState.ecoCredits||0)+1;tycoonState.daily.correct++;tycoonState.daily.earned+=reward;let items=1;const materialPet=tycoonState.pets.reduce((sum,p)=>{const d=TYCOON_PETS.find(x=>x.id===p.id);return sum+(d&&d.kind==='materials'?d.power:0);},0);const materialStaff=Math.min(.5,(tycoonState.employees.logistics||0)*.035+(tycoonState.employees.inventory_manager||0)*.025);const materialTech=(tycoonState.technologies.includes('recycling_system')?.12:0)+(tycoonState.technologies.includes('water_recycling')?.10:0);const materialChance=Math.min(.75,materialPet+materialStaff+materialTech);if(Math.random()<materialChance)items++;if(tycoonState.technologies.includes('logistics_ai')&&Math.random()<.15)items++;for(let i=0;i<items&&inventoryTotal()<tycoonInventoryCapacity();i++){const item=TYCOON_ITEMS[Math.floor(Math.random()*TYCOON_ITEMS.length)];tycoonState.inventory[item.id]=(tycoonState.inventory[item.id]||0)+1;}tycoonState.daily.items+=items;let gems=0;const gemChance=tycoonState.pets.reduce((sum,p)=>{const d=TYCOON_PETS.find(x=>x.id===p.id);return sum+(d&&d.kind==='gems'?d.power:0);},0);if(gemChance>0&&Math.random()<Math.min(.5,gemChance)){tycoonState.gems++;gems=1;}const xp=tycoonPetXpReward();tycoonState.pets.forEach(p=>{if(p.level<100){p.xp+=xp;while(p.xp>=p.level*100&&p.level<100){p.xp-=p.level*100;p.level++;tycoonState.research+=10;}}});tycoonAchievementCheck();return {reward,item:TYCOON_ITEMS[0],items,research:rp,gems};}else{const loss=tycoonWrongPenalty();tycoonState.cash=Math.max(0,tycoonState.cash-loss);tycoonState.wrongAnswers++;tycoonState.currentStreak=0;return {loss};}}
   function tycoonInitMap(){
     if(tycoonMap)return;
     const source=$('map');
@@ -2911,10 +2986,10 @@
   function sciChooseAnswer(btn){
     if(btn.disabled)return;const q=scienceQuestions[scienceIndex],correct=btn.dataset.correct==='true';
     document.querySelectorAll('#science-game-options .science-option').forEach(b=>{b.disabled=true;if(b.dataset.correct==='true')b.classList.add('correct');});
-    if(correct){scienceCorrect++;if(scienceMode==='unlimited'){scienceCurrentStreak++;scienceBestStreak=Math.max(scienceBestStreak,scienceCurrentStreak);}}
+    if(correct){const earned=knoxQuestionCoins(['final','detective','classification','kingdomSort','homeostasis','factory'].includes(scienceMode)?'science-hard':'normal');scienceCorrect++;if(scienceMode==='unlimited'){scienceCurrentStreak++;scienceBestStreak=Math.max(scienceBestStreak,scienceCurrentStreak);}}
     else{scienceWrong++;if(scienceMode==='unlimited')scienceCurrentStreak=0;btn.classList.add('wrong');scienceMissed.push({q:q.q,answer:q.o[q.a],why:q.e});if(scienceMissed.length>40)scienceMissed.shift();}
     if(scienceMode==='unlimited')scienceAnswered++;
-    sci$('science-game-feedback').className='science-feedback '+(correct?'good':'bad');sci$('science-game-feedback').textContent=(correct?'Correct! ':'Not quite. ')+q.e;sci$('science-game-feedback').hidden=false;sci$('science-game-next').disabled=false;sciUpdateGameProgress();
+    sci$('science-game-feedback').className='science-feedback '+(correct?'good':'bad');sci$('science-game-feedback').textContent=(correct?`Correct! +${earned} BY KNOX coins. `:'Not quite. ')+q.e;sci$('science-game-feedback').hidden=false;sci$('science-game-next').disabled=false;sciUpdateGameProgress();
   }
   function sciNextQuestion(){
     if(scienceMode==='unlimited'){
@@ -3158,10 +3233,10 @@
     const prompt=scienceMode==='cells'?`Find ${target.name} on the ${target.type==='plant'?'plant':target.type==='animal'?'animal':'plant or animal'} cell.`:`Find ${target.name} on your class microscope.`;
     const found=el.dataset.sciPart===target.id;
     if(found){
-      scienceInteractiveSolved=true;scienceCorrect++;
+      scienceInteractiveSolved=true;const earned=knoxQuestionCoins('science-hard');scienceCorrect++;
       el.classList.add('sci-part-found');
       sci$('science-interactive-feedback').className='science-feedback good';
-      sci$('science-interactive-feedback').textContent=`Correct — ${target.name}. ${explanation}`;
+      sci$('science-interactive-feedback').textContent=`Correct — ${target.name}. +${earned} BY KNOX coins. ${explanation}`;
       sci$('science-interactive-feedback').hidden=false;sci$('science-interactive-next').disabled=false;
     }else{
       scienceInteractiveAttempts++;scienceWrong++;
@@ -3238,9 +3313,16 @@
     }
     buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.remove('active'));b.classList.add('active');refresh();}));
     refresh();
+    let archiveTimer=null;
+    function scheduleArchiveRefresh(){
+      if(archiveTimer)clearTimeout(archiveTimer);
+      const next=cards.map(card=>Date.parse(card.dataset.testEnd||'')).filter(t=>Number.isFinite(t)&&t>Date.now()).sort((a,b)=>a-b)[0];
+      if(next)archiveTimer=setTimeout(()=>{refresh();scheduleArchiveRefresh();},Math.max(1000,next-Date.now()+150));
+    }
+    scheduleArchiveRefresh();
     // Refresh when a tab is restored after the scheduled cutoff.
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
-    window.addEventListener('focus',refresh);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();scheduleArchiveRefresh();}});
+    window.addEventListener('focus',()=>{refresh();scheduleArchiveRefresh();});
   }
   initHubArchiveFilters();
 
